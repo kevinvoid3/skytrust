@@ -1,880 +1,23 @@
 {
  "_meta": {
   "build": "2026-12-17a",
-  "generated": "2026-12-17T13:30:37+08:00",
+  "generated": "2026-12-17T06:17:04+00:00",
   "inputs": {
    "spirit": {
-    "stamp": "2026-12-10"
+    "stamp": "2026-12-17"
    },
    "trust_tier": {
-    "stamp": "2026-11-25"
+    "stamp": "2026-12-17"
    },
    "quest_defs": {
-    "stamp": "2026-11-25"
+    "stamp": "2026-12-17"
    },
    "realms": {
-    "stamp": "2026-11-17"
+    "stamp": "2026-12-17"
    },
    "order": {
-    "stamp": "2026-11-25"
+    "stamp": "2026-12-17"
    }
-  }
- },
- "season_33": {
-  "spirits": {
-   "questap33": {
-    "kind": "guide",
-    "tier": 5,
-    "theta": 1600,
-    "tiers": {
-     "2": 400,
-     "3": 800,
-     "4": 1200,
-     "5": 1600
-    },
-    "items": [
-     {
-      "k": "teleport",
-      "cst": 0,
-      "ctyp": "season_candle",
-      "exp": 0,
-      "level": 1,
-      "to": 0,
-      "row": 1,
-      "col": 1,
-      "rw": 1,
-      "pass": false,
-      "src": "teleport_to_questap33"
-     },
-     {
-      "k": "timeline",
-      "cst": 0,
-      "ctyp": "season_candle",
-      "exp": 0,
-      "level": 1,
-      "to": 1,
-      "row": 0,
-      "col": 1,
-      "hrow": 0,
-      "hcol": 1,
-      "pass": false,
-      "src": "timeline_questap33"
-     },
-     {
-      "k": "quest",
-      "cst": 0,
-      "ctyp": "season_candle",
-      "exp": 0,
-      "level": 1,
-      "to": 2,
-      "row": 0,
-      "col": 0,
-      "hrow": 0,
-      "hcol": 0,
-      "pass": false,
-      "src": "quest_ap33_fetch_01"
-     },
-     {
-      "k": "outfit_neck",
-      "cst": 0,
-      "ctyp": "season_heart",
-      "exp": 0,
-      "level": 1,
-      "to": 3,
-      "row": 0,
-      "col": 2,
-      "rw": 1,
-      "pass": true,
-      "src": "CharSkyKid_Neck_AP33Pendant"
-     },
-     {
-      "k": "heart",
-      "cst": 0,
-      "ctyp": "heart",
-      "exp": 0,
-      "level": 2,
-      "to": 0,
-      "row": 2,
-      "col": 1,
-      "hrow": 1,
-      "hcol": 1,
-      "pass": false,
-      "src": "heart_ap33_tier_02_01"
-     },
-     {
-      "k": "quest",
-      "cst": 0,
-      "ctyp": "season_candle",
-      "exp": 0,
-      "level": 2,
-      "to": 1,
-      "row": 2,
-      "col": 0,
-      "hrow": 1,
-      "hcol": 0,
-      "pass": false,
-      "src": "quest_ap33_fetch_02"
-     },
-     {
-      "k": "quest",
-      "cst": 0,
-      "ctyp": "season_candle",
-      "exp": 0,
-      "level": 2,
-      "to": 2,
-      "row": 3,
-      "col": 0,
-      "hrow": 2,
-      "hcol": 0,
-      "pass": false,
-      "src": "quest_ap33_fetch_03"
-     },
-     {
-      "k": "outfit_wing",
-      "cst": 2,
-      "ctyp": "season_heart",
-      "exp": 200,
-      "level": 2,
-      "to": 3,
-      "row": 2,
-      "col": 2,
-      "rw": 1,
-      "pass": true,
-      "src": "CharSkyKid_Wing_AP33Chef"
-     },
-     {
-      "k": "heart",
-      "cst": 0,
-      "ctyp": "heart",
-      "exp": 0,
-      "level": 3,
-      "to": 0,
-      "row": 4,
-      "col": 1,
-      "hrow": 3,
-      "hcol": 1,
-      "pass": false,
-      "src": "heart_ap33_tier_03_01"
-     },
-     {
-      "k": "quest",
-      "cst": 0,
-      "ctyp": "season_candle",
-      "exp": 0,
-      "level": 3,
-      "to": 1,
-      "row": 4,
-      "col": 0,
-      "hrow": 3,
-      "hcol": 0,
-      "pass": false,
-      "src": "quest_ap33_fetch_04"
-     },
-     {
-      "k": "quest",
-      "cst": 0,
-      "ctyp": "season_candle",
-      "exp": 0,
-      "level": 3,
-      "to": 2,
-      "row": 5,
-      "col": 0,
-      "hrow": 4,
-      "hcol": 0,
-      "pass": false,
-      "src": "quest_ap33_fetch_05"
-     },
-     {
-      "k": "outfit_prop",
-      "cst": 2,
-      "ctyp": "season_heart",
-      "exp": 200,
-      "level": 3,
-      "to": 3,
-      "row": 4,
-      "col": 2,
-      "rw": 1,
-      "pass": true,
-      "src": "CharSkyKid_Prop_AP33ScoutBackpack"
-     },
-     {
-      "k": "outfit_hat",
-      "cst": 32,
-      "ctyp": "candles",
-      "exp": 0,
-      "level": 4,
-      "to": 0,
-      "row": 6,
-      "col": 1,
-      "hrow": 5,
-      "hcol": 1,
-      "pass": false,
-      "src": "CharSkyKid_Hat_AP33ChefHat"
-     }
-    ]
-   },
-   "spicy": {
-    "kind": "tree",
-    "tier": 6,
-    "theta": 3100,
-    "tiers": {
-     "2": 300,
-     "3": 700,
-     "4": 1300,
-     "5": 2100,
-     "6": 3100
-    },
-    "items": [
-     {
-      "k": "emote_01",
-      "cst": 0,
-      "ctyp": "season_candle",
-      "exp": 400,
-      "level": 1,
-      "to": 0,
-      "pass": false,
-      "src": "emote_upgrade_spicy_01",
-      "row": 0,
-      "col": 0
-     },
-     {
-      "k": "companion",
-      "cst": 0,
-      "ctyp": "season_candle",
-      "exp": 0,
-      "level": 1,
-      "to": 1,
-      "pass": false,
-      "src": "companion.spicy",
-      "row": 0,
-      "col": 2
-     },
-     {
-      "k": "outfit_neck",
-      "cst": 22,
-      "ctyp": "season_candle",
-      "exp": 300,
-      "level": 2,
-      "to": 0,
-      "pass": false,
-      "src": "CharSkyKid_Neck_AP33Bandana",
-      "row": 0,
-      "col": 0
-     },
-     {
-      "k": "dye_random",
-      "cst": 10,
-      "ctyp": "season_candle",
-      "exp": 300,
-      "level": 2,
-      "to": 1,
-      "tn": "#9aa6b8",
-      "pass": false,
-      "src": "lootbox_color_random_spicy_01",
-      "row": 0,
-      "col": 1
-     },
-     {
-      "k": "emote_02",
-      "cst": 0,
-      "ctyp": "season_candle",
-      "exp": 0,
-      "level": 2,
-      "to": 2,
-      "pass": true,
-      "src": "emote_upgrade_spicy_02",
-      "row": 0,
-      "col": 2
-     },
-     {
-      "k": "emote_03",
-      "cst": 36,
-      "ctyp": "season_candle",
-      "exp": 400,
-      "level": 3,
-      "to": 0,
-      "pass": false,
-      "src": "emote_upgrade_spicy_03",
-      "row": 0,
-      "col": 0
-     },
-     {
-      "k": "lootbox",
-      "cst": 12,
-      "ctyp": "season_candle",
-      "exp": 400,
-      "level": 3,
-      "to": 1,
-      "pass": false,
-      "src": "lootbox_epic_spicy_03",
-      "row": 0,
-      "col": 1
-     },
-     {
-      "k": "outfit_horn",
-      "cst": 0,
-      "ctyp": "season_candle",
-      "exp": 0,
-      "level": 3,
-      "to": 2,
-      "pass": true,
-      "src": "CharSkyKid_Horn_AP33Utensils",
-      "row": 0,
-      "col": 2
-     },
-     {
-      "k": "dye_random",
-      "cst": 14,
-      "ctyp": "season_candle",
-      "exp": 1000,
-      "level": 4,
-      "to": 0,
-      "tn": "#9aa6b8",
-      "pass": false,
-      "src": "lootbox_color_random_spicy_02",
-      "row": 0,
-      "col": 0
-     },
-     {
-      "k": "trust_quest",
-      "cst": 0,
-      "ctyp": "season_candle",
-      "exp": 0,
-      "level": 4,
-      "to": 1,
-      "pass": false,
-      "src": "quest_trust_moment_spicy",
-      "row": 0,
-      "col": 1
-     },
-     {
-      "k": "emote_04",
-      "cst": 0,
-      "ctyp": "season_candle",
-      "exp": 0,
-      "level": 4,
-      "to": 2,
-      "pass": true,
-      "src": "emote_upgrade_spicy_04",
-      "row": 0,
-      "col": 2
-     },
-     {
-      "k": "outfit_body",
-      "cst": 0,
-      "ctyp": "season_candle",
-      "exp": 0,
-      "level": 4,
-      "to": 3,
-      "pass": true,
-      "src": "CharSkyKid_Body_AP33Scout",
-      "row": 1,
-      "col": 2
-     },
-     {
-      "k": "season_heart",
-      "cst": 3,
-      "ctyp": "season_candle",
-      "exp": 0,
-      "level": 5,
-      "to": 0,
-      "tn": "#ff8c1a",
-      "pass": true,
-      "src": "heart_spicy",
-      "row": 0,
-      "col": 2
-     }
-    ]
-   },
-   "chefskiss": {
-    "kind": "tree",
-    "tier": 6,
-    "theta": 3100,
-    "tiers": {
-     "2": 300,
-     "3": 700,
-     "4": 1300,
-     "5": 2100,
-     "6": 3100
-    },
-    "items": [
-     {
-      "k": "emote_01",
-      "cst": 0,
-      "ctyp": "season_candle",
-      "exp": 400,
-      "level": 1,
-      "to": 0,
-      "pass": false,
-      "src": "emote_upgrade_chefskiss_01",
-      "row": 0,
-      "col": 0
-     },
-     {
-      "k": "companion",
-      "cst": 0,
-      "ctyp": "season_candle",
-      "exp": 0,
-      "level": 1,
-      "to": 1,
-      "pass": false,
-      "src": "companion.chefskiss",
-      "row": 0,
-      "col": 2
-     },
-     {
-      "k": "outfit_hat",
-      "cst": 22,
-      "ctyp": "season_candle",
-      "exp": 300,
-      "level": 2,
-      "to": 0,
-      "pass": false,
-      "src": "CharSkyKid_Hat_AP33PepperHat",
-      "row": 0,
-      "col": 0
-     },
-     {
-      "k": "lootbox",
-      "cst": 10,
-      "ctyp": "season_candle",
-      "exp": 300,
-      "level": 2,
-      "to": 1,
-      "pass": false,
-      "src": "lootbox_epic_chefskiss_02",
-      "row": 0,
-      "col": 1
-     },
-     {
-      "k": "emote_02",
-      "cst": 0,
-      "ctyp": "season_candle",
-      "exp": 0,
-      "level": 2,
-      "to": 2,
-      "pass": true,
-      "src": "emote_upgrade_chefskiss_02",
-      "row": 0,
-      "col": 2
-     },
-     {
-      "k": "emote_03",
-      "cst": 36,
-      "ctyp": "season_candle",
-      "exp": 400,
-      "level": 3,
-      "to": 0,
-      "pass": false,
-      "src": "emote_upgrade_chefskiss_03",
-      "row": 0,
-      "col": 0
-     },
-     {
-      "k": "dye_red",
-      "cst": 12,
-      "ctyp": "season_candle",
-      "exp": 400,
-      "level": 3,
-      "to": 1,
-      "tn": "#e2544a",
-      "pass": false,
-      "src": "lootbox_color_red_chefskiss_01",
-      "row": 0,
-      "col": 1
-     },
-     {
-      "k": "unknown",
-      "cst": 0,
-      "ctyp": "season_candle",
-      "exp": 0,
-      "level": 3,
-      "to": 2,
-      "pass": true,
-      "src": "CharSkyKid_Waist_AP33FieldGuide",
-      "row": 0,
-      "col": 2
-     },
-     {
-      "k": "outfit_body",
-      "cst": 32,
-      "ctyp": "season_candle",
-      "exp": 1000,
-      "level": 4,
-      "to": 0,
-      "pass": false,
-      "src": "CharSkyKid_Body_AP33LeafSkirt",
-      "row": 0,
-      "col": 0
-     },
-     {
-      "k": "trust_quest",
-      "cst": 0,
-      "ctyp": "season_candle",
-      "exp": 0,
-      "level": 4,
-      "to": 1,
-      "pass": false,
-      "src": "quest_trust_moment_chefskiss",
-      "row": 0,
-      "col": 1
-     },
-     {
-      "k": "emote_04",
-      "cst": 0,
-      "ctyp": "season_candle",
-      "exp": 0,
-      "level": 4,
-      "to": 2,
-      "pass": true,
-      "src": "emote_upgrade_chefskiss_04",
-      "row": 0,
-      "col": 2
-     },
-     {
-      "k": "season_heart",
-      "cst": 3,
-      "ctyp": "season_candle",
-      "exp": 0,
-      "level": 5,
-      "to": 0,
-      "tn": "#ff8c1a",
-      "pass": true,
-      "src": "heart_chefskiss",
-      "row": 0,
-      "col": 2
-     }
-    ]
-   },
-   "sniff": {
-    "kind": "tree",
-    "tier": 6,
-    "theta": 3100,
-    "tiers": {
-     "2": 300,
-     "3": 700,
-     "4": 1300,
-     "5": 2100,
-     "6": 3100
-    },
-    "items": [
-     {
-      "k": "emote_01",
-      "cst": 0,
-      "ctyp": "season_candle",
-      "exp": 400,
-      "level": 1,
-      "to": 0,
-      "pass": false,
-      "src": "emote_upgrade_sniff_01",
-      "row": 0,
-      "col": 0
-     },
-     {
-      "k": "companion",
-      "cst": 0,
-      "ctyp": "season_candle",
-      "exp": 0,
-      "level": 1,
-      "to": 1,
-      "pass": false,
-      "src": "companion.sniff",
-      "row": 0,
-      "col": 2
-     },
-     {
-      "k": "outfit_shoes",
-      "cst": 22,
-      "ctyp": "season_candle",
-      "exp": 300,
-      "level": 2,
-      "to": 0,
-      "pass": false,
-      "src": "CharSkyKid_Feet_AP33LeatherShoes",
-      "row": 0,
-      "col": 0
-     },
-     {
-      "k": "lootbox",
-      "cst": 10,
-      "ctyp": "season_candle",
-      "exp": 300,
-      "level": 2,
-      "to": 1,
-      "pass": false,
-      "src": "lootbox_epic_sniff_02",
-      "row": 0,
-      "col": 1
-     },
-     {
-      "k": "emote_02",
-      "cst": 0,
-      "ctyp": "season_candle",
-      "exp": 0,
-      "level": 2,
-      "to": 2,
-      "pass": true,
-      "src": "emote_upgrade_sniff_02",
-      "row": 0,
-      "col": 2
-     },
-     {
-      "k": "emote_03",
-      "cst": 36,
-      "ctyp": "season_candle",
-      "exp": 400,
-      "level": 3,
-      "to": 0,
-      "pass": false,
-      "src": "emote_upgrade_sniff_03",
-      "row": 0,
-      "col": 0
-     },
-     {
-      "k": "dye_green",
-      "cst": 12,
-      "ctyp": "season_candle",
-      "exp": 400,
-      "level": 3,
-      "to": 1,
-      "tn": "#4cb860",
-      "pass": false,
-      "src": "lootbox_color_green_sniff_01",
-      "row": 0,
-      "col": 1
-     },
-     {
-      "k": "outfit_wing",
-      "cst": 0,
-      "ctyp": "season_candle",
-      "exp": 0,
-      "level": 3,
-      "to": 2,
-      "pass": true,
-      "src": "CharSkyKid_Wing_AP33Fronds",
-      "row": 0,
-      "col": 2
-     },
-     {
-      "k": "outfit_hat",
-      "cst": 32,
-      "ctyp": "season_candle",
-      "exp": 1000,
-      "level": 4,
-      "to": 0,
-      "pass": false,
-      "src": "CharSkyKid_Hat_AP33LeafFall",
-      "row": 0,
-      "col": 0
-     },
-     {
-      "k": "trust_quest",
-      "cst": 0,
-      "ctyp": "season_candle",
-      "exp": 0,
-      "level": 4,
-      "to": 1,
-      "pass": false,
-      "src": "quest_trust_moment_sniff",
-      "row": 0,
-      "col": 1
-     },
-     {
-      "k": "emote_04",
-      "cst": 0,
-      "ctyp": "season_candle",
-      "exp": 0,
-      "level": 4,
-      "to": 2,
-      "pass": true,
-      "src": "emote_upgrade_sniff_04",
-      "row": 0,
-      "col": 2
-     },
-     {
-      "k": "season_heart",
-      "cst": 3,
-      "ctyp": "season_candle",
-      "exp": 0,
-      "level": 5,
-      "to": 0,
-      "tn": "#ff8c1a",
-      "pass": true,
-      "src": "heart_sniff",
-      "row": 0,
-      "col": 2
-     }
-    ]
-   },
-   "bee": {
-    "kind": "tree",
-    "tier": 6,
-    "theta": 3100,
-    "tiers": {
-     "2": 300,
-     "3": 700,
-     "4": 1300,
-     "5": 2100,
-     "6": 3100
-    },
-    "items": [
-     {
-      "k": "emote_01",
-      "cst": 0,
-      "ctyp": "season_candle",
-      "exp": 400,
-      "level": 1,
-      "to": 0,
-      "pass": false,
-      "src": "emote_upgrade_bee_01",
-      "row": 0,
-      "col": 0
-     },
-     {
-      "k": "companion",
-      "cst": 0,
-      "ctyp": "season_candle",
-      "exp": 0,
-      "level": 1,
-      "to": 1,
-      "pass": false,
-      "src": "companion.bee",
-      "row": 0,
-      "col": 2
-     },
-     {
-      "k": "lootbox",
-      "cst": 10,
-      "ctyp": "season_candle",
-      "exp": 300,
-      "level": 2,
-      "to": 0,
-      "pass": false,
-      "src": "lootbox_epic_bee_02",
-      "row": 0,
-      "col": 0
-     },
-     {
-      "k": "dye_random",
-      "cst": 10,
-      "ctyp": "season_candle",
-      "exp": 300,
-      "level": 2,
-      "to": 1,
-      "tn": "#9aa6b8",
-      "pass": false,
-      "src": "lootbox_color_random_bee_01",
-      "row": 0,
-      "col": 1
-     },
-     {
-      "k": "outfit_hat",
-      "cst": 0,
-      "ctyp": "season_candle",
-      "exp": 0,
-      "level": 2,
-      "to": 2,
-      "pass": true,
-      "src": "CharSkyKid_Hat_AP33CadetHelmet",
-      "row": 0,
-      "col": 2
-     },
-     {
-      "k": "unknown",
-      "cst": 26,
-      "ctyp": "season_candle",
-      "exp": 400,
-      "level": 3,
-      "to": 0,
-      "pass": false,
-      "src": "CharSkyKid_Misc_AP33LidPads",
-      "row": 0,
-      "col": 0
-     },
-     {
-      "k": "dye_random",
-      "cst": 12,
-      "ctyp": "season_candle",
-      "exp": 400,
-      "level": 3,
-      "to": 1,
-      "tn": "#9aa6b8",
-      "pass": false,
-      "src": "lootbox_color_random_bee_02",
-      "row": 0,
-      "col": 1
-     },
-     {
-      "k": "dye_yellow",
-      "cst": 0,
-      "ctyp": "season_candle",
-      "exp": 0,
-      "level": 3,
-      "to": 2,
-      "tn": "#f3c430",
-      "pass": true,
-      "src": "lootbox_color_yellow_bee_01",
-      "row": 0,
-      "col": 2
-     },
-     {
-      "k": "lootbox",
-      "cst": 14,
-      "ctyp": "season_candle",
-      "exp": 1000,
-      "level": 4,
-      "to": 0,
-      "pass": false,
-      "src": "lootbox_epic_bee_04",
-      "row": 0,
-      "col": 0
-     },
-     {
-      "k": "trust_quest",
-      "cst": 0,
-      "ctyp": "season_candle",
-      "exp": 0,
-      "level": 4,
-      "to": 1,
-      "pass": false,
-      "src": "quest_trust_moment_bee",
-      "row": 0,
-      "col": 1
-     },
-     {
-      "k": "outfit_shoes",
-      "cst": 0,
-      "ctyp": "season_candle",
-      "exp": 0,
-      "level": 4,
-      "to": 2,
-      "pass": true,
-      "src": "CharSkyKid_Feet_AP33ScoutShoes",
-      "row": 0,
-      "col": 2
-     },
-     {
-      "k": "season_heart",
-      "cst": 3,
-      "ctyp": "season_candle",
-      "exp": 0,
-      "level": 5,
-      "to": 0,
-      "tn": "#ff8c1a",
-      "pass": true,
-      "src": "heart_bee",
-      "row": 0,
-      "col": 2
-     }
-    ]
-   }
-  },
-  "rows": {
-   "1": 1,
-   "2": 1,
-   "3": 1,
-   "4": 2,
-   "5": 1
   }
  },
  "season_32": {
@@ -890,12 +33,26 @@
     },
     "items": [
      {
+      "k": "teleport",
+      "cst": 0,
+      "ctyp": "season_candle",
+      "exp": 0,
+      "level": 1,
+      "to": 0,
+      "row": 0,
+      "col": 1,
+      "hrow": 0,
+      "hcol": 1,
+      "pass": false,
+      "src": "teleport_to_questap32"
+     },
+     {
       "k": "quest",
       "cst": 0,
       "ctyp": "season_candle",
       "exp": 200,
       "level": 1,
-      "to": 0,
+      "to": 1,
       "row": 0,
       "col": 0,
       "hrow": 0,
@@ -909,7 +66,7 @@
       "ctyp": "season_candle",
       "exp": 200,
       "level": 1,
-      "to": 1,
+      "to": 2,
       "row": 1,
       "col": 0,
       "hrow": 1,
@@ -923,7 +80,7 @@
       "ctyp": "season_heart",
       "exp": 0,
       "level": 1,
-      "to": 2,
+      "to": 3,
       "row": 0,
       "col": 2,
       "rw": 1,
@@ -936,7 +93,7 @@
       "ctyp": "season_heart",
       "exp": 300,
       "level": 1,
-      "to": 3,
+      "to": 4,
       "row": 1,
       "col": 2,
       "rw": 1,
@@ -2023,7 +1180,7 @@
      },
      {
       "k": "outfit_prop",
-      "cst": 1,
+      "cst": 120,
       "ctyp": "candles",
       "exp": 0,
       "level": 4,
@@ -6161,394 +5318,15 @@
       "src": "ap06unlock_ap27_fetch_05"
      }
     ]
-   },
-   "questap27manatee": {
-    "kind": "guide",
-    "tier": 3,
-    "theta": 800,
-    "tiers": {
-     "2": 400,
-     "3": 800
-    },
-    "items": [
-     {
-      "k": "quest",
-      "cst": 0,
-      "ctyp": "season_candle",
-      "exp": 400,
-      "level": 1,
-      "to": 0,
-      "row": 0,
-      "col": 0,
-      "hrow": 0,
-      "hcol": 0,
-      "pass": false,
-      "src": "ap06unlock_ap27_manatee_01"
-     },
-     {
-      "k": "outfit_prop",
-      "cst": 12,
-      "ctyp": "heart",
-      "exp": 0,
-      "level": 2,
-      "to": 0,
-      "row": 1,
-      "col": 1,
-      "hrow": 1,
-      "hcol": 1,
-      "pass": false,
-      "src": "CharSkyKid_Prop_AP27ButterflyToy"
-     },
-     {
-      "k": "heart",
-      "cst": 0,
-      "ctyp": "candles",
-      "exp": 0,
-      "level": 2,
-      "to": 1,
-      "row": 1,
-      "col": 2,
-      "hrow": 1,
-      "hcol": 2,
-      "pass": false,
-      "src": "heart_ap06unlock_ap27_manatee_01"
-     }
-    ]
-   },
-   "manatee": {
-    "kind": "tree",
-    "tier": 5,
-    "theta": 2100,
-    "tiers": {
-     "2": 300,
-     "3": 700,
-     "4": 1300,
-     "5": 2100
-    },
-    "items": [
-     {
-      "k": "emote_01",
-      "cst": 0,
-      "ctyp": "season_candle",
-      "exp": 300,
-      "level": 1,
-      "to": 0,
-      "pass": false,
-      "src": "emote_upgrade_manatee_01",
-      "row": 0,
-      "col": 0
-     },
-     {
-      "k": "companion",
-      "cst": 0,
-      "ctyp": "season_candle",
-      "exp": 0,
-      "level": 1,
-      "to": 1,
-      "pass": false,
-      "src": "companion.manatee",
-      "row": 0,
-      "col": 2
-     },
-     {
-      "k": "music",
-      "cst": 12,
-      "ctyp": "season_candle",
-      "exp": 400,
-      "level": 2,
-      "to": 0,
-      "pass": false,
-      "src": "sheet48",
-      "row": 0,
-      "col": 0
-     },
-     {
-      "k": "outfit_hair",
-      "cst": 0,
-      "ctyp": "season_candle",
-      "exp": 0,
-      "level": 2,
-      "to": 1,
-      "pass": true,
-      "src": "CharSkyKid_Hair_AP27FluffyManatee",
-      "row": 0,
-      "col": 2
-     },
-     {
-      "k": "outfit_body",
-      "cst": 18,
-      "ctyp": "season_candle",
-      "exp": 300,
-      "level": 3,
-      "to": 0,
-      "pass": false,
-      "src": "CharSkyKid_Body_AP27Herder",
-      "row": 0,
-      "col": 0
-     },
-     {
-      "k": "dye_random",
-      "cst": 24,
-      "ctyp": "season_candle",
-      "exp": 300,
-      "level": 3,
-      "to": 1,
-      "tn": "#9aa6b8",
-      "pass": false,
-      "src": "lootbox_color_random_manatee_01",
-      "row": 0,
-      "col": 1
-     },
-     {
-      "k": "dye_yellow",
-      "cst": 0,
-      "ctyp": "season_candle",
-      "exp": 0,
-      "level": 3,
-      "to": 2,
-      "tn": "#f3c430",
-      "pass": true,
-      "src": "lootbox_color_yellow_manatee_01",
-      "row": 0,
-      "col": 2
-     },
-     {
-      "k": "outfit_mask",
-      "cst": 30,
-      "ctyp": "season_candle",
-      "exp": 800,
-      "level": 4,
-      "to": 0,
-      "pass": false,
-      "src": "CharSkyKid_Mask_AP27ManateeMask",
-      "row": 0,
-      "col": 0
-     },
-     {
-      "k": "outfit_prop",
-      "cst": 0,
-      "ctyp": "season_candle",
-      "exp": 0,
-      "level": 4,
-      "to": 1,
-      "pass": true,
-      "src": "CharSkyKid_Prop_AP27ShepherdStaff",
-      "row": 0,
-      "col": 2
-     },
-     {
-      "k": "dye_random",
-      "cst": 0,
-      "ctyp": "season_candle",
-      "exp": 0,
-      "level": 4,
-      "to": 2,
-      "tn": "#9aa6b8",
-      "pass": true,
-      "src": "lootbox_color_random_manatee_02",
-      "row": 1,
-      "col": 2
-     },
-     {
-      "k": "season_heart",
-      "cst": 3,
-      "ctyp": "season_candle",
-      "exp": 0,
-      "level": 4,
-      "to": 3,
-      "tn": "#ff8c1a",
-      "pass": true,
-      "src": "heart_manatee",
-      "row": 2,
-      "col": 2
-     }
-    ]
-   },
-   "guard": {
-    "kind": "tree",
-    "tier": 6,
-    "theta": 3100,
-    "tiers": {
-     "2": 300,
-     "3": 700,
-     "4": 1300,
-     "5": 2100,
-     "6": 3100
-    },
-    "items": [
-     {
-      "k": "emote_01",
-      "cst": 0,
-      "ctyp": "season_candle",
-      "exp": 300,
-      "level": 1,
-      "to": 0,
-      "pass": false,
-      "src": "emote_upgrade_guard_01",
-      "row": 0,
-      "col": 0
-     },
-     {
-      "k": "companion",
-      "cst": 0,
-      "ctyp": "season_candle",
-      "exp": 0,
-      "level": 1,
-      "to": 1,
-      "pass": false,
-      "src": "companion.guard",
-      "row": 0,
-      "col": 2
-     },
-     {
-      "k": "outfit_hair",
-      "cst": 10,
-      "ctyp": "season_candle",
-      "exp": 400,
-      "level": 2,
-      "to": 0,
-      "pass": false,
-      "src": "CharSkyKid_Hair_AP27HelmetScarred",
-      "row": 0,
-      "col": 0
-     },
-     {
-      "k": "outfit_hair",
-      "cst": 0,
-      "ctyp": "season_candle",
-      "exp": 0,
-      "level": 2,
-      "to": 1,
-      "pass": true,
-      "src": "CharSkyKid_Hair_AP27HelmetPlumed",
-      "row": 0,
-      "col": 2
-     },
-     {
-      "k": "outfit_body",
-      "cst": 22,
-      "ctyp": "season_candle",
-      "exp": 300,
-      "level": 3,
-      "to": 0,
-      "pass": false,
-      "src": "CharSkyKid_Body_AP27Guard",
-      "row": 0,
-      "col": 0
-     },
-     {
-      "k": "dye_magenta",
-      "cst": 16,
-      "ctyp": "season_candle",
-      "exp": 300,
-      "level": 3,
-      "to": 1,
-      "tn": "#d558ae",
-      "pass": false,
-      "src": "lootbox_color_magenta_guard_01",
-      "row": 0,
-      "col": 1
-     },
-     {
-      "k": "outfit_wing",
-      "cst": 0,
-      "ctyp": "season_candle",
-      "exp": 0,
-      "level": 3,
-      "to": 2,
-      "pass": true,
-      "src": "CharSkyKid_Wing_AP27GuardCape",
-      "row": 0,
-      "col": 2
-     },
-     {
-      "k": "outfit_prop",
-      "cst": 28,
-      "ctyp": "season_candle",
-      "exp": 800,
-      "level": 4,
-      "to": 0,
-      "pass": false,
-      "src": "CharSkyKid_Prop_AP27Shield",
-      "row": 0,
-      "col": 0
-     },
-     {
-      "k": "outfit_shoes",
-      "cst": 0,
-      "ctyp": "season_candle",
-      "exp": 0,
-      "level": 4,
-      "to": 1,
-      "pass": true,
-      "src": "CharSkyKid_Feet_AP27GuardBoots",
-      "row": 0,
-      "col": 2
-     },
-     {
-      "k": "dye_random",
-      "cst": 0,
-      "ctyp": "season_candle",
-      "exp": 0,
-      "level": 4,
-      "to": 2,
-      "tn": "#9aa6b8",
-      "pass": true,
-      "src": "lootbox_color_random_guard_01",
-      "row": 1,
-      "col": 2
-     },
-     {
-      "k": "dye_white",
-      "cst": 34,
-      "ctyp": "season_candle",
-      "exp": 1000,
-      "level": 5,
-      "to": 0,
-      "tn": "#eef2f7",
-      "pass": false,
-      "src": "lootbox_color_white_guard_01",
-      "row": 0,
-      "col": 0
-     },
-     {
-      "k": "outfit_prop",
-      "cst": 0,
-      "ctyp": "season_candle",
-      "exp": 0,
-      "level": 5,
-      "to": 1,
-      "pass": true,
-      "src": "CharSkyKid_Prop_AP27Spear",
-      "row": 0,
-      "col": 2
-     },
-     {
-      "k": "season_heart",
-      "cst": 3,
-      "ctyp": "season_candle",
-      "exp": 0,
-      "level": 5,
-      "to": 2,
-      "tn": "#ff8c1a",
-      "pass": true,
-      "src": "heart_guard",
-      "row": 1,
-      "col": 2
-     }
-    ]
    }
   },
-  "rows": {
-   "1": 1,
-   "2": 1,
-   "3": 1,
-   "4": 3,
-   "5": 2
-  },
+  "rows": {},
   "partial": [
    "ap27_caretaker",
-   "ap27_oldman"
+   "ap27_oldman",
+   "guard",
+   "manatee",
+   "questap27manatee"
   ]
  },
  "season_26": {
@@ -7166,20 +5944,6 @@
       "hcol": 0,
       "pass": false,
       "src": "ap06unlock_ap25_fetch_05"
-     },
-     {
-      "k": "quest",
-      "cst": 0,
-      "ctyp": "candles",
-      "exp": 0,
-      "level": 6,
-      "to": 0,
-      "row": 11,
-      "col": 0,
-      "hrow": 9,
-      "hcol": 0,
-      "pass": false,
-      "src": "quest_leaderboard_ap25_01"
      }
     ]
    }
@@ -7765,13 +6529,39 @@
       "src": "ap06unlock_ap22_fetch_01"
      },
      {
+      "k": "outfit_neck",
+      "cst": 0,
+      "ctyp": "season_candle",
+      "exp": 0,
+      "level": 1,
+      "to": 1,
+      "row": 0,
+      "col": 2,
+      "rw": 1,
+      "pass": true,
+      "src": "CharSkyKid_Neck_AP22Pendant"
+     },
+     {
+      "k": "outfit_body",
+      "cst": 2,
+      "ctyp": "season_heart",
+      "exp": 400,
+      "level": 1,
+      "to": 2,
+      "row": 1,
+      "col": 2,
+      "rw": 1,
+      "pass": true,
+      "src": "CharSkyKid_Body_AP22Designer"
+     },
+     {
       "k": "heart",
       "cst": 0,
       "ctyp": "season_candle",
       "exp": 0,
       "level": 2,
       "to": 0,
-      "row": 1,
+      "row": 2,
       "col": 1,
       "hrow": 1,
       "hcol": 1,
@@ -7785,12 +6575,25 @@
       "exp": 400,
       "level": 2,
       "to": 1,
-      "row": 1,
+      "row": 2,
       "col": 0,
       "hrow": 1,
       "hcol": 0,
       "pass": false,
       "src": "ap06unlock_ap22_fetch_02"
+     },
+     {
+      "k": "outfit_prop",
+      "cst": 2,
+      "ctyp": "season_heart",
+      "exp": 400,
+      "level": 2,
+      "to": 2,
+      "row": 2,
+      "col": 2,
+      "rw": 1,
+      "pass": true,
+      "src": "CharSkyKid_Prop_MannequinFigurine"
      },
      {
       "k": "heart",
@@ -7799,7 +6602,7 @@
       "exp": 0,
       "level": 3,
       "to": 0,
-      "row": 2,
+      "row": 3,
       "col": 1,
       "hrow": 2,
       "hcol": 1,
@@ -7807,13 +6610,27 @@
       "src": "heart_ap06unlock_ap22_fetch_02"
      },
      {
+      "k": "heart",
+      "cst": 0,
+      "ctyp": "season_candle",
+      "exp": 0,
+      "level": 3,
+      "to": 1,
+      "row": 3,
+      "col": 2,
+      "hrow": 2,
+      "hcol": 2,
+      "pass": false,
+      "src": "heart_ap06unlock_ap22_fetch_03"
+     },
+     {
       "k": "quest",
       "cst": 0,
       "ctyp": "season_candle",
       "exp": 400,
       "level": 3,
-      "to": 1,
-      "row": 2,
+      "to": 2,
+      "row": 3,
       "col": 0,
       "hrow": 2,
       "hcol": 0,
@@ -7827,7 +6644,7 @@
       "exp": 0,
       "level": 4,
       "to": 0,
-      "row": 3,
+      "row": 4,
       "col": 1,
       "hrow": 3,
       "hcol": 1,
@@ -7841,7 +6658,7 @@
       "exp": 400,
       "level": 4,
       "to": 1,
-      "row": 3,
+      "row": 4,
       "col": 0,
       "hrow": 3,
       "hcol": 0,
@@ -7849,71 +6666,15 @@
       "src": "ap06unlock_ap22_fetch_04"
      },
      {
-      "k": "outfit_prop",
-      "cst": 0,
-      "ctyp": "candles",
-      "exp": 0,
-      "level": 5,
-      "to": 0,
-      "row": 4,
-      "col": 1,
-      "hrow": 4,
-      "hcol": 1,
-      "pass": false,
-      "src": "CharSkyKid_Prop_StonePlantStand"
-     },
-     {
-      "k": "outfit_prop",
-      "cst": 0,
-      "ctyp": "candles",
-      "exp": 0,
-      "level": 5,
-      "to": 1,
-      "row": 4,
-      "col": 2,
-      "hrow": 4,
-      "hcol": 2,
-      "pass": false,
-      "src": "CharSkyKid_Prop_DecorPillowB"
-     },
-     {
-      "k": "outfit_prop",
-      "cst": 0,
-      "ctyp": "candles",
-      "exp": 0,
-      "level": 5,
-      "to": 2,
-      "row": 5,
-      "col": 2,
-      "hrow": 5,
-      "hcol": 2,
-      "pass": false,
-      "src": "CharSkyKid_Prop_StoneSofaCorner"
-     },
-     {
-      "k": "outfit_prop",
-      "cst": 0,
-      "ctyp": "candles",
-      "exp": 0,
-      "level": 5,
-      "to": 3,
-      "row": 5,
-      "col": 1,
-      "hrow": 5,
-      "hcol": 1,
-      "pass": false,
-      "src": "CharSkyKid_Prop_StoneSofaSide"
-     },
-     {
       "k": "heart",
       "cst": 0,
       "ctyp": "season_candle",
       "exp": 0,
       "level": 5,
-      "to": 4,
-      "row": 6,
+      "to": 0,
+      "row": 5,
       "col": 1,
-      "hrow": 6,
+      "hrow": 4,
       "hcol": 1,
       "pass": false,
       "src": "heart_ap06unlock_ap22_fetch_05"
@@ -7924,8 +6685,8 @@
       "ctyp": "season_candle",
       "exp": 400,
       "level": 5,
-      "to": 5,
-      "row": 4,
+      "to": 1,
+      "row": 5,
       "col": 0,
       "hrow": 4,
       "hcol": 0,
@@ -8548,7 +7309,13 @@
     ]
    }
   },
-  "rows": {}
+  "rows": {},
+  "partial": [
+   "floatdance",
+   "muscle",
+   "princesscarry",
+   "whistle"
+  ]
  },
  "season_20": {
   "spirits": {
@@ -9800,682 +8567,6 @@
  },
  "season_16": {
   "spirits": {
-   "armwave": {
-    "kind": "tree",
-    "tier": 5,
-    "theta": 2100,
-    "tiers": {
-     "2": 300,
-     "3": 700,
-     "4": 1300,
-     "5": 2100
-    },
-    "items": [
-     {
-      "k": "emote_01",
-      "cst": 0,
-      "ctyp": "candles",
-      "exp": 300,
-      "level": 1,
-      "to": 0,
-      "pass": false,
-      "src": "emote_upgrade_armwave_01",
-      "row": 0,
-      "col": 0
-     },
-     {
-      "k": "companion",
-      "cst": 0,
-      "ctyp": "candles",
-      "exp": 0,
-      "level": 1,
-      "to": 1,
-      "pass": false,
-      "src": "companion.armwave",
-      "row": 0,
-      "col": 1
-     },
-     {
-      "k": "emote_02",
-      "cst": 4,
-      "ctyp": "heart",
-      "exp": 100,
-      "level": 2,
-      "to": 0,
-      "pass": false,
-      "src": "emote_upgrade_armwave_02",
-      "row": 0,
-      "col": 0
-     },
-     {
-      "k": "outfit_mask",
-      "cst": 35,
-      "ctyp": "candles",
-      "exp": 100,
-      "level": 2,
-      "to": 1,
-      "pass": false,
-      "src": "CharSkyKid_Mask_AP16Water",
-      "row": 0,
-      "col": 1
-     },
-     {
-      "k": "lootbox",
-      "cst": 5,
-      "ctyp": "candles",
-      "exp": 100,
-      "level": 2,
-      "to": 2,
-      "pass": false,
-      "src": "lootbox_epic_armwave_01",
-      "row": 0,
-      "col": 2
-     },
-     {
-      "k": "heart",
-      "cst": 3,
-      "ctyp": "candles",
-      "exp": 100,
-      "level": 2,
-      "to": 3,
-      "pass": false,
-      "src": "heart_armwave",
-      "row": 1,
-      "col": 2
-     },
-     {
-      "k": "emote_03",
-      "cst": 3,
-      "ctyp": "heart",
-      "exp": 150,
-      "level": 3,
-      "to": 0,
-      "pass": false,
-      "src": "emote_upgrade_armwave_03",
-      "row": 0,
-      "col": 0
-     },
-     {
-      "k": "outfit_hair",
-      "cst": 40,
-      "ctyp": "candles",
-      "exp": 150,
-      "level": 3,
-      "to": 1,
-      "pass": false,
-      "src": "CharSkyKid_Hair_AP16Water",
-      "row": 0,
-      "col": 1
-     },
-     {
-      "k": "tier_unlock",
-      "cst": 2,
-      "ctyp": "prestige",
-      "exp": 150,
-      "level": 3,
-      "to": 2,
-      "pass": false,
-      "src": "tier_unlock_armwave_01",
-      "row": 0,
-      "col": 2
-     },
-     {
-      "k": "lootbox",
-      "cst": 5,
-      "ctyp": "candles",
-      "exp": 150,
-      "level": 3,
-      "to": 3,
-      "pass": false,
-      "src": "lootbox_epic_armwave_02",
-      "row": 1,
-      "col": 2
-     },
-     {
-      "k": "emote_04",
-      "cst": 6,
-      "ctyp": "heart",
-      "exp": 267,
-      "level": 4,
-      "to": 0,
-      "pass": false,
-      "src": "emote_upgrade_armwave_04",
-      "row": 0,
-      "col": 0
-     },
-     {
-      "k": "outfit_wing",
-      "cst": 75,
-      "ctyp": "candles",
-      "exp": 267,
-      "level": 4,
-      "to": 1,
-      "pass": false,
-      "src": "CharSkyKid_Wing_AP16Water",
-      "row": 0,
-      "col": 1
-     },
-     {
-      "k": "music",
-      "cst": 15,
-      "ctyp": "candles",
-      "exp": 267,
-      "level": 4,
-      "to": 2,
-      "pass": false,
-      "src": "sheet37",
-      "row": 0,
-      "col": 2
-     }
-    ]
-   },
-   "raisetheroof": {
-    "kind": "tree",
-    "tier": 5,
-    "theta": 2100,
-    "tiers": {
-     "2": 300,
-     "3": 700,
-     "4": 1300,
-     "5": 2100
-    },
-    "items": [
-     {
-      "k": "emote_01",
-      "cst": 0,
-      "ctyp": "candles",
-      "exp": 300,
-      "level": 1,
-      "to": 0,
-      "pass": false,
-      "src": "emote_upgrade_raisetheroof_01",
-      "row": 0,
-      "col": 0
-     },
-     {
-      "k": "companion",
-      "cst": 0,
-      "ctyp": "candles",
-      "exp": 0,
-      "level": 1,
-      "to": 1,
-      "pass": false,
-      "src": "companion.raisetheroof",
-      "row": 0,
-      "col": 1
-     },
-     {
-      "k": "emote_02",
-      "cst": 4,
-      "ctyp": "heart",
-      "exp": 100,
-      "level": 2,
-      "to": 0,
-      "pass": false,
-      "src": "emote_upgrade_raisetheroof_02",
-      "row": 0,
-      "col": 0
-     },
-     {
-      "k": "outfit_mask",
-      "cst": 35,
-      "ctyp": "candles",
-      "exp": 100,
-      "level": 2,
-      "to": 1,
-      "pass": false,
-      "src": "CharSkyKid_Mask_AP16Earth",
-      "row": 0,
-      "col": 1
-     },
-     {
-      "k": "lootbox",
-      "cst": 5,
-      "ctyp": "candles",
-      "exp": 100,
-      "level": 2,
-      "to": 2,
-      "pass": false,
-      "src": "lootbox_epic_raisetheroof_02",
-      "row": 0,
-      "col": 2
-     },
-     {
-      "k": "heart",
-      "cst": 3,
-      "ctyp": "candles",
-      "exp": 100,
-      "level": 2,
-      "to": 3,
-      "pass": false,
-      "src": "heart_raisetheroof",
-      "row": 1,
-      "col": 2
-     },
-     {
-      "k": "emote_03",
-      "cst": 3,
-      "ctyp": "heart",
-      "exp": 150,
-      "level": 3,
-      "to": 0,
-      "pass": false,
-      "src": "emote_upgrade_raisetheroof_03",
-      "row": 0,
-      "col": 0
-     },
-     {
-      "k": "outfit_hair",
-      "cst": 40,
-      "ctyp": "candles",
-      "exp": 150,
-      "level": 3,
-      "to": 1,
-      "pass": false,
-      "src": "CharSkyKid_Hair_AP16Earth",
-      "row": 0,
-      "col": 1
-     },
-     {
-      "k": "tier_unlock",
-      "cst": 2,
-      "ctyp": "prestige",
-      "exp": 150,
-      "level": 3,
-      "to": 2,
-      "pass": false,
-      "src": "tier_unlock_raisetheroof_01",
-      "row": 0,
-      "col": 2
-     },
-     {
-      "k": "lootbox",
-      "cst": 5,
-      "ctyp": "candles",
-      "exp": 150,
-      "level": 3,
-      "to": 3,
-      "pass": false,
-      "src": "lootbox_epic_raisetheroof_01",
-      "row": 1,
-      "col": 2
-     },
-     {
-      "k": "emote_04",
-      "cst": 6,
-      "ctyp": "heart",
-      "exp": 267,
-      "level": 4,
-      "to": 0,
-      "pass": false,
-      "src": "emote_upgrade_raisetheroof_04",
-      "row": 0,
-      "col": 0
-     },
-     {
-      "k": "outfit_body",
-      "cst": 55,
-      "ctyp": "candles",
-      "exp": 267,
-      "level": 4,
-      "to": 1,
-      "pass": false,
-      "src": "CharSkyKid_Body_AP16WhiteCropTop",
-      "row": 0,
-      "col": 1
-     },
-     {
-      "k": "outfit_wing",
-      "cst": 75,
-      "ctyp": "candles",
-      "exp": 267,
-      "level": 4,
-      "to": 2,
-      "pass": false,
-      "src": "CharSkyKid_Wing_AP16Earth",
-      "row": 0,
-      "col": 2
-     }
-    ]
-   },
-   "twirl": {
-    "kind": "tree",
-    "tier": 5,
-    "theta": 2100,
-    "tiers": {
-     "2": 300,
-     "3": 700,
-     "4": 1300,
-     "5": 2100
-    },
-    "items": [
-     {
-      "k": "emote_01",
-      "cst": 0,
-      "ctyp": "candles",
-      "exp": 300,
-      "level": 1,
-      "to": 0,
-      "pass": false,
-      "src": "emote_upgrade_twirl_01",
-      "row": 0,
-      "col": 0
-     },
-     {
-      "k": "companion",
-      "cst": 0,
-      "ctyp": "candles",
-      "exp": 0,
-      "level": 1,
-      "to": 1,
-      "pass": false,
-      "src": "companion.twirl",
-      "row": 0,
-      "col": 1
-     },
-     {
-      "k": "emote_02",
-      "cst": 4,
-      "ctyp": "heart",
-      "exp": 100,
-      "level": 2,
-      "to": 0,
-      "pass": false,
-      "src": "emote_upgrade_twirl_02",
-      "row": 0,
-      "col": 0
-     },
-     {
-      "k": "outfit_mask",
-      "cst": 35,
-      "ctyp": "candles",
-      "exp": 100,
-      "level": 2,
-      "to": 1,
-      "pass": false,
-      "src": "CharSkyKid_Mask_AP16Wind",
-      "row": 0,
-      "col": 1
-     },
-     {
-      "k": "lootbox",
-      "cst": 5,
-      "ctyp": "candles",
-      "exp": 100,
-      "level": 2,
-      "to": 2,
-      "pass": false,
-      "src": "lootbox_epic_twirl_01",
-      "row": 0,
-      "col": 2
-     },
-     {
-      "k": "heart",
-      "cst": 3,
-      "ctyp": "candles",
-      "exp": 100,
-      "level": 2,
-      "to": 3,
-      "pass": false,
-      "src": "heart_twirl",
-      "row": 1,
-      "col": 2
-     },
-     {
-      "k": "emote_03",
-      "cst": 3,
-      "ctyp": "heart",
-      "exp": 150,
-      "level": 3,
-      "to": 0,
-      "pass": false,
-      "src": "emote_upgrade_twirl_03",
-      "row": 0,
-      "col": 0
-     },
-     {
-      "k": "outfit_hair",
-      "cst": 40,
-      "ctyp": "candles",
-      "exp": 150,
-      "level": 3,
-      "to": 1,
-      "pass": false,
-      "src": "CharSkyKid_Hair_AP16Wind",
-      "row": 0,
-      "col": 1
-     },
-     {
-      "k": "tier_unlock",
-      "cst": 2,
-      "ctyp": "prestige",
-      "exp": 150,
-      "level": 3,
-      "to": 2,
-      "pass": false,
-      "src": "tier_unlock_twirl_01",
-      "row": 0,
-      "col": 2
-     },
-     {
-      "k": "lootbox",
-      "cst": 5,
-      "ctyp": "candles",
-      "exp": 150,
-      "level": 3,
-      "to": 3,
-      "pass": false,
-      "src": "lootbox_epic_twirl_02",
-      "row": 1,
-      "col": 2
-     },
-     {
-      "k": "emote_04",
-      "cst": 6,
-      "ctyp": "heart",
-      "exp": 267,
-      "level": 4,
-      "to": 0,
-      "pass": false,
-      "src": "emote_upgrade_twirl_04",
-      "row": 0,
-      "col": 0
-     },
-     {
-      "k": "outfit_wing",
-      "cst": 75,
-      "ctyp": "candles",
-      "exp": 267,
-      "level": 4,
-      "to": 1,
-      "pass": false,
-      "src": "CharSkyKid_Wing_AP16Wind",
-      "row": 0,
-      "col": 1
-     },
-     {
-      "k": "music",
-      "cst": 15,
-      "ctyp": "candles",
-      "exp": 267,
-      "level": 4,
-      "to": 2,
-      "pass": false,
-      "src": "sheet36",
-      "row": 0,
-      "col": 2
-     }
-    ]
-   },
-   "rhythmicclap": {
-    "kind": "tree",
-    "tier": 5,
-    "theta": 2100,
-    "tiers": {
-     "2": 300,
-     "3": 700,
-     "4": 1300,
-     "5": 2100
-    },
-    "items": [
-     {
-      "k": "emote_01",
-      "cst": 0,
-      "ctyp": "candles",
-      "exp": 300,
-      "level": 1,
-      "to": 0,
-      "pass": false,
-      "src": "emote_upgrade_rhythmicclap_01",
-      "row": 0,
-      "col": 0
-     },
-     {
-      "k": "companion",
-      "cst": 0,
-      "ctyp": "candles",
-      "exp": 0,
-      "level": 1,
-      "to": 1,
-      "pass": false,
-      "src": "companion.rhythmicclap",
-      "row": 0,
-      "col": 1
-     },
-     {
-      "k": "emote_02",
-      "cst": 4,
-      "ctyp": "heart",
-      "exp": 100,
-      "level": 2,
-      "to": 0,
-      "pass": false,
-      "src": "emote_upgrade_rhythmicclap_02",
-      "row": 0,
-      "col": 0
-     },
-     {
-      "k": "outfit_mask",
-      "cst": 35,
-      "ctyp": "candles",
-      "exp": 100,
-      "level": 2,
-      "to": 1,
-      "pass": false,
-      "src": "CharSkyKid_Mask_AP16Fire",
-      "row": 0,
-      "col": 1
-     },
-     {
-      "k": "lootbox",
-      "cst": 5,
-      "ctyp": "candles",
-      "exp": 100,
-      "level": 2,
-      "to": 2,
-      "pass": false,
-      "src": "lootbox_epic_rhythmicclap_02",
-      "row": 0,
-      "col": 2
-     },
-     {
-      "k": "heart",
-      "cst": 3,
-      "ctyp": "candles",
-      "exp": 100,
-      "level": 2,
-      "to": 3,
-      "pass": false,
-      "src": "heart_rhythmicclap",
-      "row": 1,
-      "col": 2
-     },
-     {
-      "k": "emote_03",
-      "cst": 3,
-      "ctyp": "heart",
-      "exp": 150,
-      "level": 3,
-      "to": 0,
-      "pass": false,
-      "src": "emote_upgrade_rhythmicclap_03",
-      "row": 0,
-      "col": 0
-     },
-     {
-      "k": "outfit_hair",
-      "cst": 40,
-      "ctyp": "candles",
-      "exp": 150,
-      "level": 3,
-      "to": 1,
-      "pass": false,
-      "src": "CharSkyKid_Hair_AP16Fire",
-      "row": 0,
-      "col": 1
-     },
-     {
-      "k": "tier_unlock",
-      "cst": 2,
-      "ctyp": "prestige",
-      "exp": 150,
-      "level": 3,
-      "to": 2,
-      "pass": false,
-      "src": "tier_unlock_rhythmicclap_01",
-      "row": 0,
-      "col": 2
-     },
-     {
-      "k": "lootbox",
-      "cst": 5,
-      "ctyp": "candles",
-      "exp": 150,
-      "level": 3,
-      "to": 3,
-      "pass": false,
-      "src": "lootbox_epic_rhythmicclap_01",
-      "row": 1,
-      "col": 2
-     },
-     {
-      "k": "emote_04",
-      "cst": 6,
-      "ctyp": "heart",
-      "exp": 267,
-      "level": 4,
-      "to": 0,
-      "pass": false,
-      "src": "emote_upgrade_rhythmicclap_04",
-      "row": 0,
-      "col": 0
-     },
-     {
-      "k": "outfit_wing",
-      "cst": 75,
-      "ctyp": "candles",
-      "exp": 267,
-      "level": 4,
-      "to": 1,
-      "pass": false,
-      "src": "CharSkyKid_Wing_AP16Fire",
-      "row": 0,
-      "col": 1
-     },
-     {
-      "k": "music",
-      "cst": 15,
-      "ctyp": "candles",
-      "exp": 267,
-      "level": 4,
-      "to": 2,
-      "pass": false,
-      "src": "sheet34",
-      "row": 0,
-      "col": 2
-     }
-    ]
-   },
    "questap16": {
     "kind": "guide",
     "tier": 6,
@@ -10771,12 +8862,13 @@
     ]
    }
   },
-  "rows": {
-   "1": 1,
-   "2": 2,
-   "3": 2,
-   "4": 1
-  }
+  "rows": {},
+  "partial": [
+   "armwave",
+   "raisetheroof",
+   "rhythmicclap",
+   "twirl"
+  ]
  },
  "season_15": {
   "spirits": {
@@ -12815,7 +10907,7 @@
       "hrow": 3,
       "hcol": 1,
       "pass": false,
-      "src": "relaonship_ability_ap06unlock_ap08_hug"
+      "src": "relationship_ability_ap06unlock_ap08_hug"
      }
     ]
    }
@@ -13322,81 +11414,6 @@
    "playfight",
    "scare",
    "shrug"
-  ]
- },
- "season_3": {
-  "spirits": {
-   "questap03_leaderboard": {
-    "kind": "guide",
-    "tier": 2,
-    "theta": 400,
-    "tiers": {
-     "2": 400
-    },
-    "items": [
-     {
-      "k": "quest",
-      "cst": 0,
-      "ctyp": "candles",
-      "exp": 0,
-      "level": 1,
-      "to": 0,
-      "row": 0,
-      "col": 0,
-      "hrow": 0,
-      "hcol": 0,
-      "pass": false,
-      "src": "quest_leaderboard_ap03_01"
-     }
-    ]
-   }
-  },
-  "rows": {},
-  "partial": [
-   "carry",
-   "crabvoice",
-   "doublefive",
-   "lazycool",
-   "questap03",
-   "shh",
-   "tripleaxel"
-  ]
- },
- "season_2": {
-  "spirits": {
-   "questap02_leaderboard": {
-    "kind": "guide",
-    "tier": 2,
-    "theta": 400,
-    "tiers": {
-     "2": 400
-    },
-    "items": [
-     {
-      "k": "quest",
-      "cst": 0,
-      "ctyp": "candles",
-      "exp": 0,
-      "level": 1,
-      "to": 0,
-      "row": 0,
-      "col": 0,
-      "hrow": 0,
-      "hcol": 0,
-      "pass": false,
-      "src": "quest_leaderboard_eden_1"
-     }
-    ]
-   }
-  },
-  "rows": {},
-  "partial": [
-   "acknowledge",
-   "joy",
-   "kungfu",
-   "salutation",
-   "sarcastic",
-   "sass"
   ]
  },
  "elders": {
@@ -18885,259 +16902,6 @@
    "3": 1,
    "4": 1,
    "5": 1
-  }
- },
- "realm_unassigned": {
-  "spirits": {
-   "questmusic": {
-    "kind": "tree",
-    "tier": 6,
-    "theta": 3100,
-    "tiers": {
-     "2": 300,
-     "3": 700,
-     "4": 1300,
-     "5": 2100,
-     "6": 3100
-    },
-    "items": [
-     {
-      "k": "lootbox",
-      "cst": 5,
-      "ctyp": "candles",
-      "exp": 400,
-      "level": 1,
-      "to": 0,
-      "pass": false,
-      "src": "lootbox_epic_questmusic_01",
-      "row": 0,
-      "col": 0
-     },
-     {
-      "k": "music",
-      "cst": 5,
-      "ctyp": "candles",
-      "exp": 0,
-      "level": 2,
-      "to": 0,
-      "pass": false,
-      "src": "sheet38",
-      "row": 0,
-      "col": 0
-     },
-     {
-      "k": "music",
-      "cst": 10,
-      "ctyp": "candles",
-      "exp": 0,
-      "level": 2,
-      "to": 1,
-      "pass": false,
-      "src": "sheetMiniK0",
-      "row": 0,
-      "col": 1
-     },
-     {
-      "k": "lootbox",
-      "cst": 5,
-      "ctyp": "candles",
-      "exp": 400,
-      "level": 2,
-      "to": 2,
-      "pass": false,
-      "src": "lootbox_epic_questmusic_02",
-      "row": 0,
-      "col": 2
-     },
-     {
-      "k": "music",
-      "cst": 10,
-      "ctyp": "candles",
-      "exp": 0,
-      "level": 3,
-      "to": 0,
-      "pass": false,
-      "src": "sheetMiniK1",
-      "row": 0,
-      "col": 0
-     },
-     {
-      "k": "music",
-      "cst": 10,
-      "ctyp": "candles",
-      "exp": 0,
-      "level": 3,
-      "to": 1,
-      "pass": false,
-      "src": "sheetMiniK2",
-      "row": 0,
-      "col": 1
-     },
-     {
-      "k": "lootbox",
-      "cst": 5,
-      "ctyp": "candles",
-      "exp": 400,
-      "level": 3,
-      "to": 2,
-      "pass": false,
-      "src": "lootbox_epic_questmusic_03",
-      "row": 0,
-      "col": 2
-     },
-     {
-      "k": "outfit_horn",
-      "cst": 50,
-      "ctyp": "candles",
-      "exp": 0,
-      "level": 4,
-      "to": 0,
-      "pass": false,
-      "src": "CharSkyKid_Horn_MusicNote_02",
-      "row": 0,
-      "col": 0
-     },
-     {
-      "k": "music",
-      "cst": 10,
-      "ctyp": "candles",
-      "exp": 0,
-      "level": 4,
-      "to": 1,
-      "pass": false,
-      "src": "sheetMiniK3",
-      "row": 0,
-      "col": 1
-     },
-     {
-      "k": "lootbox",
-      "cst": 5,
-      "ctyp": "candles",
-      "exp": 400,
-      "level": 4,
-      "to": 2,
-      "pass": false,
-      "src": "lootbox_epic_questmusic_04",
-      "row": 0,
-      "col": 2
-     },
-     {
-      "k": "outfit_prop",
-      "cst": 250,
-      "ctyp": "candles",
-      "exp": 0,
-      "level": 5,
-      "to": 0,
-      "pass": false,
-      "src": "CharSkyKid_Prop_SequencerStation",
-      "row": 0,
-      "col": 0
-     },
-     {
-      "k": "outfit_wing",
-      "cst": 50,
-      "ctyp": "event_candle_days_of_music",
-      "exp": 0,
-      "level": 5,
-      "to": 1,
-      "pass": false,
-      "src": "CharSkyKid_Wing_BandJacket",
-      "row": 0,
-      "col": 1
-     },
-     {
-      "k": "lootbox",
-      "cst": 5,
-      "ctyp": "candles",
-      "exp": 400,
-      "level": 5,
-      "to": 2,
-      "pass": false,
-      "src": "lootbox_epic_questmusic_05",
-      "row": 0,
-      "col": 2
-     },
-     {
-      "k": "outfit_prop",
-      "cst": 125,
-      "ctyp": "candles",
-      "exp": 0,
-      "level": 6,
-      "to": 0,
-      "pass": false,
-      "src": "CharSkyKid_Prop_Saxophone",
-      "row": 0,
-      "col": 0
-     },
-     {
-      "k": "outfit_hair",
-      "cst": 55,
-      "ctyp": "candles",
-      "exp": 0,
-      "level": 6,
-      "to": 1,
-      "pass": false,
-      "src": "CharSkyKid_Hair_MarchingBand",
-      "row": 0,
-      "col": 1
-     }
-    ]
-   },
-   "tgc_peggyc_creatorcastle": {
-    "kind": "tree",
-    "tier": 3,
-    "theta": 700,
-    "tiers": {
-     "2": 300,
-     "3": 700
-    },
-    "items": [
-     {
-      "k": "quest",
-      "cst": 0,
-      "ctyp": "candles",
-      "exp": 0,
-      "level": 1,
-      "to": 0,
-      "pass": false,
-      "src": "quest_leaderboard_peggy_1",
-      "row": 0,
-      "col": 0
-     },
-     {
-      "k": "outfit_prop",
-      "cst": 0,
-      "ctyp": "candles",
-      "exp": 0,
-      "level": 2,
-      "to": 0,
-      "pass": false,
-      "src": "CharSkyKid_Prop_MicStandWhite",
-      "row": 0,
-      "col": 0
-     },
-     {
-      "k": "quest",
-      "cst": 0,
-      "ctyp": "candles",
-      "exp": 0,
-      "level": 2,
-      "to": 1,
-      "pass": false,
-      "src": "quest_leaderboard_peggy_2",
-      "row": 0,
-      "col": 1
-     }
-    ]
-   }
-  },
-  "rows": {
-   "1": 1,
-   "2": 1,
-   "3": 1,
-   "4": 1,
-   "5": 1,
-   "6": 1
   }
  }
 }
