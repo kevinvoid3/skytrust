@@ -245,6 +245,13 @@ body.compact .lv-now { font-size: 8px; padding: 1px 3px; }
     margin-left: auto;
     margin-right: auto;
 }
+/* 嚮導的每一列靠左、不置中：任務欄 (col0) 永遠貼在 level-row 左緣。
+   隱藏季節限定物品後右欄被整欄濾掉（isHidden），帶子變窄；若還置中，
+   任務欄會往右飄出一塊空白。改用 margin-left:0 + margin-right:auto，
+   靠 flex item 的 auto margin 把整列推到左邊（auto margin 會蓋過
+   .level-row 的 align-items:center）。Lv 標籤不是 .items-row，不受影響，
+   仍由 align-items:center 置中。先祖樹（非 .is-guide）維持原本置中。 */
+.is-guide .items-row { margin-left: 0; margin-right: auto; }
 .item { width: 78px; text-align: center; cursor: pointer; border: 1px solid var(--item-border); border-radius: 14px; padding: 4px;
   position: relative; box-shadow: var(--item-shadow);
   transition: border-color 0.2s, background-color 0.2s, transform 0.2s, opacity 0.2s, box-shadow 0.2s; background-color: var(--item-bg); flex-shrink: 0; display: flex; flex-direction: column; justify-content: space-between; user-select: none; }
