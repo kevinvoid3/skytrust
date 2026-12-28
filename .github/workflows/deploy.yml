@@ -251,7 +251,7 @@ jobs:
           for lang in ("zh-hant", "zh", "en"):
               if not i18n.get(lang):
                   bad(f"i18n 缺 {lang}")
-          ALLOW = "https://skyinfoweb.pages.dev/"     # 跟 spirit.html 的 CSP img-src 一致
+          ALLOW = "https://skyinfo-image.pages.dev/"     # 跟 spirit.html 的 CSP img-src 一致
           for k, v in images.items():
               if any(u and not str(u).startswith(ALLOW) for u in (v if isinstance(v, list) else [v])):
                   bad(f"圖片網址不在 CSP 白名單：{k}"); break
@@ -271,6 +271,62 @@ jobs:
               for e in errors[:20]: print("::error::" + e)
               sys.exit(1)
           print(f"檢查通過：項目 {m or '（無）'} -> {n}")
+          EOF
+
+      - name: Report new missing images
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          # 只提醒、不擋部署。列的是「兌換樹上用得到，但沒有圖」的項目；
+          # 已經不在樹上的孤兒鍵不算。跟上一個 commit 比，只列這次新增的。
+          # 只印節點名與類別（本來就公開在 data/ 裡）。
+          python3 - "$RUNNER_TEMP/build/config/manifest.json" <<'EOF'
+          import json, os, subprocess, sys
+          def load(p):
+              return json.load(open(p, encoding="utf-8"))
+          def head(p):
+              try:
+                  return json.loads(subprocess.run(["git", "show", f"HEAD:{p}"],
+                                                   capture_output=True, check=True).stdout)
+              except Exception:
+                  return {}
+          def used(data):
+              return {i["src"]: (g, sp, i["k"]) for g, v in data.items() if g != "_meta"
+                      for sp, s in v["spirits"].items() for i in s["items"]}
+          def urls(v):
+              return [u for u in (v if isinstance(v, list) else [v]) if u]
+
+          files = set(load(sys.argv[1])["files"].values())
+          def missing(data, images):
+              """{節點名: 原因}"""
+              out = {}
+              for src in used(data):
+                  us = urls(images.get(src, ""))
+                  if not us:
+                      out[src] = "沒有對應的圖"
+                  elif any(u.split("/image/", 1)[-1] not in files for u in us):
+                      out[src] = "網址不在 manifest（圖被移走或改名）"
+              return out
+
+          data = load("data/spirits.data.json")
+          now = missing(data, load("data/spirits.images.json"))
+          # 舊的只看「空白」：上一版的網址本來就可能因為換資料夾而對不上新 manifest
+          old_img = head("data/spirits.images.json")
+          old = {s for s in used(head("data/spirits.data.json")) if not urls(old_img.get(s, ""))}
+          new = sorted(s for s in now if s not in old)
+
+          where = used(data)
+          lines = [f"### 圖片檢查\n\n新增缺圖 **{len(new)}** 個，目前共缺 {len(now)} 個。\n"]
+          if new:
+              print(f"::warning::新增缺圖 {len(new)} 個，清單在這個步驟的 log 與執行摘要")
+              lines.append("| 節點 | 類別 | 先祖 | 原因 |\n|---|---|---|---|")
+              for s in new:
+                  g, sp, k = where[s]
+                  print(f"  {s}  [{k}]  {g}/{sp}  {now[s]}")
+                  lines.append(f"| `{s}` | {k} | {g}/{sp} | {now[s]} |")
+          else:
+              print(f"沒有新增缺圖（目前共缺 {len(now)} 個）")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as fh:
+              fh.write("\n".join(lines) + "\n")
           EOF
 
       - name: Guard — only data/ may change
