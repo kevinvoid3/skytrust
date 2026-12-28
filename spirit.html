@@ -7,7 +7,7 @@
      'unsafe-inline' 拿不掉 —— 整頁是單檔內嵌 script 與 onclick 屬性，
      所以這道 CSP 擋不了「已經存在的 XSS 執行」，只擋得了外傳與外部載入。
      frame-ancestors 用 meta 無效（只能走 HTTP header），要防嵌入得在 Pages 設 header。 -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https://skyinfoweb.pages.dev data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https://skyinfo-image.pages.dev data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- ── SEO：搜尋結果與分享預覽 ── 網址改了要一起改 canonical / og:url / JSON-LD ── -->
 <meta name="description" content="計算《Sky 光·遇》季節先祖、嚮導、常駐先祖與長老的兌換樹：解鎖需要多少季蠟、好感度門檻、還需幾天。支援季卡標示、跨季搜尋、分享連結與單檔離線版。">
