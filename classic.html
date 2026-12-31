@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<!-- CSP 跟 spirit.html 一樣：沒有後端，只擋外部腳本載入與資料外傳。 -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https://skyinfo-image.pages.dev data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- ── SEO ── 網址改了要一起改 canonical / og:url ── -->
+<meta name="description" content="《Sky 光·遇》舊版先祖兌換樹：過往季節先祖與活動先祖的整棵兌換樹、解鎖順序與蠟燭花費試算。進度與先祖計算器共用，免登入。">
+<link rel="canonical" href="https://kevinvoid3.github.io/skytrust/classic.html">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#66a6ff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="光遇工具站 Sky Tools">
+<meta property="og:title" content="光遇舊版兌換樹｜過往季節與活動先祖 | Sky Classic Spirit Trees">
+<meta property="og:description" content="《Sky 光·遇》舊版先祖兌換樹：過往季節先祖與活動先祖的整棵兌換樹、解鎖順序與蠟燭花費試算。">
+<meta property="og:url" content="https://kevinvoid3.github.io/skytrust/classic.html">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
+<title>光遇舊版兌換樹｜過往季節與活動先祖 | Sky Classic Spirit Trees</title>
+
+<style>
+/* 色盤與語意層沿用 spirit.html，兩頁看起來是同一個站 */
+:root {
+    --bg-color: #f4f6f8;
+    --text-color: #333;
+    --text-muted: #666;
+    --card-bg: #ffffff;
+    --header-bg: linear-gradient(135deg, #66a6ff, #89f7fe);
+    --border-color: #e0e0e0;
+    --primary-color: #66a6ff;
+    --danger-color: #e74c3c;
+    --success-color: #4a9ed4;
+    --success-bg: #eef6fc;
+    --season-color: #ff9800;
+    --item-bg: #fdfdfd;
+    --icon-bg: #3a4a63;          /* 圖示底板不跟主題走：遊戲 UI 圖是白色線稿 */
+    --icon-border: rgba(58,74,99,0.25);
+    --shadow: 0 4px 12px rgba(0,0,0,0.08);
+    --item-shadow: 0 1px 2px rgba(0,0,0,0.06);
+    --item-shadow-hover: 0 6px 14px rgba(0,0,0,0.18);
+    --edge: #c9d1db;             /* 樹上的連線 */
+    --edge-on: var(--success-color);
+
+    /* 樹的格子。改這裡就好，JS 從這裡讀，不另外寫死 */
+    --tw: 78px;   /* 項目寬 */
+    --th: 94px;   /* 項目高 */
+    --ux: 94px;   /* x 一格 */
+    --uy: 110px;  /* y 一格（遊戲座標 y 往上） */
+}
+[data-theme="dark"] {
+    --bg-color: #1a1a20;
+    --text-color: #f0f0f0;
+    --text-muted: #aaa;
+    --card-bg: #2a2a35;
+    --header-bg: linear-gradient(135deg, #1e3c72, #2a5298);
+    --border-color: #444;
+    --primary-color: #4e8cf5;
+    --item-bg: #33333e;
+    --success-bg: #07121f;
+    --season-color: #d35400;
+    --shadow: 0 4px 12px rgba(0,0,0,0.3);
+    --item-shadow: 0 1px 2px rgba(0,0,0,0.35);
+    --item-shadow-hover: 0 6px 16px rgba(0,0,0,0.55);
+    --edge: #555b6a;
+}
+body.compact {
+    --tw: 56px; --th: 66px; --ux: 68px; --uy: 80px;
+}
+
+* { box-sizing: border-box; }
+body { font-family: "Segoe UI", -apple-system, sans-serif; background-color: var(--bg-color); margin: 0; color: var(--text-color); transition: background-color 0.3s, color 0.3s; }
+
+header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    background: var(--header-bg); color: #fff; padding: 15px 20px; box-shadow: 0 2px 6px rgba(0,0,0,0.15); gap: 10px; }
+.header-title { flex: 1; font-size: 20px; font-weight: bold; letter-spacing: 1px; text-align: center; min-width: 200px; }
+.top-controls, .top-left-controls { display: flex; gap: 8px; align-items: center; }
+#ui-lang-label { font-size: 12px; font-weight: bold; color: rgba(255,255,255,0.9); display: none; }
+.top-btn, .top-select { background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.4); color: #fff; padding: 6px 12px;
+    border-radius: 20px; cursor: pointer; font-size: 12px; text-decoration: none; outline: none; }
+.top-btn:hover, .top-select:hover { background: rgba(255,255,255,0.4); }
+.top-select option { background: #333; color: #fff; }
+
+.dashboard { background: var(--card-bg); padding: 18px 20px; margin: 20px auto; width: 95%; max-width: 850px;
+    border-radius: 16px; box-shadow: var(--shadow); border: 1px solid var(--border-color); }
+.controls { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; }
+.controls select, .controls button { padding: 7px 10px; border-radius: 8px; border: 1px solid var(--border-color);
+    background: var(--bg-color); color: var(--text-color); font-size: 13px; cursor: pointer; }
+.controls select { font-weight: bold; }
+.controls button.danger { color: var(--danger-color); }
+.toggle { display: flex; align-items: center; gap: 5px; font-size: 13px; cursor: pointer; user-select: none; }
+.note { text-align: center; font-size: 12px; color: var(--text-muted); margin-top: 10px; }
+.note a { color: var(--primary-color); }
+
+.totals { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 12px; font-size: 13px; font-weight: bold;
+    margin: 14px 0 0; color: var(--text-muted); }
+.total-tag { display: flex; align-items: center; gap: 6px; background: var(--bg-color); padding: 6px 12px;
+    border-radius: 8px; border: 1px solid var(--border-color); }
+.total-tag b { font-weight: 900; color: var(--success-color); font-size: 15px; }
+.progress { width: 100%; height: 10px; background: var(--border-color); border-radius: 5px; overflow: hidden; margin: 14px 0 0; }
+.progress > div { height: 100%; width: 0; background: var(--success-color); transition: width 0.4s ease; }
+
+/* 新版／舊版 分頁列（spirit.html 與 classic.html 各一份，改的時候兩邊一起改） */
+.tree-tabs { display: flex; justify-content: center; gap: 6px; margin: 16px auto 0; padding: 4px; width: max-content; max-width: 95%;
+    background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 14px; box-shadow: var(--shadow); }
+.tree-tabs a { padding: 8px 18px; border-radius: 10px; font-size: 14px; font-weight: bold; text-decoration: none; color: var(--text-muted); }
+.tree-tabs a:hover { color: var(--text-color); }
+.tree-tabs a[aria-current="page"] { background: var(--primary-color); color: #fff; }
+.tree-tabs a:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 2px; }
+
+/* 代幣圖是白色線稿。不墊底板：淺色主題直接壓成深灰（brightness），深色主題維持白色，
+   看起來就跟旁邊的字同一個調子。季蠟的橘色寫在元素上，兩種主題都一樣。載不到就退回 emoji */
+.cur { display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; flex: none;
+    width: 14px; height: 14px; margin: 0 3px 0 0; }
+.cur img { display: block; width: 100%; height: 100%; object-fit: contain; filter: brightness(0.4); }
+[data-theme="dark"] .cur img { filter: none; }
+.cur.glyph { font-size: 10px; line-height: 14px; }
+body.exporting button, body.exporting input { display: none !important; }
+body.exporting .item { transform: none !important; transition: none !important; }
+
+/* 活動篩選 */
+.events { display: none; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 14px; padding-top: 14px;
+    border-top: 1px dashed var(--border-color); }
+.events.on { display: flex; }
+.chip { font-size: 12px; padding: 5px 10px; border-radius: 14px; border: 1px solid var(--border-color);
+    background: var(--bg-color); color: var(--text-muted); cursor: pointer; user-select: none; }
+.chip.on { background: var(--success-bg); border-color: var(--success-color); color: var(--text-color); }
+.chip.all { font-weight: bold; }
+
+/* 卡片 */
+#cards { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 18px; padding: 0 12px 40px; }
+.card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 16px; box-shadow: var(--shadow);
+    padding: 14px 16px 12px; min-width: 200px; }
+.card h3 { margin: 0 0 4px; font-size: 15px; text-align: center; }
+.card .sub { text-align: center; font-size: 11px; color: var(--text-muted); margin-bottom: 10px; min-height: 14px; }
+.card .actions { text-align: center; margin-bottom: 8px; }
+.card .actions button { font-size: 11px; padding: 3px 9px; border-radius: 10px; border: 1px solid var(--border-color);
+    background: var(--bg-color); color: var(--text-muted); cursor: pointer; }
+.tree { position: relative; margin: 0 auto; }
+.tree svg { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+.tree line { stroke: var(--edge); stroke-width: 3; stroke-linecap: round; }
+.tree line.on { stroke: var(--edge-on); }
+.foot { margin-top: 12px; padding-top: 8px; border-top: 1px dashed var(--border-color); font-size: 12px;
+    color: var(--text-muted); display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 12px; }
+.foot b { color: var(--text-color); }
+
+/* 項目：尺寸由 --tw/--th 決定，絕對定位在樹上 */
+.item { position: absolute; width: var(--tw); height: var(--th); text-align: center; cursor: pointer;
+    border: 1px solid var(--border-color); border-radius: 14px; padding: 4px; background: var(--item-bg);
+    box-shadow: var(--item-shadow); transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s; }
+.item:hover { transform: translateY(-3px); box-shadow: var(--item-shadow-hover); z-index: 2; }
+.item:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 2px; }
+.item.unlocked { border-color: var(--success-color); background: var(--success-bg); }
+.item.blocked { cursor: not-allowed; }
+/* 還不能換的只淡化圖案、底板不淡：整塊一起淡，淺色主題會變成一片灰藍，跟旁邊的深底打架 */
+.item.blocked .tint-tile > img { opacity: 0.45; }
+.item.excluded { opacity: 0.4; }
+.item > img, .item > .tint-tile { display: block; width: 50px; height: 50px; margin: 0 auto; padding: 4px; border-radius: 12px;
+    object-fit: contain; background: var(--icon-bg); border: 1px solid var(--icon-border); }
+.tint-tile > img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.item div { font-size: 10px; margin-top: 3px; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 500; }
+.item div.cost { font-size: 9px; color: var(--text-muted); }
+/* 季卡角標：該季的季節項鍊，同 spirit.html；圖載不到才退成 ✦ */
+.item .pass { position: absolute; top: 0; left: 6px; width: 19px; height: 19px; z-index: 2; font-style: normal;
+    display: flex; align-items: center; justify-content: center; pointer-events: none; font-size: 10px; line-height: 1; color: #fff;
+    filter: drop-shadow(0 1px 1.5px rgba(0,0,0,0.45)); }
+.item .pass img { width: 150%; height: 150%; object-fit: contain; }
+.item .pass.glyph { width: 14px; height: 14px; top: 2px; left: 9px; filter: none; border-radius: 50%; background: rgba(0,0,0,0.58);
+    box-shadow: 0 0 0 1px rgba(255,255,255,0.45), 0 0 0 2px rgba(0,0,0,0.22); }
+.item .pass.glyph::after { content: '✦'; }
+body.compact .item .pass { width: 15px; height: 15px; left: 3px; }
+body.compact .item .pass.glyph { width: 12px; height: 12px; left: 5px; font-size: 8px; }
+body.compact .item { padding: 3px; border-radius: 10px; }
+body.compact .item > img, body.compact .item > .tint-tile { width: 40px; height: 40px; padding: 3px; border-radius: 9px; }
+body.compact .item div.nm { display: none; }
+
+.empty { text-align: center; color: var(--text-muted); padding: 40px 20px; }
+#toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 1001; display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
+.toast { background: rgba(30,30,40,0.92); color: #fff; padding: 10px 16px; border-radius: 10px; font-size: 13px; animation: fade 2.6s forwards; }
+@keyframes fade { 0%{opacity:0;transform:translateY(8px)} 10%{opacity:1;transform:none} 80%{opacity:1} 100%{opacity:0} }
+</style>
+</head>
+<body>
+
+<header>
+    <div class="top-left-controls">
+        <span id="ui-lang-label">語言</span>
+        <select id="langSelect" class="top-select" onchange="changeLang()">
+            <option value="zh-hant">繁體中文</option>
+            <option value="zh">简体中文</option>
+            <option value="en">English</option>
+        </select>
+    </div>
+    <div class="header-title" id="ui-title">舊版兌換樹</div>
+    <div class="top-controls">
+        <button class="top-btn" onclick="toggleTheme()">🌓 Theme</button>
+        <a href="index.html" class="top-btn">🏠 Home</a>
+    </div>
+</header>
+
+<nav class="tree-tabs" id="treeTabs">
+    <a href="spirit.html" id="tab-new">新版兌換樹</a>
+    <a href="classic.html" id="tab-old" aria-current="page">舊版兌換樹</a>
+</nav>
+
+<div class="dashboard">
+    <div class="controls">
+        <select id="profileSelect" onchange="switchProfile()" aria-label="profile"></select>
+        <select id="groupSelect" onchange="switchGroup()" aria-label="group"></select>
+        <select id="modeSelect" onchange="switchMode()" aria-label="mode">
+            <option value="seq" id="ui-mode-seq">從頭開始</option>
+            <option value="free" id="ui-mode-free">全開放</option>
+        </select>
+        <label class="toggle"><input type="checkbox" id="passToggle" onchange="togglePass()"><span id="ui-pass">不計季卡項目</span></label>
+        <label class="toggle"><input type="checkbox" id="compactToggle" onchange="toggleCompact()"><span id="ui-compact">緊湊模式</span></label>
+        <button onclick="exportImage()" id="ui-img">🖼️ 匯出圖片</button>
+        <button class="danger" onclick="resetGroup()" id="ui-reset">重置這一組</button>
+    </div>
+    <div class="events" id="events"></div>
+    <div class="totals" id="totals"></div>
+    <div class="progress"><div id="progressBar"></div></div>
+    <div class="note" id="ui-note"></div>
+</div>
+
+<svg id="tintDefs" width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true"></svg>
+<div id="cards"></div>
+<div id="toast"></div>
+
+<script src="export-image.js"></script>
+<script>
+'use strict';
+/* 舊版兌換樹（普通樹）。資料來自 build_classic.py 的 classic.*.json。
+
+   進度跟 spirit.html 共用：同一份方案清單（spiritProfiles / currentSpiritProfileId），
+   同一種鍵 <方案>_season_data_<先祖代碼>_<src>。所以：
+     - spirit.html 的匯出／匯入會一起帶走這頁的進度（它收的是 <方案>_season_data_*）
+     - 遊戲把某隻改成分層樹後，那隻移到 spirit.html，已勾的項目照樣是勾的 */
+
+const uiDict = {
+    'zh-hant': { lang: '語言', title: '舊版兌換樹', imgAll: '🖼️ 匯出圖片', imgWait: '圖片產生中…', imgMissing: '有 {n} 張圖示載不到，圖片裡會是空的', imgFail: '匯出圖片失敗', tabNew: '新版兌換樹', tabOld: '舊版兌換樹', pass: '不計季卡項目', compact: '緊湊模式',
+        reset: '重置這一組', resetSpirit: '重置', resetAsk: '確定要清掉這一組的勾選？', resetSpiritAsk: '確定要清掉這隻先祖的勾選？',
+        total: '總需', spent: '已花', left: '還需', items: '項目', allEvents: '全部活動', noEvents: '全部隱藏',
+        needParent: '要先換下面那一格', note: '進度與「新版兌換樹」共用同一個方案；方案的新增、刪除與匯出請到新版兌換樹。',
+        loadFail: '資料載入失敗，請稍後重新整理。', empty: '這一組目前沒有要顯示的先祖。', saveFail: '⚠️ 進度存不進去（瀏覽器儲存空間已滿或被封鎖）',
+        evCur: '活動貨幣', passMark: '季卡限定',
+        modeSeq: '從頭開始', modeFree: '全開放',
+        modeTip: '從頭開始：要先換下面那一格才能勾，跟遊戲一樣。全開放：任何一格都能直接勾，適合以前已經拿到部分物品的情況。' },
+    'zh': { lang: '语言', title: '旧版兑换树', imgAll: '🖼️ 导出图片', imgWait: '图片生成中…', imgMissing: '有 {n} 张图标加载不到，图片里会是空的', imgFail: '导出图片失败', tabNew: '新版兑换树', tabOld: '旧版兑换树', pass: '不计季卡项目', compact: '紧凑模式',
+        reset: '重置这一组', resetSpirit: '重置', resetAsk: '确定要清掉这一组的勾选？', resetSpiritAsk: '确定要清掉这只先祖的勾选？',
+        total: '总需', spent: '已花', left: '还需', items: '项目', allEvents: '全部活动', noEvents: '全部隐藏',
+        needParent: '要先换下面那一格', note: '进度与“新版兑换树”共用同一个方案；方案的新增、删除与导出请到新版兑换树。',
+        loadFail: '数据载入失败，请稍后刷新。', empty: '这一组目前没有要显示的先祖。', saveFail: '⚠️ 进度存不进去（浏览器存储空间已满或被阻止）',
+        evCur: '活动货币', passMark: '季卡限定',
+        modeSeq: '从头开始', modeFree: '全开放',
+        modeTip: '从头开始：要先换下面那一格才能勾，跟游戏一样。全开放：任何一格都能直接勾，适合以前已经拿到部分物品的情况。' },
+    'en': { lang: 'Lang', title: 'Classic Spirit Trees', imgAll: '🖼️ Save image', imgWait: 'Creating image...', imgMissing: '{n} icons could not be loaded and are left blank', imgFail: 'Could not create the image', tabNew: 'New Trees', tabOld: 'Classic Trees', pass: 'Exclude pass items', compact: 'Compact',
+        reset: 'Reset group', resetSpirit: 'Reset', resetAsk: 'Clear all checks in this group?', resetSpiritAsk: 'Clear all checks for this spirit?',
+        total: 'Total', spent: 'Spent', left: 'Left', items: 'Items', allEvents: 'All events', noEvents: 'Hide all',
+        needParent: 'Unlock the node below first', note: 'Progress is shared with New Trees; add, delete or export profiles there.',
+        loadFail: 'Could not load data. Please refresh later.', empty: 'Nothing to show in this group.', saveFail: '⚠️ Could not save progress (storage full or blocked)',
+        evCur: 'Event Currency', passMark: 'Season Pass',
+        modeSeq: 'From scratch', modeFree: 'Open all',
+        modeTip: 'From scratch: a node can only be checked after the one below it, like in the game. Open all: check any node directly, for items you already own.' },
+};
+
+/* 幣別。活動貨幣每個活動一種（event_candle_days_of_*），遊戲裡統稱「活動貨幣」 */
+const CURRENCIES = {
+    season_candle: { 'zh-hant': '季蠟', 'zh': '季蜡', 'en': 'S.Candle', icon: '🕯️' },
+    candles:       { 'zh-hant': '蠟燭', 'zh': '蜡烛', 'en': 'Candle', icon: '🕯' },
+    heart:         { 'zh-hant': '愛心', 'zh': '爱心', 'en': 'Heart', icon: '💛' },
+    season_heart:  { 'zh-hant': '季節之心', 'zh': '季节之心', 'en': 'S.Heart', icon: '💙' },
+    prestige:      { 'zh-hant': '升華蠟燭', 'zh': '升华蜡烛', 'en': 'Ascended', icon: '✨' },
+};
+const CUR_ORDER = ['candles', 'heart', 'season_candle', 'season_heart', 'prestige'];
+/* 活動貨幣 -> 用它的先祖名。每次 render 依目前這一組重建。
+   遊戲字串只有統稱「活動貨幣」，沒有各活動的名字，所以借先祖名來分辨。 */
+let curOwners = new Map();
+function curLabel(code) {
+    const c = CURRENCIES[code];
+    if (c) return c[currentLang] || c.en;
+    const ev = uiDict[currentLang].evCur;
+    const owners = curOwners.get(code);
+    if (!owners || !owners.size) return ev;
+    const names = [...owners].map(spiritName);
+    return `${ev}（${names.length > 2 ? names.slice(0, 2).join('・') + '…' : names.join('・')}）`;
+}
+/* 代幣圖。網址在 images 的 cur.<ctyp>，季蠟與季心另有各季自己的 cur.<ctyp>.season_NN。
+   季蠟染橘色，跟遊戲一樣，也才分得出白色的一般蠟燭。 */
+const CUR_TINT = { season_candle: '#ff8c1a', season_heart: '#ff8c1a' };
+const curEmoji = code => (CURRENCIES[code] || {}).icon || '🎟️';
+function curImg(code, group) {
+    const w = document.createElement('span');
+    w.className = 'cur';
+    w.title = curLabel(code);
+    const glyph = () => { w.classList.add('glyph'); w.textContent = curEmoji(code); };
+    const url = firstFrame(imageData[`cur.${code}.${group}`] || imageData[`cur.${code}`]);
+    if (!url) { glyph(); return w; }
+    const img = document.createElement('img');
+    img.alt = curLabel(code);
+    if (CUR_TINT[code]) img.style.filter = tintFilter(CUR_TINT[code]);
+    img.onerror = glyph;
+    img.src = url;
+    w.appendChild(img);
+    return w;
+}
+function curRank(code) { const i = CUR_ORDER.indexOf(code); return i < 0 ? 99 : i; }
+
+let currentLang = localStorage.getItem('sky_tool_lang') || 'zh-hant';
+if (!uiDict[currentLang]) currentLang = 'zh-hant';
+let classicData = {}, i18nData = {}, imageData = {};
+let currentGroup = localStorage.getItem('classic_group') || '';
+let excludePass = localStorage.getItem('classic_exclude_pass') === '1';
+/* 勾選模式。seq＝從頭開始（照 dep 一格一格換），free＝全開放（任何一格都能勾）。
+   兩種模式共用同一份進度，切換時不改任何已勾的項目 —— 全開放勾過的，
+   回到從頭開始照樣保留，只是之後再勾新的又要照順序。 */
+let checkMode = localStorage.getItem('classic_mode') === 'free' ? 'free' : 'seq';
+let hiddenEvents = new Set();
+try { hiddenEvents = new Set(JSON.parse(localStorage.getItem('classic_hidden_events') || '[]')); } catch (_) {}
+
+/* --- 方案：跟 spirit.html 同一份 --- */
+let spiritProfiles;
+try {
+    const raw = JSON.parse(localStorage.getItem('spiritProfiles'));
+    spiritProfiles = Array.isArray(raw) && raw.length ? raw : null;
+} catch (_) { spiritProfiles = null; }
+if (!spiritProfiles) spiritProfiles = [{ id: 'spirit_default', name: '預設方案 / Default' }];
+let currentProfileId = localStorage.getItem('currentSpiritProfileId') || spiritProfiles[0].id;
+if (!spiritProfiles.some(p => p.id === currentProfileId)) currentProfileId = spiritProfiles[0].id;
+
+/* --- i18n：缺字串時退到繁中、再退到英文、最後才是代碼 ---
+   英文那層對應遊戲本身的行為：中文字串檔缺的鍵，遊戲會退回 Base（英文）。
+   例如 name_little_witch 只有英文的 Brigitta。 */
+function t18(key) {
+    for (const l of [currentLang, 'zh-hant', 'en']) {
+        const v = i18nData[l] && i18nData[l][key];
+        if (v) return v;
+    }
+    return key.split('.').slice(1).join('.') || key;
+}
+const groupName  = g  => t18(`group.${g}`);
+const spiritName = sp => t18(`spirit.${sp}`);
+const itemName   = k  => t18(`item.${k}`);
+
+/* --- 圖片：節點專屬圖 > 類別共用圖；陣列是動作 gif 的影格 --- */
+function imageOf(src, k) {
+    if (src && imageData[src]) return imageData[src];
+    if (k && imageData['item.' + k]) return imageData['item.' + k];
+    return '';
+}
+const firstFrame = v => Array.isArray(v) ? (v[0] || '') : (v || '');
+const PLACEHOLDER = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MCIgaGVpZ2h0PSI1MCI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iIzU1NiIvPjwvc3ZnPg==';
+const animated = [];
+let animTick = 0, animTimer = null;
+function registerAnimation(img, frames) {
+    frames.forEach(u => { const p = new Image(); p.src = u; });
+    animated.push({ img, frames });
+    if (!animTimer) animTimer = setInterval(() => {
+        animTick++;
+        for (const a of animated) if (a.img.isConnected) a.img.src = a.frames[animTick % a.frames.length];
+    }, 400);
+}
+/* 白色線稿染色（染料、季心）：同 spirit.html，feColorMatrix 把 RGB 壓成定值 */
+const tintCache = new Map();
+function tintFilter(color) {
+    if (tintCache.has(color)) return tintCache.get(color);
+    const m = /^#?([0-9a-f]{6})$/i.exec(String(color).trim());
+    if (!m) return '';
+    const n = parseInt(m[1], 16), NS = 'http://www.w3.org/2000/svg', id = 'tint-' + m[1].toLowerCase();
+    const f = document.createElementNS(NS, 'filter');
+    f.setAttribute('id', id);
+    f.setAttribute('color-interpolation-filters', 'sRGB');
+    const cm = document.createElementNS(NS, 'feColorMatrix');
+    cm.setAttribute('type', 'matrix');
+    cm.setAttribute('values', `0 0 0 0 ${(n >> 16 & 255) / 255} 0 0 0 0 ${(n >> 8 & 255) / 255} 0 0 0 0 ${(n & 255) / 255} 0 0 0 1 0`);
+    f.appendChild(cm);
+    document.getElementById('tintDefs').appendChild(f);
+    tintCache.set(color, `url(#${id})`);
+    return `url(#${id})`;
+}
+function applyTint(img, tn) {
+    const f = tn && tintFilter(tn);
+    if (f) img.style.filter = f;
+    const tile = document.createElement('span');
+    tile.className = 'tint-tile';
+    tile.appendChild(img);
+    return tile;
+}
+
+/* --- 進度鍵：與 spirit.html 的 srcKey / item.key 完全相同 --- */
+const srcKey = src => String(src || '').replace(/[^A-Za-z0-9_]/g, '_');
+const keyOf = (code, src) => `season_data_${code}_${srcKey(src)}`;
+function readFlag(key) {
+    try { return localStorage.getItem(`${currentProfileId}_${key}`) === 'true'; } catch (_) { return false; }
+}
+function writeFlags(pairs) {
+    try { pairs.forEach(([k, v]) => localStorage.setItem(`${currentProfileId}_${k}`, v)); }
+    catch (e) { console.error('[save]', e); showToast(uiDict[currentLang].saveFail); }
+}
+
+function showToast(msg) {
+    const el = document.createElement('div');
+    el.className = 'toast';
+    el.textContent = msg;
+    document.getElementById('toast').appendChild(el);
+    setTimeout(() => el.remove(), 2700);
+}
+
+/* --- 讀資料 --- */
+/* 分頁列帶著目前的分組走：?g=season_24。用 ? 不用 #，# 是分享連結在用的。
+   讀完就從網址拿掉，免得換了季節之後重新整理又跳回去。 */
+function takeGroupParam() {
+    const q = new URLSearchParams(location.search), g = q.get('g');
+    if (g === null) return null;
+    q.delete('g');
+    const rest = q.toString();
+    try { history.replaceState(null, '', location.pathname + (rest ? '?' + rest : '') + location.hash); } catch (_) {}
+    return g;
+}
+async function init() {
+    const wanted = takeGroupParam();
+    if ((localStorage.getItem('sky_tool_theme') || 'light') === 'dark')
+        document.documentElement.setAttribute('data-theme', 'dark');
+    const compact = localStorage.getItem('sky_tool_compact') === '1';
+    document.body.classList.toggle('compact', compact);
+    document.getElementById('compactToggle').checked = compact;
+    document.getElementById('passToggle').checked = excludePass;
+    document.getElementById('modeSelect').value = checkMode;
+    document.getElementById('langSelect').value = currentLang;
+    updateProfileDropdown();
+    updateUIText();
+    try {
+        const [d, i, im] = await Promise.all([
+            fetch('data/classic.data.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }),
+            fetch('data/classic.i18n.json').then(r => r.ok ? r.json() : {}).catch(() => ({})),
+            fetch('data/classic.images.json').then(r => r.ok ? r.json() : {}).catch(() => ({})),
+        ]);
+        delete d._meta;
+        classicData = d; i18nData = i; imageData = im;
+        if (wanted && Object.hasOwn(d, wanted)) currentGroup = wanted;   // 舊版沒有這一組就照平常開
+    } catch (e) {
+        console.error('[load]', e);
+        document.getElementById('cards').innerHTML = '';
+        const p = document.createElement('p');
+        p.className = 'empty';
+        p.textContent = uiDict[currentLang].loadFail;
+        document.getElementById('cards').appendChild(p);
+        return;
+    }
+    fillGroups();
+}
+
+function groupOrder() {
+    return Object.keys(classicData).sort((a, b) => {
+        const na = /^season_(\d+)$/.exec(a), nb = /^season_(\d+)$/.exec(b);
+        if (na && nb) return +nb[1] - +na[1];
+        return na ? -1 : nb ? 1 : a.localeCompare(b);
+    });
+}
+function fillGroups() {
+    const sel = document.getElementById('groupSelect');
+    sel.textContent = '';
+    const gs = groupOrder();
+    gs.forEach(g => {
+        const o = document.createElement('option');
+        o.value = g;
+        o.textContent = groupName(g);
+        sel.appendChild(o);
+    });
+    if (!gs.includes(currentGroup)) currentGroup = gs[0] || '';
+    sel.value = currentGroup;
+    render();
+}
+
+/* --- 這一組的狀態：每個項目掛上鍵與勾選狀態 --- */
+function visibleSpirits() {
+    const g = classicData[currentGroup];
+    if (!g) return [];
+    return Object.entries(g.spirits).filter(([, s]) => !(s.evn && hiddenEvents.has(s.evn)));
+}
+function itemsOf(code, s) {
+    return s.items.map(it => ({ ...it, key: keyOf(code, it.src), unlocked: readFlag(keyOf(code, it.src)) }));
+}
+const counts = it => !(excludePass && it.pass);
+
+/* --- 畫面 --- */
+function render() {
+    animated.length = 0;
+    document.getElementById('tab-new').href = `spirit.html?g=${encodeURIComponent(currentGroup)}`;
+    renderEvents();
+    const box = document.getElementById('cards');
+    box.textContent = '';
+    const list = visibleSpirits();
+    curOwners = new Map();
+    list.forEach(([code, s]) => s.items.forEach(it => {
+        if (CURRENCIES[it.ctyp]) return;
+        if (!curOwners.has(it.ctyp)) curOwners.set(it.ctyp, new Set());
+        curOwners.get(it.ctyp).add(code);
+    }));
+    const total = {}, spent = {};
+    let nAll = 0, nOn = 0;
+    if (!list.length) {
+        const p = document.createElement('p');
+        p.className = 'empty';
+        p.textContent = uiDict[currentLang].empty;
+        box.appendChild(p);
+    }
+    list.forEach(([code, s]) => {
+        const its = itemsOf(code, s);
+        its.forEach(it => {
+            if (!counts(it)) return;
+            total[it.ctyp] = (total[it.ctyp] || 0) + it.cst;
+            nAll++;
+            if (it.unlocked) { spent[it.ctyp] = (spent[it.ctyp] || 0) + it.cst; nOn++; }
+        });
+        box.appendChild(renderCard(code, s, its));
+    });
+    renderTotals(total, spent);
+    document.getElementById('progressBar').style.width = nAll ? `${(nOn / nAll * 100).toFixed(1)}%` : '0';
+}
+
+function renderTotals(total, spent) {
+    const t = uiDict[currentLang], row = document.getElementById('totals');
+    row.textContent = '';
+    Object.keys(total).sort((a, b) => curRank(a) - curRank(b) || a.localeCompare(b)).forEach(c => {
+        const tag = document.createElement('div');
+        tag.className = 'total-tag';
+        const left = total[c] - (spent[c] || 0);
+        tag.title = `${t.total} ${total[c]} / ${t.spent} ${spent[c] || 0}`;
+        tag.append(curImg(c, currentGroup), `${curLabel(c)} ${t.left}`);
+        const b = document.createElement('b');
+        b.textContent = left;
+        tag.append(b, ` / ${total[c]}`);
+        row.appendChild(tag);
+    });
+}
+
+/* 活動篩選：一個活動一顆，名稱用該活動的先祖名（遊戲字串裡沒有活動本身的名字） */
+function renderEvents() {
+    const wrap = document.getElementById('events');
+    wrap.textContent = '';
+    const g = classicData[currentGroup];
+    const byEv = new Map();
+    if (g) Object.entries(g.spirits).forEach(([code, s]) => {
+        if (!s.evn) return;
+        if (!byEv.has(s.evn)) byEv.set(s.evn, []);
+        byEv.get(s.evn).push(code);
+    });
+    wrap.classList.toggle('on', byEv.size > 0);
+    if (!byEv.size) return;
+    const t = uiDict[currentLang];
+    const allOn = [...byEv.keys()].every(e => !hiddenEvents.has(e));
+    const all = document.createElement('span');
+    all.className = 'chip all' + (allOn ? ' on' : '');
+    all.textContent = allOn ? t.noEvents : t.allEvents;
+    all.onclick = () => {
+        byEv.forEach((_, e) => allOn ? hiddenEvents.add(e) : hiddenEvents.delete(e));
+        saveHiddenEvents(); render();
+    };
+    wrap.appendChild(all);
+    [...byEv.entries()].sort((a, b) => a[0].localeCompare(b[0])).forEach(([ev, codes]) => {
+        const c = document.createElement('span');
+        c.className = 'chip' + (hiddenEvents.has(ev) ? '' : ' on');
+        c.textContent = codes.map(spiritName).join('・');
+        c.title = ev;
+        c.onclick = () => {
+            hiddenEvents.has(ev) ? hiddenEvents.delete(ev) : hiddenEvents.add(ev);
+            saveHiddenEvents(); render();
+        };
+        wrap.appendChild(c);
+    });
+}
+function saveHiddenEvents() {
+    try { localStorage.setItem('classic_hidden_events', JSON.stringify([...hiddenEvents])); } catch (_) {}
+}
+
+function cssPx(name) {
+    return parseFloat(getComputedStyle(document.body).getPropertyValue(name)) || 0;
+}
+
+/* 一隻先祖一張卡。座標：x 往右、y 往上（根在最下面），換成畫面像素：
+     左 = (x - x0) * ux      上 = (y1 - y) * uy                                  */
+function renderCard(code, s, its) {
+    const t = uiDict[currentLang];
+    const TW = cssPx('--tw'), TH = cssPx('--th'), UX = cssPx('--ux'), UY = cssPx('--uy');
+    const { x0, x1, y1 } = s.box;
+    const W = (x1 - x0) * UX + TW, H = y1 * UY + TH;
+
+    const card = document.createElement('div');
+    card.className = 'card';
+    const h = document.createElement('h3');
+    h.textContent = spiritName(code);
+    const sub = document.createElement('div');
+    sub.className = 'sub';
+    sub.textContent = code;
+    const acts = document.createElement('div');
+    acts.className = 'actions';
+    const rb = document.createElement('button');
+    rb.textContent = t.resetSpirit;
+    rb.onclick = () => {
+        if (!confirm(t.resetSpiritAsk)) return;
+        writeFlags(its.map(it => [it.key, false]));
+        render();
+    };
+    const ib = document.createElement('button');
+    ib.textContent = '🖼️';
+    ib.title = t.imgAll;
+    ib.setAttribute('aria-label', t.imgAll);
+    ib.onclick = () => exportImage([card], spiritName(code));
+    acts.append(rb, ' ', ib);
+    card.append(h, sub, acts);
+
+    const tree = document.createElement('div');
+    tree.className = 'tree';
+    tree.style.width = `${W}px`;
+    tree.style.height = `${H}px`;
+    const NS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('width', W);
+    svg.setAttribute('height', H);
+    const pos = its.map(it => ({ left: (it.x - x0) * UX, top: (y1 - it.y) * UY }));
+    its.forEach((it, i) => {
+        if (it.p < 0) return;
+        const a = pos[i], b = pos[it.p];
+        const ln = document.createElementNS(NS, 'line');
+        ln.setAttribute('x1', a.left + TW / 2); ln.setAttribute('y1', a.top + TH / 2);
+        ln.setAttribute('x2', b.left + TW / 2); ln.setAttribute('y2', b.top + TH / 2);
+        if (it.unlocked && its[it.p].unlocked) ln.setAttribute('class', 'on');
+        svg.appendChild(ln);
+    });
+    tree.appendChild(svg);
+    its.forEach((it, i) => tree.appendChild(itemDiv(it, i, its, pos[i])));
+    card.appendChild(tree);
+
+    // 卡片底部：這隻的花費（已花 / 總共），照幣別分
+    const foot = document.createElement('div');
+    foot.className = 'foot';
+    const tot = {}, sp = {};
+    its.forEach(it => {
+        if (!counts(it)) return;
+        tot[it.ctyp] = (tot[it.ctyp] || 0) + it.cst;
+        if (it.unlocked) sp[it.ctyp] = (sp[it.ctyp] || 0) + it.cst;
+    });
+    Object.keys(tot).sort((a, b) => curRank(a) - curRank(b)).forEach(c => {
+        const span = document.createElement('span');
+        span.title = curLabel(c);
+        const b = document.createElement('b');
+        b.textContent = sp[c] || 0;
+        span.append(curImg(c, currentGroup), b, ` / ${tot[c]}`);
+        foot.appendChild(span);
+    });
+    card.appendChild(foot);
+    return card;
+}
+
+/* 季卡角標的圖：這一季的季節項鍊（跟 spirit.html 的 seasonBadgeUrl 同一組鍵） */
+function passBadgeUrl(group) {
+    const m = /^season_(\d+)$/.exec(group || '');
+    return m ? firstFrame(imageData[`CharSkyKid_Neck_AP${m[1].padStart(2, '0')}Pendant`]) : '';
+}
+
+function itemDiv(it, i, its, p) {
+    const t = uiDict[currentLang];
+    const div = document.createElement('div');
+    div.className = 'item';
+    div.style.left = `${p.left}px`;
+    div.style.top = `${p.top}px`;
+    div.tabIndex = 0;
+    div.setAttribute('role', 'button');
+    const parentOn = checkMode === 'free' || it.p < 0 || its[it.p].unlocked;
+    if (it.unlocked) div.classList.add('unlocked');
+    else if (!parentOn) div.classList.add('blocked');
+    if (!counts(it)) div.classList.add('excluded');
+
+    const img = document.createElement('img');
+    img.alt = '';
+    img.loading = 'lazy';
+    const im = imageOf(it.src, it.k);
+    img.src = firstFrame(im) || PLACEHOLDER;
+    img.onerror = () => { img.src = PLACEHOLDER; };
+    div.appendChild(applyTint(img, it.tn));
+    if (Array.isArray(im) && im.length > 1) registerAnimation(img, im);
+
+    const nm = document.createElement('div');
+    nm.className = 'nm';
+    nm.textContent = itemName(it.k);
+    const cost = document.createElement('div');
+    cost.className = 'cost';
+    cost.append(curImg(it.ctyp, currentGroup), `${it.cst}`);
+    div.append(nm, cost);
+    div.title = `${itemName(it.k)}\n${curLabel(it.ctyp)}: ${it.cst}${it.pass ? `\n${t.passMark}` : ''}`;
+    if (it.pass) {
+        const b = document.createElement('i');
+        b.className = 'pass';
+        const url = passBadgeUrl(currentGroup);
+        const glyph = () => { b.textContent = ''; b.classList.add('glyph'); };
+        if (url) {
+            const bi = document.createElement('img');
+            bi.alt = '';
+            bi.onerror = glyph;
+            bi.src = url;
+            b.appendChild(bi);
+        } else glyph();
+        div.appendChild(b);
+    }
+    const act = () => toggleItem(it, i, its);
+    div.addEventListener('click', act);
+    div.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(); } });
+    return div;
+}
+
+/* 從頭開始：勾選規則跟遊戲一樣，要先換到父節點（dep）才能換它；
+   取消勾選時，往上長出去的整串一起取消 —— 父節點沒換，子節點不可能換過。
+   全開放：只切換點到的那一格，不擋也不連動。 */
+function toggleItem(it, i, its) {
+    if (checkMode === 'free') {
+        writeFlags([[it.key, !it.unlocked]]);
+        render();
+        return;
+    }
+    if (!it.unlocked) {
+        if (it.p >= 0 && !its[it.p].unlocked) { showToast(uiDict[currentLang].needParent); return; }
+        writeFlags([[it.key, true]]);
+    } else {
+        const off = new Set([i]);
+        its.forEach((x, j) => { if (x.p >= 0 && off.has(x.p)) off.add(j); });   // 先序：父在子之前
+        writeFlags([...off].map(j => [its[j].key, false]));
+    }
+    render();
+}
+
+/* 匯出圖片（export-image.js）。cards 是要畫的卡片，不給就是目前這一組全部 */
+async function exportImage(cards, label) {
+    const t = uiDict[currentLang], one = !!cards;
+    cards = cards || [...document.querySelectorAll('#cards .card')];
+    if (!cards.length || exportImage.busy) return;
+    exportImage.busy = true;
+    showToast(t.imgWait);
+    try {
+        const g = groupName(currentGroup);
+        const r = await exportTreeImage({ title: one ? '' : g, totals: one ? null : document.getElementById('totals'),
+            cards, name: one ? `${g}_${label}` : g });
+        if (r.missing) showToast(t.imgMissing.replace('{n}', r.missing));
+    } catch (e) {
+        console.error('[export image]', e);
+        showToast(t.imgFail);
+    } finally { exportImage.busy = false; }
+}
+
+/* --- 控制列 --- */
+function switchGroup() {
+    currentGroup = document.getElementById('groupSelect').value;
+    try { localStorage.setItem('classic_group', currentGroup); } catch (_) {}
+    render();
+}
+function switchMode() {
+    checkMode = document.getElementById('modeSelect').value === 'free' ? 'free' : 'seq';
+    try { localStorage.setItem('classic_mode', checkMode); } catch (_) {}
+    render();
+}
+function resetGroup() {
+    const t = uiDict[currentLang];
+    if (!confirm(t.resetAsk)) return;
+    const pairs = [];
+    visibleSpirits().forEach(([code, s]) => s.items.forEach(it => pairs.push([keyOf(code, it.src), false])));
+    writeFlags(pairs);
+    render();
+}
+function togglePass() {
+    excludePass = document.getElementById('passToggle').checked;
+    try { localStorage.setItem('classic_exclude_pass', excludePass ? '1' : '0'); } catch (_) {}
+    render();
+}
+function toggleCompact() {
+    const on = document.getElementById('compactToggle').checked;
+    document.body.classList.toggle('compact', on);
+    try { localStorage.setItem('sky_tool_compact', on ? '1' : '0'); } catch (_) {}
+    render();
+}
+function toggleTheme() {
+    const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    document.documentElement.setAttribute('data-theme', dark ? 'light' : 'dark');
+    try { localStorage.setItem('sky_tool_theme', dark ? 'light' : 'dark'); } catch (_) {}
+}
+function changeLang() {
+    currentLang = document.getElementById('langSelect').value;
+    try { localStorage.setItem('sky_tool_lang', currentLang); } catch (_) {}
+    updateUIText();
+    fillGroups();
+}
+function updateUIText() {
+    const t = uiDict[currentLang];
+    document.documentElement.lang = currentLang === 'en' ? 'en' : currentLang === 'zh' ? 'zh-Hans' : 'zh-Hant';
+    document.getElementById('ui-lang-label').textContent = t.lang;
+    document.getElementById('ui-title').textContent = t.title;
+    document.getElementById('tab-new').textContent = t.tabNew;
+    document.getElementById('tab-old').textContent = t.tabOld;
+    document.getElementById('ui-pass').textContent = t.pass;
+    document.getElementById('ui-compact').textContent = t.compact;
+    document.getElementById('ui-reset').textContent = t.reset;
+    document.getElementById('ui-img').textContent = t.imgAll;
+    document.getElementById('ui-mode-seq').textContent = t.modeSeq;
+    document.getElementById('ui-mode-free').textContent = t.modeFree;
+    document.getElementById('modeSelect').title = t.modeTip;
+    document.getElementById('ui-note').textContent = t.note;
+}
+function updateProfileDropdown() {
+    const sel = document.getElementById('profileSelect');
+    sel.textContent = '';
+    spiritProfiles.forEach(p => {
+        const o = document.createElement('option');
+        o.value = p.id;
+        o.textContent = p.name;
+        sel.appendChild(o);
+    });
+    sel.value = currentProfileId;
+}
+function switchProfile() {
+    currentProfileId = document.getElementById('profileSelect').value;
+    try { localStorage.setItem('currentSpiritProfileId', currentProfileId); } catch (_) {}
+    render();
+}
+
+init();
+</script>
+</body>
+</html>

@@ -2,7 +2,7 @@
 
 [English](./README_en.md) | 繁體中文
 
-給 **Sky: Children of the Light（光·遇）** 玩家用的小工具合集：季節先祖解鎖計算、好友樹規劃、身高計算。全部是靜態網頁，進度只存在你自己的瀏覽器裡。
+給 **Sky: Children of the Light（光·遇）** 玩家用的小工具合集：先祖兌換樹計算（新版與舊版）、好友樹規劃、身高計算。全部是靜態網頁，進度只存在你自己的瀏覽器裡。
 
 [網站連結](https://kevinvoid3.github.io/skytrust)｜[GitHub 專案](https://github.com/kevinvoid3/skytrust)
 
@@ -15,12 +15,24 @@
 - **好感度門檻**：每一層標出升級需要的好感度，左側用分段進度條顯示目前所在的層級
 - **還需天數估算**：依照每日蠟燭獲取量與初始蠟燭推算
 - **季卡標示**：季卡限定的項目在圖示左上角掛季節項鍊徽章
-- **隱藏畢業禮與季節項鍊**：開關各季分開記住，隱藏的項目不計入統計
+- **隱藏季節限定物品**：過季後換不到的畢業禮、季節項鍊等可以收起來，不計入統計
 - **跨分組搜尋**：輸入項目、先祖或季節名稱，直接跳到該格並閃爍標示
 - **分享連結**：把當前分組的進度壓成一條網址，對方開啟時是唯讀檢視，可以選擇套用
 - **單檔離線版**（💾 離線版）：資料內嵌進一個 HTML 檔，雙擊就能開，不需要網路
 - **多方案**：可以為不同角色分開記錄進度，並支援匯出／匯入備份
 - **緊湊模式**：手機預設開啟，單格高度減少約三成
+- **匯出圖片**：整個分組或單隻先祖存成 PNG，內容與目前畫面一致
+- **切換到舊版**：頂部分頁可切到舊版兌換樹，並停在同一季；該季還有先祖在舊版時會提示
+
+### 📜 舊版兌換樹（`classic.html`）
+
+遊戲正逐步把舊的兌換樹改成有好感度分層的新版。還沒改的過往季節先祖與活動先祖放在這一頁。
+
+- **整棵樹**：依照遊戲內的分支與連線排列，勾選已換的項目後計算各種貨幣還需要多少
+- **兩種勾選模式**：「從頭開始」要先換到前一格才能勾；「全開放」任何一格都能直接勾，適合以前已經拿到部分物品的情況
+- **活動先祖**：可以選擇要顯示哪些活動
+- **不計季卡項目**、**緊湊模式**、**匯出圖片**
+- **進度共用**：與季節先祖計算器使用同一份方案。先祖改成新版後，已勾選的項目會跟著保留；備份也在計算器那頁一起匯出
 
 ### 🤝 好友樹規劃器（`friend.html`）
 
@@ -45,26 +57,30 @@
 ```
 .
 ├── index.html          # 首頁：各工具的入口
-├── spirit.html         # 季節先祖計算器
+├── spirit.html         # 季節先祖計算器（新版兌換樹）
+├── classic.html        # 舊版兌換樹
 ├── friend.html         # 好友樹規劃器
 ├── height.html         # 身高計算器
 ├── about.html          # 關於此站
+├── export-image.js     # 匯出圖片，spirit.html 與 classic.html 共用
 ├── index.old.html      # 舊版（v1）計算器，保留備查
 ├── data/
-│   ├── spirits.data.json    # 兌換樹資料（由建置腳本產生）
+│   ├── spirits.data.json    # 新版兌換樹資料（由建置腳本產生）
 │   ├── spirits.i18n.json    # 三語顯示字串
 │   ├── spirits.images.json  # 圖示網址對照表
+│   ├── classic.*.json       # 舊版兌換樹，同樣是 data／i18n／images 三份
+│   ├── source.json          # 資料對應的遊戲版本與更新日期
 │   └── friend_tree.json     # 好友樹資料（好友樹規劃器用）
 ├── LICENSE
 ├── README.md
-└── README_EN.md
+└── README_en.md
 ```
 
 ## 📄 資料檔說明
 
-`spirits.*.json` 三份檔案是由另一個私有 repo 的建置腳本，從遊戲資料整理出來的，**不要在這裡手動修改**，下次更新會被整份覆蓋。翻譯或圖片有錯，請開 Issue 回報。
+`spirits.*.json` 與 `classic.*.json` 是由另一個私有 repo 的建置腳本，從遊戲資料整理出來的，**不要在這裡手動修改**，下次更新會被整份覆蓋。翻譯或圖片有錯，請開 Issue 回報。
 
-**spirits.data.json**：依分組存放每隻先祖的兌換樹
+**spirits.data.json**：依分組存放新版兌換樹
 
 ```json
 {
@@ -77,7 +93,8 @@
         "tiers": { "2": 400, "3": 800, "4": 1200 },
         "items": [
           { "k": "quest", "cst": 0, "ctyp": "season_candle", "exp": 200,
-            "level": 1, "pass": false, "src": "quest_ap32_fetch_01" }
+            "level": 1, "pass": false, "src": "quest_ap32_fetch_01",
+            "row": 0, "col": 0 }
         ]
       }
     }
@@ -88,7 +105,8 @@
 | 欄位 | 說明 |
 |------|------|
 | 頂層的鍵 | 分組：`season_N`（季節）、`elders`（長老）、`realm_*`（各地圖的常駐先祖） |
-| `kind` | `guide`＝嚮導（二維格線版面），`tree`＝一般兌換樹 |
+| `partial` | 這一季還留在舊版兌換樹的先祖代碼（沒有就不會出現） |
+| `kind` | `guide`＝嚮導，`tree`＝一般兌換樹 |
 | `tier` / `tiers` | 可達到的最高等級／各等級需要的累計好感度 |
 | `k` | 項目類別，顯示名稱到 `spirits.i18n.json` 查 |
 | `cst` / `ctyp` | 價格與貨幣種類（季蠟、愛心、季節之心……） |
@@ -96,10 +114,42 @@
 | `level` | 所在等級 |
 | `pass` | 是否為季卡限定 |
 | `src` | 遊戲內的項目代碼，同時是圖片與進度紀錄的識別鍵 |
+| `row` / `col` | 在格線上的位置：第幾列（由下往上）、第幾欄（0～2）。`hrow` / `hcol` 是隱藏季節限定物品時的位置，只有嚮導有 |
+| `rw` | `1`＝季節限定物品，會被「隱藏季節限定物品」收起來 |
+| `tn` | 白色線稿要染成的顏色 |
 
-**spirits.i18n.json**：`{ "zh-hant": {…}, "zh": {…}, "en": {…} }`，鍵是分組、先祖代碼與項目類別。
+**classic.data.json**：依分組存放舊版兌換樹。舊版沒有好感度與等級，改用座標記錄樹的形狀
 
-**spirits.images.json**：`{ 項目代碼: 圖片網址 }`。圖片來自 [skyinfoweb](https://skyinfoweb.pages.dev)。
+```json
+"season_24": {
+  "spirits": {
+    "ap24_home": {
+      "kind": "classic",
+      "box": { "x0": -1, "x1": 0, "y1": 7.07 },
+      "cost": { "season_candle": 101 },
+      "items": [
+        { "k": "lootbox", "cst": 6, "ctyp": "season_candle", "pass": false,
+          "src": "lootbox_epic_ap24_home_01", "x": 0, "y": 0.0, "p": -1 }
+      ]
+    }
+  }
+}
+```
+
+| 欄位 | 說明 |
+|------|------|
+| 頂層的鍵 | `season_N`（季節）、`events`（活動先祖） |
+| `box` | 整棵樹的範圍，用來決定卡片大小 |
+| `cost` | 各種貨幣的總花費 |
+| `evn` | 所屬活動，只有活動先祖有 |
+| `x` / `y` | 座標，根在 (0, 0)，`y` 往上增加 |
+| `p` | 前一個項目在 `items` 裡的索引，根是 `-1` |
+
+其餘欄位與 `spirits.data.json` 相同。
+
+**spirits.i18n.json**、**classic.i18n.json**：`{ "zh-hant": {…}, "zh": {…}, "en": {…} }`，鍵是分組、先祖代碼與項目類別。
+
+**spirits.images.json**、**classic.images.json**：`{ 項目代碼: 圖片網址 }`，會循環播放的動作是網址陣列。`item.*` 是各類別的共用圖，`cur.*` 是代幣圖。圖片來自 [skyinfo-image](https://skyinfo-image.pages.dev)。
 
 **friend_tree.json**：好友樹規劃器（`friend.html`）的資料來源，定義好友樹上每一個友誼動作的每一級：在第幾層、要花多少蠟燭、圖示是什麼。三種語言各存一份，結構相同，只有 `nm`（顯示名稱）不同。
 
@@ -109,7 +159,7 @@
     "FriendTree": {
       "items": [
         { "actionId": "duetbow", "nm": "雙人鞠躬", "level": 2, "tier": 3,
-          "order": 8, "cst": 5, "exp": "10", "image": "https://skyinfoweb.pages.dev/image/…" }
+          "order": 8, "cst": 5, "exp": "10", "image": "https://skyinfo-image.pages.dev/image/…" }
       ]
     }
   },
@@ -127,7 +177,7 @@
 | `order` | 同一層內由左到右的順序 |
 | `cst` | 解鎖需要的蠟燭數 |
 | `exp` | 好感度數值，頁面目前沒有用到 |
-| `image` | 圖示網址，一律使用 [skyinfoweb](https://skyinfoweb.pages.dev) 的圖片 |
+| `image` | 圖示網址，一律使用 [skyinfo-image](https://skyinfo-image.pages.dev) 的圖片 |
 
 > 進度是用 `actionId` ＋ `level` 識別的。改動這兩個欄位會讓玩家已經勾選的紀錄對不上，新增或調整項目時請保持不變。
 

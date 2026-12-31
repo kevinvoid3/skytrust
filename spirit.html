@@ -309,6 +309,31 @@ body.compact .lv-now { font-size: 8px; padding: 1px 3px; }
 /* 數字那兩行縮一級：英文的「Ascended: 250」在 10px 會被截掉，數字被截比名稱被截嚴重 */
 .item div:not(.nm) { font-size: 9px; }
 
+/* 新版／舊版 分頁列（spirit.html 與 classic.html 各一份，改的時候兩邊一起改） */
+.tree-tabs { display: flex; justify-content: center; gap: 6px; margin: 16px auto 0; padding: 4px; width: max-content; max-width: 95%;
+    background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 14px; box-shadow: var(--shadow); }
+.tree-tabs a { padding: 8px 18px; border-radius: 10px; font-size: 14px; font-weight: bold; text-decoration: none; color: var(--text-muted); }
+.tree-tabs a:hover { color: var(--text-color); }
+.tree-tabs a[aria-current="page"] { background: var(--primary-color); color: #fff; }
+.tree-tabs a:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 2px; }
+
+/* 代幣圖是白色線稿。不墊底板：淺色主題直接壓成深灰（brightness），深色主題維持白色，
+   看起來就跟旁邊的字同一個調子。季蠟的橘色寫在元素上，兩種主題都一樣。載不到就退回 emoji */
+.cur { display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; flex: none;
+    width: 14px; height: 14px; margin: 0 3px 0 0; }
+.cur img { display: block; width: 100%; height: 100%; object-fit: contain; filter: brightness(0.4); }
+[data-theme="dark"] .cur img { filter: none; }
+.cur.glyph { font-size: 10px; line-height: 14px; }
+body.exporting button, body.exporting input { display: none !important; }
+body.exporting .item { transform: none !important; transition: none !important; }
+/* 匯出時重算高度：畫面上為了對齊補的高度，藏掉按鈕之後會變成空白 */
+body.exporting .spirit-controls { min-height: 0 !important; }
+body.exporting .spirit { transform: none !important; transition: none !important; height: auto !important; border-color: var(--outline) !important; }
+.totals span.cur { margin: 0 5px 0 0; }
+.spirit-footer .cur { margin-right: 4px; }
+body.compact .item .cur { width: 12px; height: 12px; margin-right: 2px; }
+.pass-note a { color: var(--primary-color); }
+
 /* ═══ 搜尋、分享、離線匯出 ═══ */
 .search-box { position: relative; }
 .search-box input { width: 150px; padding: 7px 8px; border-radius: 8px; border: 1px solid var(--field-border);
@@ -457,6 +482,11 @@ body.compact .spirit-header { font-size: 14px; }
     
 </header>
 
+<nav class="tree-tabs" id="treeTabs">
+    <a href="spirit.html" id="tab-new" aria-current="page">新版兌換樹</a>
+    <a href="classic.html" id="tab-old">舊版兌換樹</a>
+</nav>
+
 <div class="dashboard">
     <div class="profile-section">
         <select id="profileSelect" onchange="switchProfile()"></select>
@@ -503,6 +533,7 @@ body.compact .spirit-header { font-size: 14px; }
         <button class="btn-secondary" onclick="document.getElementById('importFile').click()" id="ui-import">📤 匯入</button>
         <input type="file" id="importFile" accept=".json" style="display:none;" onchange="importData(event)">
         <button class="btn-secondary" onclick="shareLink()" id="ui-share">🔗 分享連結</button>
+        <button class="btn-secondary" onclick="exportImage()" id="ui-img">🖼️ 匯出圖片</button>
         <button class="btn-secondary" onclick="exportOffline()" id="ui-offline">💾 離線版</button>
         <button class="btn-secondary" onclick="toggleDiff()" id="ui-diff" style="display:none">⇄ 版本對照</button>
         <input type="file" id="diffFile" accept=".json" multiple style="display:none;" onchange="loadPrevFile(event)">
@@ -526,13 +557,14 @@ body.compact .spirit-header { font-size: 14px; }
 <div id="hScroll" hidden aria-hidden="true"><div></div></div>
 <div id="toastContainer"></div>
 
+<script src="export-image.js"></script>
 <script>
 const uiDict = {
-    'zh-hant': { langLabel: '語言', title: '先祖解鎖計算器', home: '🏠 首頁', addProf: '➕ 新增方案', delProf: '刪除', t1: '總需求', t2: '總好感度:', t3: '已花', t4: '還需天數:', resetSeason: '重置當前季節', compExp: '陪伴好感度', resetSpirit: '重置進度', cst: '季蠟', exp: '好感', profPrompt: '請輸入自定義解鎖方案名稱：', errReq: '你還不能解鎖', errReq2: '需要總好感度達到', export: '📥 匯出', import: '📤 匯入', addExp: '增加', day: '天', guide: '(嚮導)', tierLbl: '可達等級', partialNote: '本季另有 {n} 隻舊版格式先祖尚未收錄',
+    'zh-hant': { langLabel: '語言', title: '先祖解鎖計算器', home: '🏠 首頁', addProf: '➕ 新增方案', delProf: '刪除', t1: '總需求', t2: '總好感度:', t3: '已花', t4: '還需天數:', resetSeason: '重置當前季節', compExp: '陪伴好感度', resetSpirit: '重置進度', cst: '季蠟', exp: '好感', profPrompt: '請輸入自定義解鎖方案名稱：', errReq: '你還不能解鎖', errReq2: '需要總好感度達到', export: '📥 匯出', import: '📤 匯入', addExp: '增加', day: '天', guide: '(嚮導)', tierLbl: '可達等級', partialNote: '這一季還有 {n} 隻先祖在舊版兌換樹', imgAll: '🖼️ 匯出圖片', imgWait: '圖片產生中…', imgMissing: '有 {n} 張圖示載不到，圖片裡會是空的', imgFail: '匯出圖片失敗', tabNew: '新版兌換樹', tabOld: '舊版兌換樹',
         pass: '擁有季卡且季節進行中', hideReward: '隱藏季節限定物品', search: '搜尋項目', searchNone: '找不到符合的項目', saveFail: '⚠️ 進度存不進去（瀏覽器儲存空間已滿或被封鎖）', searchMore: '顯示前 {shown} 筆，共 {total} 筆，再輸入細一點', searchHidden: '這個項目目前被隱藏（取消「隱藏畢業禮」才看得到）', share: '🔗 分享連結', shareCopied: '連結已複製', shareViewing: '正在檢視分享的進度（唯讀）', shareApply: '套用到我的方案', shareLeave: '離開', shareApplied: '已套用', shareReadonly: '唯讀模式，請先套用或離開', shareStale: '這個連結是舊版資料產生的，無法對應目前的項目', offline: '💾 離線版', offlineWait: '打包中…', offlineDone: '已下載單檔離線版', offlineFail: '匯出失敗，請用瀏覽器開啟（不能從本機檔案匯出）', compact: '緊湊模式', needExp: '需', daily: '每日季蠟', initial: '起始季蠟', noPassNote: '無季卡：季卡限定項目（含季心）無法取得', importBad: '⚠️ 匯入檔含不合法欄位，已略過', diff: '⇄ 版本對照' },
-    'zh': { langLabel: '语言', title: '先祖解锁计算器', home: '🏠 首页', addProf: '➕ 新增方案', delProf: '删除', t1: '总需求', t2: '总好感度:', t3: '已花', t4: '还需天数:', resetSeason: '重置当前季节', compExp: '陪伴好感度', resetSpirit: '重置进度', cst: '季蜡', exp: '好感', profPrompt: '请输入自定义解锁方案名称：', errReq: '你还不能解锁', errReq2: '需要总好感度达到', export: '📥 导出', import: '📤 导入', addExp: '增加', day: '天', guide: '(向导)', tierLbl: '可达等级', partialNote: '本季另有 {n} 只旧版格式先祖尚未收录',
+    'zh': { langLabel: '语言', title: '先祖解锁计算器', home: '🏠 首页', addProf: '➕ 新增方案', delProf: '删除', t1: '总需求', t2: '总好感度:', t3: '已花', t4: '还需天数:', resetSeason: '重置当前季节', compExp: '陪伴好感度', resetSpirit: '重置进度', cst: '季蜡', exp: '好感', profPrompt: '请输入自定义解锁方案名称：', errReq: '你还不能解锁', errReq2: '需要总好感度达到', export: '📥 导出', import: '📤 导入', addExp: '增加', day: '天', guide: '(向导)', tierLbl: '可达等级', partialNote: '这一季还有 {n} 只先祖在旧版兑换树', imgAll: '🖼️ 导出图片', imgWait: '图片生成中…', imgMissing: '有 {n} 张图标加载不到，图片里会是空的', imgFail: '导出图片失败', tabNew: '新版兑换树', tabOld: '旧版兑换树',
         pass: '拥有季卡且季节进行中', hideReward: '隐藏季节限定物品', search: '搜索项目', searchNone: '找不到符合的项目', saveFail: '⚠️ 进度存不进去（浏览器存储空间已满或被封锁）', searchMore: '显示前 {shown} 笔，共 {total} 笔，再输入细一点', searchHidden: '这个项目目前被隐藏（取消「隐藏毕业礼」才看得到）', share: '🔗 分享链接', shareCopied: '链接已复制', shareViewing: '正在查看分享的进度（只读）', shareApply: '套用到我的方案', shareLeave: '离开', shareApplied: '已套用', shareReadonly: '只读模式，请先套用或离开', shareStale: '这个链接是旧版数据生成的，无法对应目前的项目', offline: '💾 离线版', offlineWait: '打包中…', offlineDone: '已下载单档离线版', offlineFail: '导出失败，请用浏览器打开（不能从本地文件导出）', compact: '紧凑模式', needExp: '需', daily: '每日季蜡', initial: '起始季蜡', noPassNote: '无季卡：季卡限定项目（含季心）无法取得', importBad: '⚠️ 导入档含不合法栏位，已略过', diff: '⇄ 版本对照' },
-    'en': { langLabel: 'Lang', title: 'Spirit Calculator', home: '🏠 Home', addProf: '➕ Add Profile', delProf: 'Delete', t1: 'Required', t2: 'Total Affection:', t3: 'Spent', t4: 'Days Left:', resetSeason: 'Reset Season', compExp: 'Companion Aff.', resetSpirit: 'Reset Progress', cst: 'Cost', exp: 'Aff.', profPrompt: 'Enter profile name:', errReq: 'Cannot unlock', errReq2: 'Requires total affection:', export: '📥 Export', import: '📤 Import', addExp: 'Add', day: 'd', guide: '(Guide)', tierLbl: 'Max tier', partialNote: '{n} more legacy-format spirits in this season are not yet included',
+    'en': { langLabel: 'Lang', title: 'Spirit Calculator', home: '🏠 Home', addProf: '➕ Add Profile', delProf: 'Delete', t1: 'Required', t2: 'Total Affection:', t3: 'Spent', t4: 'Days Left:', resetSeason: 'Reset Season', compExp: 'Companion Aff.', resetSpirit: 'Reset Progress', cst: 'Cost', exp: 'Aff.', profPrompt: 'Enter profile name:', errReq: 'Cannot unlock', errReq2: 'Requires total affection:', export: '📥 Export', import: '📤 Import', addExp: 'Add', day: 'd', guide: '(Guide)', tierLbl: 'Max tier', partialNote: '{n} more spirits of this season are in Classic Trees', imgAll: '🖼️ Save image', imgWait: 'Creating image...', imgMissing: '{n} icons could not be loaded and are left blank', imgFail: 'Could not create the image', tabNew: 'New Trees', tabOld: 'Classic Trees',
         pass: 'Have Season Pass and Season In Progress', hideReward: 'Hide season-limited items', search: 'Search items', searchNone: 'No matching item', saveFail: '⚠️ Could not save progress (storage full or blocked)', searchMore: 'Showing {shown} of {total} — refine the search', searchHidden: 'That item is hidden right now (turn off "Hide Season Heart items")', share: '🔗 Share link', shareCopied: 'Link copied', shareViewing: 'Viewing shared progress (read-only)', shareApply: 'Apply to my profile', shareLeave: 'Leave', shareApplied: 'Applied', shareReadonly: 'Read-only — apply or leave first', shareStale: 'This link was made from older data and no longer lines up', offline: '💾 Offline file', offlineWait: 'Packing...', offlineDone: 'Offline single-file saved', offlineFail: 'Export failed — open the page over http, not from a local file', compact: 'Compact', needExp: 'need', daily: 'Candles/day', initial: 'Starting', noPassNote: 'No pass: pass-exclusive items (incl. Season Heart) are unobtainable', importBad: '⚠️ Import contained invalid keys; they were skipped', diff: '⇄ Compare' }
 };
 
@@ -548,7 +580,10 @@ const CURRENCIES = {
 const PRIMARY_CURRENCY = 'season_candle';
 function curLabel(code) {
     const c = CURRENCIES[code];
-    return c ? (c[currentLang] || c['en']) : code;
+    if (c) return c[currentLang] || c['en'];
+    // 活動貨幣每個活動一種（event_candle_days_of_*），統稱用遊戲裡的名稱
+    if (/^event_candle/.test(code)) return { 'zh-hant': '活動貨幣', 'zh': '活动货币' }[currentLang] || 'Event Currency';
+    return code;
 }
 /* 季卡經濟參數：日產與起始量 */
 const PASS_ECONOMY = { withPass: { daily: 6 }, noPass: { daily: 5 } };
@@ -705,6 +740,33 @@ function imageOf(key, kind) {
 }
 const firstFrame = v => Array.isArray(v) ? (v[0] || '') : (v || '');
 
+/* 代幣圖。網址在 images 的 cur.<ctyp>，季蠟與季心另有各季自己的 cur.<ctyp>.season_NN。
+   季蠟染橘色，跟遊戲一樣，也才分得出白色的一般蠟燭。 */
+const CUR_TINT = { season_candle: '#ff8c1a', season_heart: '#ff8c1a' };
+const curEmoji = code => (CURRENCIES[code] || {}).icon || '🎟️';
+function curImg(code, group) {
+    const w = document.createElement('span');
+    w.className = 'cur';
+    w.title = curLabel(code);
+    const glyph = () => { w.classList.add('glyph'); w.textContent = curEmoji(code); };
+    const url = firstFrame(imageData[`cur.${code}.${group}`] || imageData[`cur.${code}`]);
+    if (!url) { glyph(); return w; }
+    const img = document.createElement('img');
+    img.alt = curLabel(code);
+    if (CUR_TINT[code]) img.style.filter = tintFilter(CUR_TINT[code]);
+    img.onerror = glyph;
+    img.src = url;
+    w.appendChild(img);
+    return w;
+}
+/* 出現過的幣別，主幣別最前、其餘照 CURRENCIES 宣告順序，活動貨幣排最後 */
+function curCodes(required, spent) {
+    const order = Object.keys(CURRENCIES);
+    const rank = c => c === PRIMARY_CURRENCY ? -1 : order.includes(c) ? order.indexOf(c) : 99;
+    return [...new Set([...Object.keys(required), ...Object.keys(spent)])]
+        .filter(c => required[c] || spent[c]).sort((a, b) => rank(a) - rank(b));
+}
+
 /* 動作的 gif：影格存成網址陣列。用一支共用計時器推進全部動畫圖，
    不要每張圖各開一個 setInterval —— 一頁可能有上百張。
    每次重繪會清空登記表，避免累積已移除的節點。 */
@@ -847,7 +909,21 @@ function initDiffButton() {
         .catch(() => {});
 }
 
+/* 分頁列帶著目前的分組走：?g=season_24。用 ? 不用 #，# 是分享連結在用的。
+   讀完就從網址拿掉，免得換了季節之後重新整理又跳回去。 */
+function takeGroupParam() {
+    const q = new URLSearchParams(location.search), g = q.get('g');
+    if (g === null) return null;
+    q.delete('g');
+    const rest = q.toString();
+    try { history.replaceState(null, '', location.pathname + (rest ? '?' + rest : '') + location.hash); } catch (_) {}
+    return g;
+}
+const classicHref = () => `classic.html?g=${encodeURIComponent(currentSeason)}`;
+
 function initApp() {
+    const wantedGroup = takeGroupParam();
+    if (document.getElementById('embedded-data')) document.getElementById('treeTabs').style.display = 'none';
     const theme = localStorage.getItem('sky_tool_theme') || 'light';
     if (theme === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
     document.getElementById('langSelect').value = currentLang;
@@ -893,6 +969,7 @@ function initApp() {
         updateProfileDropdown();
         const shared = readShareHash();
         if (shared) { sharedView = shared; currentSeason = shared.g; }
+        else if (wantedGroup && Object.hasOwn(spiritData, wantedGroup)) currentSeason = wantedGroup;
         loadLangData();
         if (sharedView) renderShareBar();
     }).catch(err => {
@@ -1321,6 +1398,8 @@ function updateUIText() {
     const t = uiDict[currentLang];
     document.getElementById('ui-lang-label').textContent = t.langLabel;
     document.getElementById('ui-title').textContent = t.title;
+    document.getElementById('tab-new').textContent = t.tabNew;
+    document.getElementById('tab-old').textContent = t.tabOld;
     //document.getElementById('ui-home').textContent = t.home;
     document.getElementById('ui-add-profile').textContent = t.addProf;
     document.getElementById('ui-del-profile').textContent = t.delProf;
@@ -1330,6 +1409,8 @@ function updateUIText() {
     document.getElementById('searchInput').placeholder = t.search;
     document.getElementById('ui-share').textContent = t.share;
     document.getElementById('ui-offline').textContent = t.offline;
+    document.getElementById('ui-img').textContent = t.imgAll;
+    if (!window.exportTreeImage) document.getElementById('ui-img').style.display = 'none';   // 離線單檔沒有 export-image.js
     renderShareBar();
     renderChangelog();      // 更新紀錄是三語各一份，切語言要跟著重畫
     document.getElementById('ui-daily').textContent = t.daily;
@@ -2310,7 +2391,20 @@ function renderSpiritCard(spiritKey, spiritItems, t, totals, maxRowsPerLevel) {
         controlsDiv.appendChild(inputGroup);
         controlsDiv.appendChild(actionRow);
     }
-    controlsDiv.appendChild(btnReset);
+    const btnRow = document.createElement('div');
+    btnRow.className = 'input-group';
+    btnRow.appendChild(btnReset);
+    if (window.exportTreeImage) {
+        const bi = document.createElement('button');
+        bi.className = 'btn-secondary';
+        bi.textContent = '🖼️';
+        bi.title = t.imgAll;
+        bi.setAttribute('aria-label', t.imgAll);
+        bi.style.marginTop = '4px';
+        bi.onclick = () => exportImage([ancDiv], spiritName);
+        btnRow.appendChild(bi);
+    }
+    controlsDiv.appendChild(btnRow);
     if (historyView) controlsDiv.textContent = '';   // 歷史卡唯讀：殼留著給對齊量高度
     ancDiv.appendChild(controlsDiv);
     
@@ -2559,6 +2653,7 @@ function updateUI(){
     const totals = calcTotals();
     const days = calcDaysRequired(totals.spent, totals.required);
 
+    document.getElementById('tab-old').href = classicHref();
     // --- 動態產生幣別標籤：每個出現過的幣別一組「已花 / 總需求」 ---
     const row = document.getElementById('totalsRow');
     row.innerHTML = '';
@@ -2573,13 +2668,11 @@ function updateUI(){
         d.appendChild(l); d.appendChild(v);
         row.appendChild(d);
     };
-    // 主幣別排前面，其餘依 CURRENCIES 宣告順序
-    const codes = Object.keys(CURRENCIES).filter(c => (totals.required[c] || totals.spent[c]));
-    codes.sort((a, b) => (b === PRIMARY_CURRENCY) - (a === PRIMARY_CURRENCY));
+    const codes = curCodes(totals.required, totals.spent);
     codes.forEach(c => {
-        const icon = CURRENCIES[c].icon || '';
-        tag(`${icon}${curLabel(c)} ${t.t3}/${t.t1}:`,
+        tag(`${curLabel(c)} ${t.t3}/${t.t1}:`,
             `${totals.spent[c] || 0} / ${totals.required[c] || 0}`);
+        row.lastChild.prepend(curImg(c, currentSeason));
     });
     tag(t.t2, Math.round(totals.totalExp));
     // 常駐先祖沒有季節截止日，天數估算對它們沒有意義
@@ -2604,11 +2697,37 @@ function updateUI(){
         const note = document.createElement('div');
         note.className = 'pass-note';
         note.style.color = 'var(--text-muted)';
-        note.textContent = t.partialNote.replace('{n}', partial.length);
+        const n = t.partialNote.replace('{n}', partial.length);
+        if (document.getElementById('embedded-data')) {
+            note.textContent = n;                 // 離線單檔旁邊沒有 classic.html，不放連結
+        } else {
+            const a = document.createElement('a');
+            a.href = classicHref();
+            a.textContent = `${n} →`;
+            note.appendChild(a);
+        }
         row.appendChild(note);
     }
 
     renderCards(container, items, totals, t);
+}
+
+/* 匯出圖片（export-image.js）。cards 是要畫的卡片，不給就是目前這一組全部 */
+async function exportImage(cards, label) {
+    const t = uiDict[currentLang], one = !!cards;
+    cards = cards || [...document.querySelectorAll('#spiritsContainer .spirit')];
+    if (!cards.length || exportImage.busy) return;
+    exportImage.busy = true;
+    showToast(t.imgWait);
+    try {
+        const g = groupName(currentSeason);
+        const r = await exportTreeImage({ title: one ? '' : g, totals: one ? null : document.getElementById('totalsRow'),
+            cards, name: one ? `${g}_${label}` : g });
+        if (r.missing) showToast(t.imgMissing.replace('{n}', r.missing));
+    } catch (e) {
+        console.error('[export image]', e);
+        showToast(t.imgFail);
+    } finally { exportImage.busy = false; }
 }
 
 /* 把同一群卡片的「名稱列」「控制列」「footer」補到一樣高，並把整張卡設成同高，
@@ -2644,12 +2763,11 @@ function renderFooter(ancDiv, spiritKey, spiritItems, totals, t){
 
     const footer = document.createElement('div');
     footer.className = 'spirit-footer';
-    Object.keys(CURRENCIES)
-        .filter(c => spReq[c] || spT.cost[c])
-        .sort((a, b) => (b === PRIMARY_CURRENCY) - (a === PRIMARY_CURRENCY))
+    curCodes(spReq, spT.cost)
         .forEach(c => {
             const s = document.createElement('div');
-            s.textContent = `${CURRENCIES[c].icon || ''}${curLabel(c)} ${spT.cost[c] || 0} / ${spReq[c] || 0}`;
+            s.append(curImg(c, spiritItems[0].__gk || currentSeason),
+                     `${curLabel(c)} ${spT.cost[c] || 0} / ${spReq[c] || 0}`);
             footer.appendChild(s);
         });
     const expLine = document.createElement('div');
@@ -2830,7 +2948,8 @@ function createItemDiv(item, spiritItems, spiritKey, t){
     const df = (dm && dm.fields) || {};
     const cstTxt = df.cst ? `${df.cst[0]}\u2192${df.cst[1]}` : `${item.cst}`;
     const expTxt = df.exp ? `${df.exp[0]}\u2192${df.exp[1]}` : `${item.exp}`;
-    numLine(`${curLabel(cur)}: ${cstTxt}`, `${(CURRENCIES[cur] || {}).icon || ''}${cstTxt}`);
+    line('');                             // 價格：代幣圖＋數字，兩種模式都一樣，幣別名稱在 tooltip
+    div.lastChild.append(curImg(cur, item.__gk || currentSeason), cstTxt);
     numLine(`${t.exp}: ${expTxt}`, `♡${expTxt}`);
     div.title = item.nm;                  // 緊湊模式名稱被截斷，全名靠 tooltip
     if (dm) div.title = `${item.nm}${diffTitle(item, dm, t)}`;

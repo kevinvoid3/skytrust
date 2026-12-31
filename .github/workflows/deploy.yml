@@ -8,7 +8,8 @@ name: Fetch server data and build
 #   這個 workflow ── 抓伺服器 → build → 檢查 → 只 commit data/ 底下的處理結果
 #
 # 這個 repo 是公開的，Actions log 任何人都看得到。所以：
-#   - 抓取與建置程式放在 secrets（SKY_FETCH / SKY_BUILD），
+#   - 抓取與建置程式放在 secrets，一個檔一個（SKY_FETCH / SKY_COMMON / SKY_BUILD /
+#     SKY_CLASSIC），
 #     設定檔也是（SKY_REALMS / SKY_MANIFEST，選用的 SKY_ORDER），
 #     由 dev-trust 的 tools/push_secrets.py 打包上傳。repo 裡看不到程式本體
 #   - 程式解開後放在 $RUNNER_TEMP（不是 repo 工作目錄），job 結束整台機器銷毀
@@ -39,7 +40,7 @@ env:
   # accesskey 的 Worker 端點（兩服合併 {"tgc": {...}, "netease": {...}}）
   AK_URL: https://skydownload-accesskey.sky-cotl.workers.dev/accesskey.json
   SKY_SERVER: tgc          # skytrust 打國際服，從合併 JSON 挑這一服
-  DATA_FILES: "spirits.data.json spirits.i18n.json spirits.images.json source.json"
+  DATA_FILES: "spirits.data.json spirits.i18n.json spirits.images.json source.json classic.data.json classic.i18n.json classic.images.json"
 
 jobs:
   update:
@@ -118,7 +119,9 @@ jobs:
         if: steps.gate.outputs.run == 'true'
         env:
           SKY_FETCH: ${{ secrets.SKY_FETCH }}
+          SKY_COMMON: ${{ secrets.SKY_COMMON }}
           SKY_BUILD: ${{ secrets.SKY_BUILD }}
+          SKY_CLASSIC: ${{ secrets.SKY_CLASSIC }}
           SKY_REALMS: ${{ secrets.SKY_REALMS }}
           SKY_MANIFEST: ${{ secrets.SKY_MANIFEST }}
           SKY_ORDER: ${{ secrets.SKY_ORDER }}
@@ -128,11 +131,15 @@ jobs:
           python3 - "$RUNNER_TEMP/build" <<'EOF'
           import base64, gzip, hashlib, os, sys
           root = sys.argv[1]
-          plan = [("SKY_FETCH", "fetch_server.py"), ("SKY_BUILD", "build_spirits.py"),
+          # 三支 build 程式解到同一層：build_spirits.py / build_classic.py 都 import skycommon
+          plan = [("SKY_FETCH", "fetch_server.py"), ("SKY_COMMON", "skycommon.py"),
+                  ("SKY_BUILD", "build_spirits.py"),
                   ("SKY_REALMS", "config/realms.json"), ("SKY_MANIFEST", "config/manifest.json")]
           missing = [n for n, _ in plan if not os.environ.get(n)]
           if os.environ.get("SKY_ORDER"):             # 選用：列內順序覆寫，目前沒用到
               plan.append(("SKY_ORDER", "config/order.json"))
+          if os.environ.get("SKY_CLASSIC"):           # 普通樹開發中：沒有就略過那一步，不擋分層
+              plan.append(("SKY_CLASSIC", "build_classic.py"))
           if missing:
               print("::error::缺 secret：" + "、".join(missing) + "（在 dev-trust 執行 tools/push_secrets.py）")
               sys.exit(1)
@@ -201,6 +208,81 @@ jobs:
                   continue
               b = open(p, "rb").read().replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
               open(p, "wb").write(b)
+          EOF
+
+      # 普通樹（舊版兌換樹）。開發期間失敗不擋部署：先寫到暫存資料夾、檢查通過才搬進 data/，
+      # 所以這一步失敗時 data/ 底下的 classic.* 維持上一版，分層那邊照常部署。
+      # 遊戲會逐步把舊樹改成分層樹，這邊先祖變少是正常的，不做「驟減」檢查。
+      - name: Build classic.*.json
+        if: steps.gate.outputs.run == 'true'
+        continue-on-error: true
+        run: |
+          set -uo pipefail
+          RAW="$RUNNER_TEMP/raw"; STAMP="$(TZ=Asia/Taipei date +%F)"; OUT="$GITHUB_WORKSPACE/data"
+          TMP="$RUNNER_TEMP/classic_out"
+          cd "$RUNNER_TEMP/build"
+          if [ ! -f build_classic.py ]; then echo "::notice::沒有 SKY_CLASSIC，略過普通樹"; exit 0; fi
+          mkdir -p "$TMP"
+          rc=0
+          python build_classic.py "$RAW/spirit_$STAMP.log" --manifest config/manifest.json \
+              --strings "$RUNNER_TEMP/up/Strings" --out "$TMP" --tiered "$OUT/spirits.data.json" \
+              --i18n "$OUT/classic.i18n.json" --images "$OUT/classic.images.json" \
+              > "$RUNNER_TEMP/classic.log" 2>&1 || rc=$?
+          head -1 "$RUNNER_TEMP/classic.log"             # 版本那行
+          grep -E '^對帳:' "$RUNNER_TEMP/classic.log" || true   # 只有先祖數（本來就公開在 data/）
+          if [ $rc -ne 0 ]; then
+            last=$(grep -E '^[A-Za-z_.]*(Error|Exception)' "$RUNNER_TEMP/classic.log" | tail -1 | cut -d: -f1 || true)
+            echo "::warning::普通樹 build 失敗（離開碼 $rc${last:+，$last}），classic.* 維持上一版"
+            exit 1
+          fi
+          python3 - "$TMP" <<'EOF' || { echo "::warning::普通樹檢查沒過，classic.* 維持上一版"; exit 1; }
+          import json, re, sys
+          tmp = sys.argv[1]
+          errs = []
+          try:
+              data = json.load(open(f"{tmp}/classic.data.json", encoding="utf-8"))
+              i18n = json.load(open(f"{tmp}/classic.i18n.json", encoding="utf-8"))
+              images = json.load(open(f"{tmp}/classic.images.json", encoding="utf-8"))
+          except Exception as e:
+              print(f"::warning::普通樹輸出不是合法 JSON：{type(e).__name__}"); sys.exit(1)
+          for g, v in data.items():
+              if g == "_meta":
+                  continue
+              if not re.fullmatch(r"season_\d+|events|unassigned", g):
+                  errs.append(f"分組名稱不對：{g!r}"); continue
+              for sp, s in v["spirits"].items():
+                  its = s.get("items") or []
+                  if not its:
+                      errs.append(f"{sp} 沒有項目")
+                  for k, it in enumerate(its):
+                      if not (isinstance(it.get("x"), int) and isinstance(it.get("y"), (int, float))
+                              and isinstance(it.get("p"), int) and -1 <= it["p"] < k):
+                          errs.append(f"{sp} 第 {k} 項座標或父節點不對"); break
+          if "file" in json.dumps(data.get("_meta", {})):
+              errs.append("_meta 裡出現檔名欄位")
+          for lang in ("zh-hant", "zh", "en"):
+              if not i18n.get(lang):
+                  errs.append(f"i18n 缺 {lang}")
+          ALLOW = "https://skyinfo-image.pages.dev/"
+          for k, v in images.items():
+              if any(u and not str(u).startswith(ALLOW) for u in (v if isinstance(v, list) else [v])):
+                  errs.append(f"圖片網址不在 CSP 白名單：{k}"); break
+          if errs:
+              for e in errs[:20]: print("::warning::普通樹：" + e)
+              sys.exit(1)
+          print("普通樹檢查通過")
+          EOF
+          # 換行符號跟 repo 裡現有的檔一致（同分層那步）；新檔沒有 HEAD 版本，維持 LF
+          python3 - "$TMP" "$OUT" <<'EOF'
+          import subprocess, sys
+          tmp, out = sys.argv[1:]
+          for f in ("classic.data.json", "classic.i18n.json", "classic.images.json"):
+              head = subprocess.run(["git", "-C", out, "show", f"HEAD:data/{f}"],
+                                    capture_output=True).stdout
+              b = open(f"{tmp}/{f}", "rb").read()
+              if b"\r\n" in head:
+                  b = b.replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
+              open(f"{out}/{f}", "wb").write(b)
           EOF
 
       - name: Write source.json
@@ -336,7 +418,7 @@ jobs:
           allowed="^data/($(echo $DATA_FILES | sed 's/\./\\./g; s/ /|/g'))$"
           bad=$(git status --porcelain --untracked-files=all | awk '{print $NF}' | grep -vE "$allowed" || true)
           if [ -n "$bad" ]; then
-            echo "::error::出現 data/ 四個檔以外的變動，拒絕 commit："; echo "$bad"; exit 1
+            echo "::error::出現 DATA_FILES 以外的變動，拒絕 commit："; echo "$bad"; exit 1
           fi
           if git ls-files --others --cached --exclude-standard | grep -qE '\.log$'; then
             echo "::error::repo 裡出現 .log 檔，拒絕 commit"; exit 1
@@ -351,7 +433,8 @@ jobs:
           set -euo pipefail
           git config --local user.name "github-actions[bot]"
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
-          git add $(for f in $DATA_FILES; do echo "data/$f"; done)
+          # 普通樹那步失敗時 classic.* 可能還不存在（第一次跑），只加存在的檔
+          git add $(for f in $DATA_FILES; do [ -e "data/$f" ] && echo "data/$f"; done)
           if git diff --cached --quiet; then
             echo "資料沒有變化"; echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0
           fi
@@ -373,4 +456,4 @@ jobs:
 
       - name: Wipe
         if: always()
-        run: rm -rf "$RUNNER_TEMP/raw" "$RUNNER_TEMP/build" "$RUNNER_TEMP/up" "$RUNNER_TEMP"/*.log "$RUNNER_TEMP"/*.err
+        run: rm -rf "$RUNNER_TEMP/raw" "$RUNNER_TEMP/build" "$RUNNER_TEMP/up" "$RUNNER_TEMP/classic_out" "$RUNNER_TEMP"/*.log "$RUNNER_TEMP"/*.err

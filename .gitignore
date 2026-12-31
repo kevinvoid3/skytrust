@@ -6,7 +6,7 @@ raw/
 snapshots/
 
 # ── 建置設定 ──
-# realms.json / order.json 是手寫的，要進版控；manifest.json 是從 skyinfoweb 拿的， 可以重新下載
+# realms.json / order.json 是手寫的，要進版控；manifest.json 是從 cf 拿的， 可以重新下載
 config/manifest.json
 
 # ── 測試 ──
@@ -25,5 +25,3 @@ __pycache__/
 .DS_Store
 Thumbs.db
 spirits.json
-friend_tree.json
-index.old.html

@@ -1,22 +1,22 @@
 {
  "_meta": {
-  "build": "2026-12-28a",
-  "generated": "2026-12-28T12:11:43+00:00",
+  "build": "2026-12-31h",
+  "generated": "2026-12-31T15:37:34+08:00",
   "inputs": {
    "spirit": {
-    "stamp": "2026-12-28"
+    "stamp": "2026-12-31"
    },
    "trust_tier": {
-    "stamp": "2026-12-28"
+    "stamp": "2026-12-31"
    },
    "quest_defs": {
-    "stamp": "2026-12-28"
+    "stamp": "2026-12-31"
    },
    "realms": {
-    "stamp": "2026-12-28"
+    "stamp": "2026-11-17"
    },
    "order": {
-    "stamp": "2026-12-28"
+    "stamp": "2026-11-25"
    }
   }
  },
@@ -5952,8 +5952,7 @@
   "partial": [
    "cartwheel",
    "hearthands",
-   "hypedance",
-   "questrainbow"
+   "hypedance"
   ]
  },
  "season_24": {
@@ -7130,30 +7129,30 @@
       "src": "ap06unlock_ap21_fetch_01"
      },
      {
-      "k": "outfit_hair",
-      "cst": 1,
-      "ctyp": "season_heart",
-      "exp": 400,
-      "level": 1,
-      "to": 1,
-      "row": 1,
-      "col": 2,
-      "rw": 1,
-      "pass": true,
-      "src": "CharSkyKid_Hair_AP21FancyUpdo"
-     },
-     {
       "k": "outfit_neck",
       "cst": 0,
       "ctyp": "season_candle",
       "exp": 0,
       "level": 1,
-      "to": 2,
+      "to": 1,
       "row": 0,
       "col": 2,
       "rw": 1,
       "pass": true,
       "src": "CharSkyKid_Neck_AP21Pendant"
+     },
+     {
+      "k": "outfit_hair",
+      "cst": 1,
+      "ctyp": "season_heart",
+      "exp": 400,
+      "level": 1,
+      "to": 2,
+      "row": 1,
+      "col": 2,
+      "rw": 1,
+      "pass": true,
+      "src": "CharSkyKid_Hair_AP21FancyUpdo"
      },
      {
       "k": "heart",
@@ -7359,30 +7358,30 @@
       "src": "ap06unlock_ap20_fetch_04"
      },
      {
-      "k": "outfit_hair",
-      "cst": 2,
-      "ctyp": "season_heart",
-      "exp": 400,
-      "level": 1,
-      "to": 2,
-      "row": 1,
-      "col": 2,
-      "rw": 1,
-      "pass": true,
-      "src": "CharSkyKid_Hair_AP20Maypole"
-     },
-     {
       "k": "outfit_neck",
       "cst": 0,
       "ctyp": "season_heart",
       "exp": 0,
       "level": 1,
-      "to": 3,
+      "to": 2,
       "row": 0,
       "col": 2,
       "rw": 1,
       "pass": true,
       "src": "CharSkyKid_Neck_AP20Pendant"
+     },
+     {
+      "k": "outfit_hair",
+      "cst": 2,
+      "ctyp": "season_heart",
+      "exp": 400,
+      "level": 1,
+      "to": 3,
+      "row": 1,
+      "col": 2,
+      "rw": 1,
+      "pass": true,
+      "src": "CharSkyKid_Hair_AP20Maypole"
      },
      {
       "k": "heart",
@@ -7427,32 +7426,32 @@
       "src": "heart_ap06unlock_ap20_fetch_04"
      },
      {
-      "k": "quest",
-      "cst": 0,
-      "ctyp": "season_candle",
-      "exp": 200,
-      "level": 2,
-      "to": 3,
-      "row": 2,
-      "col": 0,
-      "hrow": 2,
-      "hcol": 0,
-      "pass": false,
-      "src": "ap06unlock_ap20_fetch_05"
-     },
-     {
       "k": "friend_action",
       "cst": 0,
       "ctyp": "candles",
       "exp": 0,
       "level": 2,
-      "to": 4,
+      "to": 3,
       "row": 2,
       "col": 1,
       "hrow": 2,
       "hcol": 1,
       "pass": false,
       "src": "relationship_ability_ap06unlock_ap20_high_five"
+     },
+     {
+      "k": "quest",
+      "cst": 0,
+      "ctyp": "season_candle",
+      "exp": 200,
+      "level": 2,
+      "to": 4,
+      "row": 2,
+      "col": 0,
+      "hrow": 2,
+      "hcol": 0,
+      "pass": false,
+      "src": "ap06unlock_ap20_fetch_05"
      },
      {
       "k": "quest",
@@ -7493,7 +7492,7 @@
       "hrow": 4,
       "hcol": 2,
       "pass": false,
-      "src": "heart_ap06unlock_ap20_fetch_06"
+      "src": "heart_ap06unlock_ap20_fetch_05"
      },
      {
       "k": "heart",
@@ -7507,7 +7506,21 @@
       "hrow": 5,
       "hcol": 2,
       "pass": false,
-      "src": "heart_ap06unlock_ap20_fetch_05"
+      "src": "heart_ap06unlock_ap20_fetch_06"
+     },
+     {
+      "k": "friend_action",
+      "cst": 0,
+      "ctyp": "candles",
+      "exp": 0,
+      "level": 3,
+      "to": 2,
+      "row": 5,
+      "col": 1,
+      "hrow": 4,
+      "hcol": 1,
+      "pass": false,
+      "src": "relationship_ability_ap06unlock_ap20_hug"
      },
      {
       "k": "quest",
@@ -7515,7 +7528,7 @@
       "ctyp": "season_candle",
       "exp": 200,
       "level": 3,
-      "to": 2,
+      "to": 3,
       "row": 5,
       "col": 0,
       "hrow": 4,
@@ -7529,27 +7542,13 @@
       "ctyp": "season_candle",
       "exp": 200,
       "level": 3,
-      "to": 3,
+      "to": 4,
       "row": 6,
       "col": 0,
       "hrow": 5,
       "hcol": 0,
       "pass": false,
       "src": "ap06unlock_ap20_fetch_09"
-     },
-     {
-      "k": "friend_action",
-      "cst": 0,
-      "ctyp": "candles",
-      "exp": 0,
-      "level": 3,
-      "to": 4,
-      "row": 5,
-      "col": 1,
-      "hrow": 4,
-      "hcol": 1,
-      "pass": false,
-      "src": "relationship_ability_ap06unlock_ap20_hug"
      },
      {
       "k": "outfit_hair",
@@ -7661,30 +7660,30 @@
       "src": "ap06unlock_ap19_fetch_01"
      },
      {
-      "k": "outfit_horn",
-      "cst": 1,
-      "ctyp": "season_heart",
-      "exp": 400,
-      "level": 1,
-      "to": 2,
-      "row": 1,
-      "col": 2,
-      "rw": 1,
-      "pass": true,
-      "src": "CharSkyKid_Horn_AP19Glasses"
-     },
-     {
       "k": "outfit_neck",
       "cst": 0,
       "ctyp": "season_heart",
       "exp": 0,
       "level": 1,
-      "to": 3,
+      "to": 2,
       "row": 0,
       "col": 2,
       "rw": 1,
       "pass": true,
       "src": "CharSkyKid_Neck_AP19Pendant"
+     },
+     {
+      "k": "outfit_horn",
+      "cst": 1,
+      "ctyp": "season_heart",
+      "exp": 400,
+      "level": 1,
+      "to": 3,
+      "row": 1,
+      "col": 2,
+      "rw": 1,
+      "pass": true,
+      "src": "CharSkyKid_Horn_AP19Glasses"
      },
      {
       "k": "heart",
@@ -7906,30 +7905,30 @@
       "src": "ap06unlock_ap18_fetch_01"
      },
      {
-      "k": "outfit_mask",
-      "cst": 2,
-      "ctyp": "season_heart",
-      "exp": 400,
-      "level": 1,
-      "to": 1,
-      "row": 1,
-      "col": 2,
-      "rw": 1,
-      "pass": true,
-      "src": "CharSkyKid_Mask_AP18Bear"
-     },
-     {
       "k": "outfit_neck",
       "cst": 0,
       "ctyp": "season_heart",
       "exp": 0,
       "level": 1,
-      "to": 2,
+      "to": 1,
       "row": 0,
       "col": 2,
       "rw": 1,
       "pass": true,
       "src": "CharSkyKid_Neck_AP18Pendant"
+     },
+     {
+      "k": "outfit_mask",
+      "cst": 2,
+      "ctyp": "season_heart",
+      "exp": 400,
+      "level": 1,
+      "to": 2,
+      "row": 1,
+      "col": 2,
+      "rw": 1,
+      "pass": true,
+      "src": "CharSkyKid_Mask_AP18Bear"
      },
      {
       "k": "heart",
@@ -8248,18 +8247,18 @@
       "src": "heart_ap06unlock_ap17_fetch_01"
      },
      {
-      "k": "quest",
+      "k": "friend_action",
       "cst": 0,
       "ctyp": "season_candle",
-      "exp": 200,
+      "exp": 0,
       "level": 2,
       "to": 3,
       "row": 2,
-      "col": 0,
+      "col": 1,
       "hrow": 2,
-      "hcol": 0,
+      "hcol": 1,
       "pass": false,
-      "src": "ap06unlock_ap17_fetch_04"
+      "src": "relationship_ability_ap06unlock_ap17_high_five"
      },
      {
       "k": "quest",
@@ -8268,26 +8267,26 @@
       "exp": 200,
       "level": 2,
       "to": 4,
-      "row": 3,
+      "row": 2,
       "col": 0,
-      "hrow": 3,
+      "hrow": 2,
       "hcol": 0,
       "pass": false,
       "src": "ap06unlock_ap17_fetch_03"
      },
      {
-      "k": "friend_action",
+      "k": "quest",
       "cst": 0,
       "ctyp": "season_candle",
-      "exp": 0,
+      "exp": 200,
       "level": 2,
       "to": 5,
-      "row": 2,
-      "col": 1,
-      "hrow": 2,
-      "hcol": 1,
+      "row": 3,
+      "col": 0,
+      "hrow": 3,
+      "hcol": 0,
       "pass": false,
-      "src": "relationship_ability_ap06unlock_ap17_high_five"
+      "src": "ap06unlock_ap17_fetch_04"
      },
      {
       "k": "outfit_prop",
@@ -8345,18 +8344,18 @@
       "src": "heart_ap06unlock_ap17_fetch_03"
      },
      {
-      "k": "quest",
+      "k": "friend_action",
       "cst": 0,
       "ctyp": "season_candle",
-      "exp": 200,
+      "exp": 0,
       "level": 3,
       "to": 3,
       "row": 5,
-      "col": 0,
+      "col": 1,
       "hrow": 4,
-      "hcol": 0,
+      "hcol": 1,
       "pass": false,
-      "src": "ap06unlock_ap17_fetch_06"
+      "src": "relationship_ability_ap06unlock_ap17_high_five_3"
      },
      {
       "k": "quest",
@@ -8365,26 +8364,26 @@
       "exp": 200,
       "level": 3,
       "to": 4,
-      "row": 6,
+      "row": 5,
       "col": 0,
-      "hrow": 5,
+      "hrow": 4,
       "hcol": 0,
       "pass": false,
       "src": "ap06unlock_ap17_fetch_05"
      },
      {
-      "k": "friend_action",
+      "k": "quest",
       "cst": 0,
       "ctyp": "season_candle",
-      "exp": 0,
+      "exp": 200,
       "level": 3,
       "to": 5,
-      "row": 5,
-      "col": 1,
-      "hrow": 4,
-      "hcol": 1,
+      "row": 6,
+      "col": 0,
+      "hrow": 5,
+      "hcol": 0,
       "pass": false,
-      "src": "relationship_ability_ap06unlock_ap17_high_five_3"
+      "src": "ap06unlock_ap17_fetch_06"
      },
      {
       "k": "outfit_prop",
@@ -8426,7 +8425,7 @@
       "hrow": 6,
       "hcol": 0,
       "pass": false,
-      "src": "ap06unlock_ap17_fetch_08"
+      "src": "ap06unlock_ap17_fetch_07"
      },
      {
       "k": "quest",
@@ -8440,7 +8439,7 @@
       "hrow": 7,
       "hcol": 0,
       "pass": false,
-      "src": "ap06unlock_ap17_fetch_07"
+      "src": "ap06unlock_ap17_fetch_08"
      },
      {
       "k": "outfit_prop",
@@ -8513,26 +8512,12 @@
       "src": "heart_ap06unlock_ap17_fetch_07"
      },
      {
-      "k": "quest",
-      "cst": 0,
-      "ctyp": "season_candle",
-      "exp": 200,
-      "level": 5,
-      "to": 5,
-      "row": 9,
-      "col": 0,
-      "hrow": 8,
-      "hcol": 0,
-      "pass": false,
-      "src": "ap06unlock_ap17_fetch_10"
-     },
-     {
       "k": "friend_action",
       "cst": 0,
       "ctyp": "season_candle",
       "exp": 0,
       "level": 5,
-      "to": 6,
+      "to": 5,
       "row": 9,
       "col": 1,
       "hrow": 8,
@@ -8546,13 +8531,27 @@
       "ctyp": "season_candle",
       "exp": 200,
       "level": 5,
+      "to": 6,
+      "row": 9,
+      "col": 0,
+      "hrow": 8,
+      "hcol": 0,
+      "pass": false,
+      "src": "ap06unlock_ap17_fetch_09"
+     },
+     {
+      "k": "quest",
+      "cst": 0,
+      "ctyp": "season_candle",
+      "exp": 200,
+      "level": 5,
       "to": 7,
       "row": 10,
       "col": 0,
       "hrow": 9,
       "hcol": 0,
       "pass": false,
-      "src": "ap06unlock_ap17_fetch_09"
+      "src": "ap06unlock_ap17_fetch_10"
      }
     ]
    }
@@ -8622,9 +8621,9 @@
       "src": "ap06unlock_ap16_fetch_02"
      },
      {
-      "k": "emote_01",
-      "cst": 0,
-      "ctyp": "candles",
+      "k": "emote_02",
+      "cst": 3,
+      "ctyp": "heart",
       "exp": 0,
       "level": 3,
       "to": 0,
@@ -8633,12 +8632,12 @@
       "hrow": 2,
       "hcol": 1,
       "pass": false,
-      "src": "emote_upgrade_silentclap_01"
+      "src": "emote_upgrade_silentclap_02"
      },
      {
-      "k": "emote_02",
-      "cst": 3,
-      "ctyp": "heart",
+      "k": "emote_01",
+      "cst": 0,
+      "ctyp": "candles",
       "exp": 0,
       "level": 3,
       "to": 1,
@@ -8647,7 +8646,7 @@
       "hrow": 2,
       "hcol": 2,
       "pass": false,
-      "src": "emote_upgrade_silentclap_02"
+      "src": "emote_upgrade_silentclap_01"
      },
      {
       "k": "emote_03",
@@ -8899,30 +8898,30 @@
       "src": "ap06unlock_ap15_fetch_01"
      },
      {
-      "k": "outfit_wing",
-      "cst": 2,
-      "ctyp": "season_heart",
-      "exp": 400,
-      "level": 1,
-      "to": 1,
-      "row": 1,
-      "col": 2,
-      "rw": 1,
-      "pass": true,
-      "src": "CharSkyKid_Wing_AP15BigManta_01"
-     },
-     {
       "k": "outfit_neck",
       "cst": 0,
       "ctyp": "season_heart",
       "exp": 0,
       "level": 1,
-      "to": 2,
+      "to": 1,
       "row": 0,
       "col": 2,
       "rw": 1,
       "pass": true,
       "src": "CharSkyKid_Neck_AP15Pendant"
+     },
+     {
+      "k": "outfit_wing",
+      "cst": 2,
+      "ctyp": "season_heart",
+      "exp": 400,
+      "level": 1,
+      "to": 2,
+      "row": 1,
+      "col": 2,
+      "rw": 1,
+      "pass": true,
+      "src": "CharSkyKid_Wing_AP15BigManta_01"
      },
      {
       "k": "heart",
@@ -9131,30 +9130,30 @@
       "src": "ap06unlock_ap14_fetch_01"
      },
      {
-      "k": "outfit_mask",
-      "cst": 1,
-      "ctyp": "season_heart",
-      "exp": 400,
-      "level": 1,
-      "to": 1,
-      "row": 1,
-      "col": 2,
-      "rw": 1,
-      "pass": true,
-      "src": "CharSkyKid_Mask_AP14LongTufts_01"
-     },
-     {
       "k": "outfit_neck",
       "cst": 0,
       "ctyp": "season_heart",
       "exp": 0,
       "level": 1,
-      "to": 2,
+      "to": 1,
       "row": 0,
       "col": 2,
       "rw": 1,
       "pass": true,
       "src": "CharSkyKid_Neck_AP14Pendant"
+     },
+     {
+      "k": "outfit_mask",
+      "cst": 1,
+      "ctyp": "season_heart",
+      "exp": 400,
+      "level": 1,
+      "to": 2,
+      "row": 1,
+      "col": 2,
+      "rw": 1,
+      "pass": true,
+      "src": "CharSkyKid_Mask_AP14LongTufts_01"
      },
      {
       "k": "lootbox",
@@ -9185,32 +9184,32 @@
       "src": "heart_ap06unlock_ap14_fetch_01"
      },
      {
-      "k": "quest",
-      "cst": 0,
-      "ctyp": "season_candle",
-      "exp": 400,
-      "level": 2,
-      "to": 2,
-      "row": 2,
-      "col": 0,
-      "hrow": 1,
-      "hcol": 0,
-      "pass": false,
-      "src": "ap06unlock_ap14_fetch_02"
-     },
-     {
       "k": "friend_action",
       "cst": 0,
       "ctyp": "season_candle",
       "exp": 0,
       "level": 2,
-      "to": 3,
+      "to": 2,
       "row": 2,
       "col": 1,
       "hrow": 1,
       "hcol": 1,
       "pass": false,
       "src": "relationship_ability_ap06unlock_ap14_high_five"
+     },
+     {
+      "k": "quest",
+      "cst": 0,
+      "ctyp": "season_candle",
+      "exp": 400,
+      "level": 2,
+      "to": 3,
+      "row": 2,
+      "col": 0,
+      "hrow": 1,
+      "hcol": 0,
+      "pass": false,
+      "src": "ap06unlock_ap14_fetch_02"
      },
      {
       "k": "outfit_wing",
@@ -9474,30 +9473,30 @@
       "src": "ap06unlock_ap13_fetch_01"
      },
      {
-      "k": "outfit_horn",
-      "cst": 1,
-      "ctyp": "season_heart",
-      "exp": 400,
-      "level": 1,
-      "to": 1,
-      "row": 1,
-      "col": 2,
-      "rw": 1,
-      "pass": true,
-      "src": "CharSkyKid_Horn_AP13Braids_01"
-     },
-     {
       "k": "outfit_neck",
       "cst": 0,
       "ctyp": "season_heart",
       "exp": 0,
       "level": 1,
-      "to": 2,
+      "to": 1,
       "row": 0,
       "col": 2,
       "rw": 1,
       "pass": true,
       "src": "CharSkyKid_Neck_AP13Pendant"
+     },
+     {
+      "k": "outfit_horn",
+      "cst": 1,
+      "ctyp": "season_heart",
+      "exp": 400,
+      "level": 1,
+      "to": 2,
+      "row": 1,
+      "col": 2,
+      "rw": 1,
+      "pass": true,
+      "src": "CharSkyKid_Horn_AP13Braids_01"
      },
      {
       "k": "heart",
@@ -9705,30 +9704,30 @@
       "src": "ap06unlock_ap12_fetch_01"
      },
      {
-      "k": "outfit_horn",
-      "cst": 2,
-      "ctyp": "season_heart",
-      "exp": 400,
-      "level": 1,
-      "to": 1,
-      "row": 1,
-      "col": 2,
-      "rw": 1,
-      "pass": true,
-      "src": "CharSkyKid_Horn_AP12DeluxeFeather_01"
-     },
-     {
       "k": "outfit_neck",
       "cst": 0,
       "ctyp": "season_heart",
       "exp": 0,
       "level": 1,
-      "to": 2,
+      "to": 1,
       "row": 0,
       "col": 2,
       "rw": 1,
       "pass": true,
       "src": "CharSkyKid_Neck_AP12Pendant"
+     },
+     {
+      "k": "outfit_horn",
+      "cst": 2,
+      "ctyp": "season_heart",
+      "exp": 400,
+      "level": 1,
+      "to": 2,
+      "row": 1,
+      "col": 2,
+      "rw": 1,
+      "pass": true,
+      "src": "CharSkyKid_Horn_AP12DeluxeFeather_01"
      },
      {
       "k": "heart",
@@ -9786,32 +9785,32 @@
       "src": "heart_ap06unlock_ap12_fetch_02"
      },
      {
-      "k": "quest",
-      "cst": 0,
-      "ctyp": "season_candle",
-      "exp": 400,
-      "level": 3,
-      "to": 1,
-      "row": 3,
-      "col": 0,
-      "hrow": 2,
-      "hcol": 0,
-      "pass": false,
-      "src": "ap06unlock_ap12_fetch_03"
-     },
-     {
       "k": "friend_action",
       "cst": 0,
       "ctyp": "candles",
       "exp": 0,
       "level": 3,
-      "to": 2,
+      "to": 1,
       "row": 3,
       "col": 1,
       "hrow": 2,
       "hcol": 1,
       "pass": false,
       "src": "relationship_ability_ap06unlock_ap12_high_five"
+     },
+     {
+      "k": "quest",
+      "cst": 0,
+      "ctyp": "season_candle",
+      "exp": 400,
+      "level": 3,
+      "to": 2,
+      "row": 3,
+      "col": 0,
+      "hrow": 2,
+      "hcol": 0,
+      "pass": false,
+      "src": "ap06unlock_ap12_fetch_03"
      },
      {
       "k": "heart",
@@ -9950,30 +9949,30 @@
       "src": "ap06unlock_ap11_fetch_02"
      },
      {
-      "k": "outfit_hair",
-      "cst": 2,
-      "ctyp": "season_heart",
-      "exp": 400,
-      "level": 1,
-      "to": 2,
-      "row": 1,
-      "col": 2,
-      "rw": 1,
-      "pass": true,
-      "src": "CharSkyKid_Hair_AP11Prince_01"
-     },
-     {
       "k": "outfit_neck",
       "cst": 0,
       "ctyp": "season_candle",
       "exp": 0,
       "level": 1,
-      "to": 3,
+      "to": 2,
       "row": 0,
       "col": 2,
       "rw": 1,
       "pass": true,
       "src": "CharSkyKid_Neck_AP11Pendant"
+     },
+     {
+      "k": "outfit_hair",
+      "cst": 2,
+      "ctyp": "season_heart",
+      "exp": 400,
+      "level": 1,
+      "to": 3,
+      "row": 1,
+      "col": 2,
+      "rw": 1,
+      "pass": true,
+      "src": "CharSkyKid_Hair_AP11Prince_01"
      },
      {
       "k": "heart",
@@ -10015,7 +10014,7 @@
       "hrow": 2,
       "hcol": 0,
       "pass": false,
-      "src": "ap06unlock_ap11_fetch_04"
+      "src": "ap06unlock_ap11_fetch_03"
      },
      {
       "k": "quest",
@@ -10029,7 +10028,7 @@
       "hrow": 3,
       "hcol": 0,
       "pass": false,
-      "src": "ap06unlock_ap11_fetch_03"
+      "src": "ap06unlock_ap11_fetch_04"
      },
      {
       "k": "outfit_body",
@@ -10098,7 +10097,7 @@
       "hrow": 4,
       "hcol": 0,
       "pass": false,
-      "src": "ap06unlock_ap11_fetch_06"
+      "src": "ap06unlock_ap11_fetch_05"
      },
      {
       "k": "quest",
@@ -10112,7 +10111,7 @@
       "hrow": 5,
       "hcol": 0,
       "pass": false,
-      "src": "ap06unlock_ap11_fetch_05"
+      "src": "ap06unlock_ap11_fetch_06"
      },
      {
       "k": "outfit_prop",
@@ -10225,30 +10224,30 @@
       "src": "ap06unlock_ap10_fetch_01"
      },
      {
-      "k": "outfit_mask",
-      "cst": 1,
-      "ctyp": "season_heart",
-      "exp": 400,
-      "level": 1,
-      "to": 2,
-      "row": 1,
-      "col": 2,
-      "rw": 1,
-      "pass": true,
-      "src": "CharSkyKid_Mask_AP10QuestGiver_01"
-     },
-     {
       "k": "outfit_neck",
       "cst": 0,
       "ctyp": "season_heart",
       "exp": 0,
       "level": 1,
-      "to": 3,
+      "to": 2,
       "row": 0,
       "col": 2,
       "rw": 1,
       "pass": true,
       "src": "CharSkyKid_Neck_AP10Pendant"
+     },
+     {
+      "k": "outfit_mask",
+      "cst": 1,
+      "ctyp": "season_heart",
+      "exp": 400,
+      "level": 1,
+      "to": 3,
+      "row": 1,
+      "col": 2,
+      "rw": 1,
+      "pass": true,
+      "src": "CharSkyKid_Mask_AP10QuestGiver_01"
      },
      {
       "k": "outfit_prop",
@@ -10279,32 +10278,32 @@
       "src": "heart_ap06unlock_ap10_fetch_01"
      },
      {
-      "k": "quest",
-      "cst": 0,
-      "ctyp": "season_candle",
-      "exp": 400,
-      "level": 2,
-      "to": 2,
-      "row": 2,
-      "col": 0,
-      "hrow": 1,
-      "hcol": 0,
-      "pass": false,
-      "src": "ap06unlock_ap10_fetch_02"
-     },
-     {
       "k": "friend_action",
       "cst": 0,
       "ctyp": "candles",
       "exp": 0,
       "level": 2,
-      "to": 3,
+      "to": 2,
       "row": 2,
       "col": 1,
       "hrow": 1,
       "hcol": 1,
       "pass": false,
       "src": "relationship_ability_ap06unlock_ap10_high_five"
+     },
+     {
+      "k": "quest",
+      "cst": 0,
+      "ctyp": "season_candle",
+      "exp": 400,
+      "level": 2,
+      "to": 3,
+      "row": 2,
+      "col": 0,
+      "hrow": 1,
+      "hcol": 0,
+      "pass": false,
+      "src": "ap06unlock_ap10_fetch_02"
      },
      {
       "k": "outfit_hair",
@@ -10555,30 +10554,30 @@
       "src": "ap06unlock_ap09_fetch_01"
      },
      {
-      "k": "outfit_mask",
-      "cst": 2,
-      "ctyp": "season_heart",
-      "exp": 400,
-      "level": 1,
-      "to": 1,
-      "row": 1,
-      "col": 2,
-      "rw": 1,
-      "pass": true,
-      "src": "CharSkyKid_Mask_AP09Phoenix_01"
-     },
-     {
       "k": "outfit_neck",
       "cst": 0,
       "ctyp": "season_heart",
       "exp": 0,
       "level": 1,
-      "to": 2,
+      "to": 1,
       "row": 0,
       "col": 2,
       "rw": 1,
       "pass": true,
       "src": "CharSkyKid_Neck_AP09Pendant"
+     },
+     {
+      "k": "outfit_mask",
+      "cst": 2,
+      "ctyp": "season_heart",
+      "exp": 400,
+      "level": 1,
+      "to": 2,
+      "row": 1,
+      "col": 2,
+      "rw": 1,
+      "pass": true,
+      "src": "CharSkyKid_Mask_AP09Phoenix_01"
      },
      {
       "k": "heart",
@@ -10772,30 +10771,30 @@
       "src": "ap06unlock_ap08_fetch_01"
      },
      {
-      "k": "outfit_prop",
-      "cst": 2,
-      "ctyp": "season_heart",
-      "exp": 400,
-      "level": 1,
-      "to": 1,
-      "row": 1,
-      "col": 2,
-      "rw": 1,
-      "pass": true,
-      "src": "CharSkyKid_Prop_AP08Dundun"
-     },
-     {
       "k": "outfit_neck",
       "cst": 0,
       "ctyp": "season_heart",
       "exp": 0,
       "level": 1,
-      "to": 2,
+      "to": 1,
       "row": 0,
       "col": 2,
       "rw": 1,
       "pass": true,
       "src": "CharSkyKid_Neck_AP08Pendant"
+     },
+     {
+      "k": "outfit_prop",
+      "cst": 2,
+      "ctyp": "season_heart",
+      "exp": 400,
+      "level": 1,
+      "to": 2,
+      "row": 1,
+      "col": 2,
+      "rw": 1,
+      "pass": true,
+      "src": "CharSkyKid_Prop_AP08Dundun"
      },
      {
       "k": "heart",
@@ -10949,30 +10948,30 @@
       "src": "ap06unlock_ap07_fetch_01"
      },
      {
-      "k": "outfit_prop",
-      "cst": 3,
-      "ctyp": "season_heart",
-      "exp": 400,
-      "level": 1,
-      "to": 1,
-      "row": 1,
-      "col": 2,
-      "rw": 1,
-      "pass": true,
-      "src": "CharSkyKid_Prop_AP07HandPan"
-     },
-     {
       "k": "outfit_neck",
       "cst": 0,
       "ctyp": "season_heart",
       "exp": 0,
       "level": 1,
-      "to": 2,
+      "to": 1,
       "row": 0,
       "col": 2,
       "rw": 1,
       "pass": true,
       "src": "CharSkyKid_Neck_AP07Pendant"
+     },
+     {
+      "k": "outfit_prop",
+      "cst": 3,
+      "ctyp": "season_heart",
+      "exp": 400,
+      "level": 1,
+      "to": 2,
+      "row": 1,
+      "col": 2,
+      "rw": 1,
+      "pass": true,
+      "src": "CharSkyKid_Prop_AP07HandPan"
      },
      {
       "k": "heart",
@@ -11197,30 +11196,30 @@
       "src": "ap06unlock_fetch_dusk"
      },
      {
-      "k": "outfit_horn",
-      "cst": 2,
-      "ctyp": "season_heart",
-      "exp": 400,
-      "level": 1,
-      "to": 1,
-      "row": 1,
-      "col": 2,
-      "rw": 1,
-      "pass": true,
-      "src": "CharSkyKid_Horn_AP06Tassel"
-     },
-     {
       "k": "outfit_neck",
       "cst": 0,
       "ctyp": "season_heart",
       "exp": 0,
       "level": 1,
-      "to": 2,
+      "to": 1,
       "row": 0,
       "col": 2,
       "rw": 1,
       "pass": true,
       "src": "CharSkyKid_Neck_AP06Pendant"
+     },
+     {
+      "k": "outfit_horn",
+      "cst": 2,
+      "ctyp": "season_heart",
+      "exp": 400,
+      "level": 1,
+      "to": 2,
+      "row": 1,
+      "col": 2,
+      "rw": 1,
+      "pass": true,
+      "src": "CharSkyKid_Horn_AP06Tassel"
      },
      {
       "k": "heart",
