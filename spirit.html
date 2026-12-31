@@ -7,153 +7,30 @@
      'unsafe-inline' 拿不掉 —— 整頁是單檔內嵌 script 與 onclick 屬性，
      所以這道 CSP 擋不了「已經存在的 XSS 執行」，只擋得了外傳與外部載入。
      frame-ancestors 用 meta 無效（只能走 HTTP header），要防嵌入得在 Pages 設 header。 -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https://skyinfo-image.pages.dev data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https://skyinfo-image.pages.dev https://voidcipher3.github.io data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- ── SEO：搜尋結果與分享預覽 ── 網址改了要一起改 canonical / og:url / JSON-LD ── -->
 <meta name="description" content="計算《Sky 光·遇》季節先祖、嚮導、常駐先祖與長老的兌換樹：解鎖需要多少季蠟、好感度門檻、還需幾天。支援季卡標示、跨季搜尋、分享連結與單檔離線版。">
 <link rel="canonical" href="https://kevinvoid3.github.io/skytrust/spirit.html">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#66a6ff">
+<meta name="theme-color" content="#1a2f38">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="光遇工具站 Sky Tools">
-<meta property="og:title" content="光遇先祖解鎖計算器｜先祖兌換樹・季蠟與好感度計算 | Sky Spirit Calculator">
+<meta property="og:title" content="光遇新版兌換樹｜先祖解鎖・季蠟與好感度計算 | Sky Spirit Calculator">
 <meta property="og:description" content="計算《Sky 光·遇》季節先祖、嚮導、常駐先祖與長老的兌換樹：解鎖需要多少季蠟、好感度門檻、還需幾天。支援季卡標示、跨季搜尋、分享連結與單檔離線版。">
 <meta property="og:url" content="https://kevinvoid3.github.io/skytrust/spirit.html">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:locale:alternate" content="zh_CN">
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "光遇先祖解鎖計算器 Sky Spirit Calculator", "url": "https://kevinvoid3.github.io/skytrust/spirit.html", "applicationCategory": "GameApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": ["zh-Hant", "zh-Hans", "en"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "計算《Sky 光·遇》季節先祖、嚮導、常駐先祖與長老的兌換樹：解鎖需要多少季蠟、好感度門檻、還需幾天。支援季卡標示、跨季搜尋、分享連結與單檔離線版。", "isPartOf": {"@type": "WebSite", "name": "光遇工具站", "url": "https://kevinvoid3.github.io/skytrust/"}}</script>
-<title>光遇先祖解鎖計算器｜先祖兌換樹・季蠟與好感度計算 | Sky Spirit Calculator</title>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "光遇新版兌換樹 Sky Spirit Calculator", "url": "https://kevinvoid3.github.io/skytrust/spirit.html", "applicationCategory": "GameApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": ["zh-Hant", "zh-Hans", "en"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "計算《Sky 光·遇》季節先祖、嚮導、常駐先祖與長老的兌換樹：解鎖需要多少季蠟、好感度門檻、還需幾天。支援季卡標示、跨季搜尋、分享連結與單檔離線版。", "isPartOf": {"@type": "WebSite", "name": "光遇工具站", "url": "https://kevinvoid3.github.io/skytrust/"}}</script>
+<title>光遇新版兌換樹｜先祖解鎖・季蠟與好感度計算 | Sky Spirit Calculator</title>
 
+<link rel="stylesheet" href="site.css">
+<script src="site.js"></script>
 <style>
-/* --- CSS 變數：輕鬆管理亮/暗色主題 --- */
-:root {
-    --bg-color: #f4f6f8;
-    --text-color: #333;
-    --text-muted: #666;
-    --card-bg: #ffffff;
-    --header-bg: linear-gradient(135deg, #66a6ff, #89f7fe);
-    --border-color: #e0e0e0;
-    --primary-color: #66a6ff;
-    --primary-hover: #5597f0;
-    --danger-color: #e74c3c;
-    --success-color: #4a9ed4;
-    /* 版本對照專用。不沿用 --success-color：那是「已解鎖」的藍，
-       借來當「新增」會跟解鎖狀態撞色，一眼分不出是哪一種。 */
-    --diff-add: #2e9e5b;
-    --diff-chg: #e0a106;
-    --diff-del: var(--text-muted);
-    --success-bg: #eef6fc;
-    --season-color: #ff9800;
-    --season-bg: #fff3e0;
-    --item-bg: #fdfdfd;
-    /* 圖示底板「不跟主題走」，淺色深色都用同一塊深底。
-       遊戲的 UI 圖幾乎全是白色線稿，本來就畫在深色背景上；鋪在接近白的
-       #f3f5f8 上等於白壓白，淺色主題下大半的圖根本看不出畫了什麼。
-       所以這塊底板是圖的一部分，不是版面的一部分 —— [data-theme="dark"]
-       裡不再覆寫它。 */
-    --icon-bg: #3a4a63;
-    --icon-border: rgba(58,74,99,0.25);
-    --shadow: 0 4px 12px rgba(0,0,0,0.08);
-
-
-    /* ── 語意層 ──────────────────────────────────────────────
-       上面是色盤（這是什麼顏色），這裡是語意（這個顏色拿來做什麼）。
-       規則一律只引用語意層，不要直接用 --border-color。
-
-       原本 --border-color 一個人扮演四種角色（外框／分隔線／軌道／
-       表單框），想單獨調整其中一種就只能改全部，或在規則裡寫死色碼。
-       拆開之後各改各的；預設值全部指回色盤，所以拆的當下零視覺變化。
-
-       要換色就在這裡覆寫，深色主題同理（[data-theme="dark"] 裡）。      */
-    --outline:      var(--border-color);  /* 儀表板與卡片外框、先祖頭像圈 */
-    --divider:      var(--border-color);  /* 區塊之間的分隔線（含虛線） */
-    --track:        var(--border-color);  /* 進度條底槽、Lv 進度條、捲軸 */
-    --field-border: var(--border-color);  /* select / input / total-tag 的框 */
-    --field-bg:     var(--bg-color);      /* 同上的底色 */
-    --footer-bg:    var(--bg-color);      /* 卡片底部的小計區 */
-    --footer-text:  var(--text-muted);
-    /* .item 的框。沒有這一行，.item 規則裡的 var(--item-border) 會解不出來，
-       整條 border shorthand 退回初始值（border-style: none），框會直接消失。 */
-    --item-border:  var(--border-color);
-    --item-shadow:       0 1px 2px rgba(0,0,0,0.06);   /* 靜止：貼在底上 */
-    --item-shadow-hover: 0 6px 14px rgba(0,0,0,0.18);  /* 浮起 */
-    /* --item-bg 與 --season-* 本來就是語意層，直接用 */
-}
-
-[data-theme="dark"] {
-    /* 配色取自檔案 2：深紫黑底 #0c0818；強調色由淺紫(#b892ff)改為淺藍 */
-    --bg-color: #1a1a20;
-    --text-color: #f0f0f0;
-    --text-muted: #aaa;
-    --card-bg: #2a2a35;
-    --header-bg: linear-gradient(135deg, #1e3c72, #2a5298);
-    --border-color: #444;
-    --primary-color: #4e8cf5;
-    --primary-hover: #9bd2ff;
-    --item-bg: #33333e;
-    --success-color: #4a9ed4;
-    /* 版本對照專用。不沿用 --success-color：那是「已解鎖」的藍，
-       借來當「新增」會跟解鎖狀態撞色，一眼分不出是哪一種。 */
-    --diff-add: #2e9e5b;
-    --diff-chg: #e0a106;
-    --diff-del: var(--text-muted);
-    --success-bg: #07121f;
-    --season-color: #d35400;
-    --season-bg: #5a2e15;
-    /* --icon-bg / --icon-border 不在這裡覆寫：見淺色區塊的說明，它跟主題無關 */
-    --shadow: 0 4px 12px rgba(0,0,0,0.3);
-    --item-shadow:       0 1px 2px rgba(0,0,0,0.35);
-    --item-shadow-hover: 0 6px 16px rgba(0,0,0,0.55);
-}
-
-* { box-sizing: border-box; }
-/* ═══ 版面骨架：頁面、頁首、右上角控制列 ═══ */
-body { font-family: "Segoe UI", -apple-system, sans-serif; background-color: var(--bg-color); margin: 0; padding: 0; color: var(--text-color); transition: background-color 0.3s, color 0.3s; }
-
-/* --- 頂部導航列 (Flexbox 修復手機版重疊問題) --- */
-header { 
-    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; 
-    background: var(--header-bg); color: #fff; padding: 15px 20px; box-shadow: 0 2px 6px rgba(0,0,0,0.15); gap: 10px;
-}
-.header-title { flex: 1; font-size: 20px; font-weight: bold; letter-spacing: 1px; text-align: center; min-width: 200px; order: 0;}
-.top-controls, .top-left-controls { display: flex; gap: 8px; align-items: center; }
-.lang-label { font-size: 12px; font-weight: bold; color: rgba(255,255,255,0.9); display: none;}
-.top-btn, .top-select { background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.4); color: white; padding: 6px 12px; border-radius: 20px; cursor: pointer; font-size: 12px; transition: 0.2s; outline: none; backdrop-filter: blur(4px); }
-.top-btn:hover, .top-select:hover { background: rgba(255,255,255,0.4); }
-.top-select option { background: #333; color: #fff; }
-
-/* --- 主控台面版 --- */
-/* ═══ 儀表板：方案、總計、進度條、全域控制列 ═══ */
-.dashboard { background-color: var(--card-bg); padding: 20px; margin: 20px auto; width: 95%; max-width: 850px; border-radius: 16px; box-shadow: var(--shadow); border: 1px solid var(--outline); transition: 0.3s; }
-.profile-section { display: flex; justify-content: center; align-items: center; gap: 10px; margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px solid var(--divider); flex-wrap: wrap; }
-.profile-section select { padding: 8px; border-radius: 8px; border: 1px solid var(--field-border); outline: none; background: var(--field-bg); color: var(--text-color); font-weight: bold; }
-
-/* --- 優化數據面板 (標籤化) --- */
-.totals { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 12px; font-size: 13px; font-weight: bold; margin-bottom: 15px; color: var(--text-muted);}
-.total-tag { display: flex; align-items: center; background: var(--field-bg); padding: 6px 12px; border-radius: 8px; border: 1px solid var(--field-border); }
-.totals span { font-weight: 900; color: var(--success-color); font-size: 15px; margin-left: 6px; }
-
-/* 進度條 */
-.progress-container { width: 100%; height: 10px; background: var(--track); border-radius: 5px; overflow: hidden; margin: 15px 0; }
-.progress-bar { height: 100%; background: var(--success-color); width: 0%; transition: width 0.5s ease; }
-
-.global-controls { display: flex; justify-content: center; gap: 10px; align-items: center; flex-wrap: wrap; padding-top: 10px; border-top: 1px dashed var(--divider); }
-.global-controls select { padding: 8px; border-radius: 8px; border: 1px solid var(--field-border); font-size: 14px; outline: none; background: var(--field-bg); color: var(--text-color); font-weight: bold; }
-
-/* ═══ 按鈕與表單控制項 ═══ */
-button, .btn-secondary { background-color: var(--primary-color); color: white; border: none; border-radius: 8px; padding: 8px 12px; font-size: 13px; cursor: pointer; transition: 0.2s; font-weight: bold; text-decoration: none; }
-button:hover, .btn-secondary:hover { filter: brightness(1.1); transform: translateY(-2px); box-shadow: 0 4px 8px rgba(0,0,0,0.15); }
-button:active, .btn-secondary:active { transform: translateY(0); }
-.btn-secondary { background-color: #888; }
-.btn-reset { background-color: var(--danger-color); }
+/* 色盤、頁首、控制區、按鈕在 site.css，這裡只有這一頁自己的東西 */
 .pass-note { font-size: 11px; color: var(--danger-color); font-weight: bold; text-align: center; width: 100%; margin-top: 6px; line-height: 1.4; }
-.pass-toggle { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: bold; color: var(--text-color); }
-.pass-toggle input[type="checkbox"] { width: 16px; height: 16px; cursor: pointer; }
-.num-field { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: bold; color: var(--text-color); }
-.num-field input { width: 62px; padding: 7px; border-radius: 8px; border: 1px solid var(--field-border); background: var(--field-bg); color: var(--text-color); text-align: center; font-weight: bold; }
-
 /* ═══ 先祖卡片：容器、卡片、頭像、控制列、footer ═══ */
 /* --- 先祖卡片區塊 --- */
 /* align-items:flex-start -> flex 不管高度，改由 alignCardSections() 分群指定：
@@ -228,8 +105,11 @@ button:active, .btn-secondary:active { transform: translateY(0); }
     background: var(--card-bg); color: var(--primary-color); border: 1px solid var(--primary-color);
     box-shadow: 0 0 8px -2px var(--primary-color); font-variant-numeric: tabular-nums; }
 body.compact .lv-now { font-size: 8px; padding: 1px 3px; }
-.lv-seg > i.done { background: var(--success-color); }
+.lv-seg > i.done { background: var(--lit); }
 .lv-seg > i.now  { background: var(--primary-color); }
+/* 照遊戲左邊那條好感度路線：走過＝米白，沒走到＝暗藍 */
+.lv-seg { background: rgba(91,132,155,0.45); }
+.lv-seg > i.now { background: var(--lit); }
 /* 行高寫死：標籤有沒有掛「需 N」那個 span 會讓行框差 2px（bold 與 500 的字體度量不同），
    最高層沒有門檻的先祖（例如只有兩層的長老）就會整張卡往上位移 2px。 */
 .level-label { font-weight: bold; font-size: 12px; line-height: 16px; margin-top: 4px; color: var(--text-muted); }
@@ -254,7 +134,7 @@ body.compact .lv-now { font-size: 8px; padding: 1px 3px; }
 .is-guide .items-row { margin-left: 0; margin-right: auto; }
 .item { width: 78px; text-align: center; cursor: pointer; border: 1px solid var(--item-border); border-radius: 14px; padding: 4px;
   position: relative; box-shadow: var(--item-shadow);
-  transition: border-color 0.2s, background-color 0.2s, transform 0.2s, opacity 0.2s, box-shadow 0.2s; background-color: var(--item-bg); flex-shrink: 0; display: flex; flex-direction: column; justify-content: space-between; user-select: none; }
+  transition: border-color 0.2s, background-color 0.2s, transform 0.2s, opacity 0.2s, box-shadow 0.2s; background-color: var(--tile-bg); color: var(--tile-text); flex-shrink: 0; display: flex; flex-direction: column; justify-content: space-between; user-select: none; }
 /* hover 只給真的有滑鼠的裝置。觸控螢幕上 :hover 會在點完之後「黏住」——
    手指早就移開，那一格還維持浮起，直到點別的地方。
    浮起用 transform + box-shadow，兩者都不參與版面計算，不會推開鄰居；
@@ -267,7 +147,24 @@ body.compact .lv-now { font-size: 8px; padding: 1px 3px; }
 }
 /* 按下去的回饋，觸控也吃得到 */
 .item:active { transform: translateY(-1px); box-shadow: var(--item-shadow); }
-.item.unlocked { border-color: var(--success-color); background-color: var(--success-bg); }
+/* 圖示的狀態色，跟遊戲一樣：換得到＝淺藍，已換到＝米白，還沒到＝淺藍壓暗。
+   有自己顏色的（染料、季心）不乘色。寫在頁面裡而不是 site.css：url(#…) 放外部 css 時，有的瀏覽器會找錯檔案 */
+.item > .tint-tile > img { filter: url(#mul-a1d5f5); }
+.item.unlocked > .tint-tile > img { filter: url(#mul-fff7da); }
+/* 遊戲壓到約 22%，網頁上會看不出是什麼，所以留 42% */
+.item.blocked > .tint-tile > img { opacity: 0.42; }
+.item.blocked > .tint-tile > img[style*="tint-"] { opacity: 0.45; }
+.item > .tint-tile.on-light { background: rgba(226,225,205,0.24); border-radius: 12px; }   /* 黑色染料這類深色，墊亮一點才看得到 */
+/* 斗篷的圖檔本身是半透明的（約 42%），直接用會整件暗掉，所以另外把不透明度拉滿 */
+.item > .tint-tile > img.solid { filter: url(#mul-a1d5f5-solid); }
+.item.unlocked > .tint-tile > img.solid { filter: url(#mul-fff7da-solid); }
+/* 有自己顏色的不乘色，改用明暗分狀態：遊戲裡沒換到的染料約是換到後的六成亮 */
+.item:not(.unlocked):not(.blocked) > .tint-tile > img[style*="tint-"] { opacity: 0.72; }
+/* 只留圖示與價格：格子變成接近正方形，跟遊戲一樣 */
+.notext .item { height: 78px; }
+.notext body.compact .item { height: 56px; }
+.notext.hideprice .item.unlocked:not(.d-chg) { justify-content: center; }
+.notext.hideprice .item.unlocked:not(.d-chg) > .price { display: none; }
 .item.locked { opacity: 0.35; filter: grayscale(1); cursor: not-allowed; }
 /* 季卡限定：原本是整格染橘＋虛線框，問題是它跟「已解鎖＝綠框」搶同一個通道——
    季卡物品一解鎖就得把橘色整套蓋掉，兩種狀態不能同時看見。改成圖示右上角
@@ -278,7 +175,7 @@ body.compact .lv-now { font-size: 8px; padding: 1px 3px; }
    同時不越出格子（越出會撞到上一列）。 */
 /* 季節項鍊本身就是一枚深底白紋的圓形徽章，自帶對比，所以不墊底色也不描邊 ——
    只加一層投影把它跟底下的圖示分開。 */
-.pass-badge { position: absolute; top: 0; left: 6px; width: 19px; height: 19px; z-index: 2;
+.pass-badge { position: absolute; top: -5px; left: -4px; width: 19px; height: 19px; z-index: 2;
               display: flex; align-items: center; justify-content: center;
               pointer-events: none; font-size: 10px; line-height: 1; color: #fff;
               filter: drop-shadow(0 1px 1.5px rgba(0,0,0,0.45)); }
@@ -288,7 +185,7 @@ body.compact .lv-now { font-size: 8px; padding: 1px 3px; }
                   background: none; object-fit: contain; }
 /* 退路：圖載不到（離線版、CDN 掛掉）才需要自己畫一個看得見的標記。
    這時沒有自帶對比了，才補墊底＋兩層外圈 —— 白圈在深色主題描邊，黑圈在淺色主題描邊。 */
-.pass-badge.glyph { width: 14px; height: 14px; top: 2px; left: 9px; filter: none;
+.pass-badge.glyph { width: 14px; height: 14px; top: -3px; left: -3px; filter: none;
                     border-radius: 50%; background: rgba(0,0,0,0.58);
                     box-shadow: 0 0 0 1px rgba(255,255,255,0.45), 0 0 0 2px rgba(0,0,0,0.22); }
 .pass-badge.glyph::after { content: '✦'; }
@@ -296,11 +193,11 @@ body.compact .lv-now { font-size: 8px; padding: 1px 3px; }
    會把元素「整個」換成同一個顏色，連 background 一起 —— 底板就變成一塊純色方塊。
    所以染色圖外面包一層 .tint-tile，底板畫在外框，濾鏡只作用在裡面的圖。
    外框的尺寸規則跟 .item > img 一模一樣，格子高度不變。 */
-.item > .tint-tile, .search-row .tint-tile { display: block; background: var(--icon-bg); border: 1px solid var(--icon-border); }
+.item > .tint-tile { display: block; }                      /* 格子本身就是底板 */
+.search-row .tint-tile { display: block; background: var(--icon-bg); }
 .item > .tint-tile { width: 50px; height: 50px; margin: 0 auto; padding: 4px; border-radius: 12px; }
 .tint-tile > img { display: block; width: 100%; height: 100%; object-fit: contain;
                    margin: 0; padding: 0; border: 0; border-radius: 0; background: none; }
-.item > img { width: 50px; height: 50px; margin: 0 auto; padding: 4px; border-radius: 12px; object-fit: contain; background: var(--icon-bg); border: 1px solid var(--icon-border); }
 /* 每一格的高度必須固定，否則同一列在不同卡片上高度不同，Lv 區塊就對不齊。
    做法：圖固定 50px、三行字各鎖一行不換行。格寬加大到 76px 是為了讓
    最長的幣別標籤（「季節之心: 1」/「Ascended: 250」）排得下，不必截字。 */
@@ -309,36 +206,18 @@ body.compact .lv-now { font-size: 8px; padding: 1px 3px; }
 /* 數字那兩行縮一級：英文的「Ascended: 250」在 10px 會被截掉，數字被截比名稱被截嚴重 */
 .item div:not(.nm) { font-size: 9px; }
 
-/* 新版／舊版 分頁列（spirit.html 與 classic.html 各一份，改的時候兩邊一起改） */
-.tree-tabs { display: flex; justify-content: center; gap: 6px; margin: 16px auto 0; padding: 4px; width: max-content; max-width: 95%;
-    background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 14px; box-shadow: var(--shadow); }
-.tree-tabs a { padding: 8px 18px; border-radius: 10px; font-size: 14px; font-weight: bold; text-decoration: none; color: var(--text-muted); }
-.tree-tabs a:hover { color: var(--text-color); }
-.tree-tabs a[aria-current="page"] { background: var(--primary-color); color: #fff; }
-.tree-tabs a:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 2px; }
-
-/* 代幣圖是白色線稿。不墊底板：淺色主題直接壓成深灰（brightness），深色主題維持白色，
-   看起來就跟旁邊的字同一個調子。季蠟的橘色寫在元素上，兩種主題都一樣。載不到就退回 emoji */
-.cur { display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; flex: none;
-    width: 14px; height: 14px; margin: 0 3px 0 0; }
-.cur img { display: block; width: 100%; height: 100%; object-fit: contain; filter: brightness(0.4); }
-[data-theme="dark"] .cur img { filter: none; }
-.cur.glyph { font-size: 10px; line-height: 14px; }
-body.exporting button, body.exporting input { display: none !important; }
+body.exporting button, body.exporting input, body.exporting .sort { display: none !important; }
 body.exporting .item { transform: none !important; transition: none !important; }
 /* 匯出時重算高度：畫面上為了對齊補的高度，藏掉按鈕之後會變成空白 */
 body.exporting .spirit-controls { min-height: 0 !important; }
 body.exporting .spirit { transform: none !important; transition: none !important; height: auto !important; border-color: var(--outline) !important; }
-.totals span.cur { margin: 0 5px 0 0; }
 .spirit-footer .cur { margin-right: 4px; }
 body.compact .item .cur { width: 12px; height: 12px; margin-right: 2px; }
 .pass-note a { color: var(--primary-color); }
 
 /* ═══ 搜尋、分享、離線匯出 ═══ */
-.search-box { position: relative; }
-.search-box input { width: 150px; padding: 7px 8px; border-radius: 8px; border: 1px solid var(--field-border);
-    background: var(--field-bg); color: var(--text-color); font-size: 13px; outline: none; }
-.search-box input:focus { border-color: var(--primary-color); }
+.search-box { position: relative; flex: 1 1 150px; }
+.search-box input { width: 100%; text-align: left; }
 /* 結果清單浮在控制列上方，不擠動版面 */
 .search-results { position: absolute; top: calc(100% + 6px); left: 0; z-index: 60; width: 320px; max-height: 340px;
     overflow-y: auto; background: var(--card-bg); border: 1px solid var(--outline); border-radius: 10px;
@@ -425,11 +304,10 @@ body.compact .item { width: 46px; padding: 3px; border-radius: 10px; }
 body.compact .item div { font-size: 9px; margin-top: 1px; line-height: 1.15; }
 /* 圖示不跟著格寬縮：格子要夠寬才塞得下「季蠟: 12」一行，但高度要靠小圖省，
    所以這裡把圖固定 30px，不用 width:100%（一縮就是正方形，寬高一起掉）。 */
-body.compact .item > img { width: 30px; height: 30px; margin: 0 auto; padding: 2px; border-radius: 8px; }
 body.compact .item > .tint-tile { width: 30px; height: 30px; padding: 2px; border-radius: 8px; }
 /* 緊湊：格寬 46 − 1×2 − 3×2 = 38，圖 30 置中 → 圖右緣距格右緣 8px */
-body.compact .pass-badge { width: 13px; height: 13px; left: 2px; top: 0; font-size: 7px; }
-body.compact .pass-badge.glyph { width: 10px; height: 10px; left: 5px; top: 1px; }
+body.compact .pass-badge { width: 13px; height: 13px; left: -3px; top: -4px; font-size: 7px; }
+body.compact .pass-badge.glyph { width: 10px; height: 10px; left: -2px; top: -2px; }
 .item .short { display: none; }
 body.compact .item .full { display: none; }
 body.compact .item .short { display: inline; }
@@ -447,10 +325,10 @@ body.compact .spirit-header { font-size: 14px; }
 @keyframes toastFadeOut { from { opacity: 1; } to { opacity: 0; } }
 
 @media (max-width: 480px) {
-    .header-title { order: -1; min-width: 100%; margin-bottom: 10px; }
     #spiritsContainer { gap: 15px; padding: 10px; }
-    .lang-label { display: none; }
 }
+.changelog { flex: 1 0 100%; font-size: 13px; }
+#changelog-list { max-height: 320px; overflow-y: auto; }
 .collapse-arrow { font-size: 14px; transition: transform 0.25s ease; color: var(--text-muted); }
 .collapsible-header.collapsed .collapse-arrow { transform: rotate(-90deg); }
 .collapsible-body { overflow: hidden; max-height: 2000px; transition: max-height 0.3s ease, opacity 0.25s ease, margin-top 0.25s ease; opacity: 1; margin-top: 8px; }
@@ -468,18 +346,17 @@ body.compact .spirit-header { font-size: 14px; }
 <header>
     <div class="top-left-controls">
         <span id="ui-lang-label">語言</span>
-        <select id="langSelect" class="top-select" onchange="changeLang()">
+        <select id="langSelect" class="top-select" onchange="changeLang()" aria-label="Language">
             <option value="zh-hant">繁體中文</option>
             <option value="zh">简体中文</option>
             <option value="en">English</option>
         </select>
     </div>
-    <div class="header-title" id="ui-title">先祖解鎖計算器</div>
+    <div class="header-title" id="ui-title">新版兌換樹</div>
     <div class="top-controls">
-        <button class="top-btn" onclick="toggleTheme()">🌓 Theme</button>
-        <a href="index.html" class="top-btn">🏠 Home</a>
+        <button class="top-btn" onclick="toggleTheme()" aria-label="Theme">🌓<span class="lbl"> Theme</span></button>
+        <a href="index.html" class="top-btn" aria-label="Home">🏠<span class="lbl"> Home</span></a>
     </div>
-    
 </header>
 
 <nav class="tree-tabs" id="treeTabs">
@@ -488,32 +365,35 @@ body.compact .spirit-header { font-size: 14px; }
 </nav>
 
 <div class="dashboard">
-    <div class="profile-section">
-        <select id="profileSelect" onchange="switchProfile()"></select>
-        <button onclick="addProfile()" id="ui-add-profile">➕ 新增方案</button>
-        <button class="btn-reset" onclick="deleteProfile()" id="ui-del-profile">刪除</button>
+    <div class="toolbar">
+        <select id="seasonSelect" onchange="switchSeason()" aria-label="season"></select>
+        <select id="sortSelect" onchange="switchSort()" aria-label="sort"></select>
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="搜尋項目" autocomplete="off"
+                   oninput="runSearch()" onkeydown="searchKey(event)" onblur="setTimeout(closeSearch, 150)">
+            <div class="search-results" id="searchResults" style="display:none"></div>
+        </div>
+        <button class="panel-btn" id="ui-settings" aria-expanded="false" aria-controls="panelSettings" onclick="togglePanel('panelSettings')">⚙️ 設定</button>
+        <button class="panel-btn" id="ui-more" aria-expanded="false" aria-controls="panelMore" onclick="togglePanel('panelMore')">⋯ 更多</button>
     </div>
 
-    <!-- 數據標籤化，避免手機版斷行混亂；幣別標籤由 JS 動態產生 -->
-    <div class="totals" id="totalsRow"></div>
-
-    <div class="progress-container">
-        <div class="progress-bar" id="seasonProgressBar"></div>
-    </div>
-
-    <div class="global-controls">
-        <label class="pass-toggle">
+    <div class="panel" id="panelSettings" hidden>
+        <label class="toggle">
             <input type="checkbox" id="passToggle" onchange="togglePass()">
             <span id="ui-pass">擁有季卡且季節進行中</span>
         </label>
-        <label class="pass-toggle" id="hideRewardWrap" style="display:none">
+        <label class="toggle" id="hideRewardWrap" style="display:none">
             <input type="checkbox" id="hideRewardToggle" onchange="toggleHideReward()">
             <span id="ui-hidereward">隱藏季節限定物品</span>
         </label>
-        <label class="pass-toggle">
+        <label class="toggle">
             <input type="checkbox" id="compactToggle" onchange="toggleCompact()">
             <span id="ui-compact">緊湊模式</span>
         </label>
+        <label class="toggle"><input type="checkbox" data-view="seasonbg"><span id="ui-seasonbg">季節背景</span></label>
+        <label class="bg-size"><span id="ui-bgsize">背景大小</span><input type="range" id="bgSize" min="30" max="200" step="5"></label>
+        <label class="toggle"><input type="checkbox" data-view="notext"><span id="ui-notext">只留圖示與價格</span></label>
+        <label class="toggle"><input type="checkbox" data-view="hideprice"><span id="ui-hideprice">換到的不顯示價格</span></label>
         <div class="num-field">
             <span id="ui-daily">每日季蠟</span>
             <input type="number" id="dailyGain" min="0" step="1" onchange="updateEconomy()">
@@ -522,35 +402,47 @@ body.compact .spirit-header { font-size: 14px; }
             <span id="ui-initial">起始季蠟</span>
             <input type="number" id="initialCandle" min="0" step="1" onchange="updateEconomy()">
         </div>
-        <div class="num-field search-box">
-            <input type="text" id="searchInput" placeholder="搜尋項目" autocomplete="off"
-                   oninput="runSearch()" onkeydown="searchKey(event)" onblur="setTimeout(closeSearch, 150)">
-            <div class="search-results" id="searchResults" style="display:none"></div>
-        </div>
-        <select id="seasonSelect" onchange="switchSeason()"></select>
-        <button class="btn-reset" onclick="resetSeason()" id="ui-reset-season">重置當前季節</button>
-        <button class="btn-secondary" onclick="exportData()" id="ui-export">📥 匯出</button>
-        <button class="btn-secondary" onclick="document.getElementById('importFile').click()" id="ui-import">📤 匯入</button>
+    </div>
+
+    <div class="panel" id="panelMore" hidden>
+        <select id="profileSelect" onchange="switchProfile()" aria-label="profile"></select>
+        <button onclick="addProfile()" id="ui-add-profile">➕ 新增方案</button>
+        <button class="btn-reset" onclick="deleteProfile()" id="ui-del-profile">刪除方案</button>
+        <hr>
+        <button onclick="exportImage()" id="ui-img">🖼️ 匯出圖片</button>
+        <button onclick="shareLink()" id="ui-share">🔗 分享連結</button>
+        <button onclick="exportData()" id="ui-export">📥 匯出進度</button>
+        <button onclick="document.getElementById('importFile').click()" id="ui-import">📤 匯入進度</button>
         <input type="file" id="importFile" accept=".json" style="display:none;" onchange="importData(event)">
-        <button class="btn-secondary" onclick="shareLink()" id="ui-share">🔗 分享連結</button>
-        <button class="btn-secondary" onclick="exportImage()" id="ui-img">🖼️ 匯出圖片</button>
-        <button class="btn-secondary" onclick="exportOffline()" id="ui-offline">💾 離線版</button>
-        <button class="btn-secondary" onclick="toggleDiff()" id="ui-diff" style="display:none">⇄ 版本對照</button>
+        <button onclick="exportOffline()" id="ui-offline">💾 離線版</button>
+        <button onclick="toggleDiff()" id="ui-diff" style="display:none">⇄ 版本對照</button>
         <input type="file" id="diffFile" accept=".json" multiple style="display:none;" onchange="loadPrevFile(event)">
-
-        <div class="collapsible-header" id="changelog-header" onclick="toggleChangelog()" style="cursor:pointer; display:flex; justify-content:space-between; align-items:center;">
-        <span>📝 更新紀錄</span>
-        <span class="collapse-arrow">▼</span>
-        </div>
-
-        <div class="collapsible-body" id="changelog-body">
-            <div id="changelog-list"></div>
+        <button class="btn-reset" onclick="resetSeason()" id="ui-reset-season">重置當前季節</button>
+        <hr>
+        <div class="changelog">
+            <div class="collapsible-header" id="changelog-header" onclick="toggleChangelog()" style="cursor:pointer; display:flex; justify-content:space-between; align-items:center;">
+                <span>📝 更新紀錄</span>
+                <span class="collapse-arrow">▼</span>
+            </div>
+            <div class="collapsible-body" id="changelog-body">
+                <div id="changelog-list"></div>
+            </div>
         </div>
     </div>
+
+    <!-- 幣別標籤由 JS 動態產生 -->
+    <div class="totals" id="totalsRow"></div>
+    <div class="progress"><div id="seasonProgressBar"></div></div>
 </div>
 
 <!-- 染色用的 filter 定義，執行時動態加進來（見 tintFilter） -->
-<svg id="tintDefs" width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true"></svg>
+<svg id="tintDefs" width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
+    <!-- 乘色：白色線稿乘上遊戲的狀態色，圖上原本的細節（粉紅的部分）會跟著變。色碼寫在 id 裡，export-image.js 會讀 -->
+    <filter id="mul-fff7da" color-interpolation-filters="sRGB"><feColorMatrix values="1 0 0 0 0  0 .969 0 0 0  0 0 .855 0 0  0 0 0 1 0"/></filter>
+    <filter id="mul-a1d5f5" color-interpolation-filters="sRGB"><feColorMatrix values=".631 0 0 0 0  0 .835 0 0 0  0 0 .961 0 0  0 0 0 1 0"/></filter>
+    <filter id="mul-fff7da-solid" color-interpolation-filters="sRGB"><feColorMatrix values="1 0 0 0 0  0 .969 0 0 0  0 0 .855 0 0  0 0 0 2.4 0"/></filter>
+    <filter id="mul-a1d5f5-solid" color-interpolation-filters="sRGB"><feColorMatrix values=".631 0 0 0 0  0 .835 0 0 0  0 0 .961 0 0  0 0 0 2.4 0"/></filter>
+</svg>
 <div id="shareBar" class="share-bar" style="display:none"></div>
 <div id="diffBar" class="diff-bar" style="display:none"></div>
 <div id="spiritsContainer"></div>
@@ -558,13 +450,14 @@ body.compact .spirit-header { font-size: 14px; }
 <div id="toastContainer"></div>
 
 <script src="export-image.js"></script>
+<script src="tree-sort.js"></script>
 <script>
 const uiDict = {
-    'zh-hant': { langLabel: '語言', title: '先祖解鎖計算器', home: '🏠 首頁', addProf: '➕ 新增方案', delProf: '刪除', t1: '總需求', t2: '總好感度:', t3: '已花', t4: '還需天數:', resetSeason: '重置當前季節', compExp: '陪伴好感度', resetSpirit: '重置進度', cst: '季蠟', exp: '好感', profPrompt: '請輸入自定義解鎖方案名稱：', errReq: '你還不能解鎖', errReq2: '需要總好感度達到', export: '📥 匯出', import: '📤 匯入', addExp: '增加', day: '天', guide: '(嚮導)', tierLbl: '可達等級', partialNote: '這一季還有 {n} 隻先祖在舊版兌換樹', imgAll: '🖼️ 匯出圖片', imgWait: '圖片產生中…', imgMissing: '有 {n} 張圖示載不到，圖片裡會是空的', imgFail: '匯出圖片失敗', tabNew: '新版兌換樹', tabOld: '舊版兌換樹',
+    'zh-hant': { langLabel: '語言', title: '新版兌換樹', seasonBg: '季節背景', bgSize: '背景大小', noText: '只留圖示與價格', hidePrice: '換到的不顯示價格', settings: '⚙️ 設定', more: '⋯ 更多', left: '還需', sort: '排序：', sorts: { game: '遊戲資料順序', short: '短 → 長', long: '長 → 短', custom: '自訂' }, moveL: '往左移', moveR: '往右移', moveDrag: '按住左右拖曳', home: '🏠 首頁', addProf: '➕ 新增方案', delProf: '刪除方案', t1: '總需求', t2: '總好感度:', t3: '已花', t4: '還需天數', resetSeason: '重置當前季節', compExp: '陪伴好感度', resetSpirit: '重置進度', cst: '季蠟', exp: '好感', profPrompt: '請輸入自定義解鎖方案名稱：', errReq: '你還不能解鎖', errReq2: '需要總好感度達到', export: '📥 匯出進度', import: '📤 匯入進度', addExp: '增加', day: '天', guide: '(嚮導)', tierLbl: '可達等級', partialNote: '這一季還有 {n} 隻先祖在舊版兌換樹', imgAll: '🖼️ 匯出圖片', imgWait: '圖片產生中…', imgMissing: '有 {n} 張圖示載不到，圖片裡會是空的', imgFail: '匯出圖片失敗', tabNew: '新版兌換樹', tabOld: '舊版兌換樹',
         pass: '擁有季卡且季節進行中', hideReward: '隱藏季節限定物品', search: '搜尋項目', searchNone: '找不到符合的項目', saveFail: '⚠️ 進度存不進去（瀏覽器儲存空間已滿或被封鎖）', searchMore: '顯示前 {shown} 筆，共 {total} 筆，再輸入細一點', searchHidden: '這個項目目前被隱藏（取消「隱藏畢業禮」才看得到）', share: '🔗 分享連結', shareCopied: '連結已複製', shareViewing: '正在檢視分享的進度（唯讀）', shareApply: '套用到我的方案', shareLeave: '離開', shareApplied: '已套用', shareReadonly: '唯讀模式，請先套用或離開', shareStale: '這個連結是舊版資料產生的，無法對應目前的項目', offline: '💾 離線版', offlineWait: '打包中…', offlineDone: '已下載單檔離線版', offlineFail: '匯出失敗，請用瀏覽器開啟（不能從本機檔案匯出）', compact: '緊湊模式', needExp: '需', daily: '每日季蠟', initial: '起始季蠟', noPassNote: '無季卡：季卡限定項目（含季心）無法取得', importBad: '⚠️ 匯入檔含不合法欄位，已略過', diff: '⇄ 版本對照' },
-    'zh': { langLabel: '语言', title: '先祖解锁计算器', home: '🏠 首页', addProf: '➕ 新增方案', delProf: '删除', t1: '总需求', t2: '总好感度:', t3: '已花', t4: '还需天数:', resetSeason: '重置当前季节', compExp: '陪伴好感度', resetSpirit: '重置进度', cst: '季蜡', exp: '好感', profPrompt: '请输入自定义解锁方案名称：', errReq: '你还不能解锁', errReq2: '需要总好感度达到', export: '📥 导出', import: '📤 导入', addExp: '增加', day: '天', guide: '(向导)', tierLbl: '可达等级', partialNote: '这一季还有 {n} 只先祖在旧版兑换树', imgAll: '🖼️ 导出图片', imgWait: '图片生成中…', imgMissing: '有 {n} 张图标加载不到，图片里会是空的', imgFail: '导出图片失败', tabNew: '新版兑换树', tabOld: '旧版兑换树',
+    'zh': { langLabel: '语言', title: '新版兑换树', seasonBg: '季节背景', bgSize: '背景大小', noText: '只留图标与价格', hidePrice: '换到的不显示价格', settings: '⚙️ 设置', more: '⋯ 更多', left: '还需', sort: '排序：', sorts: { game: '游戏资料顺序', short: '短 → 长', long: '长 → 短', custom: '自定义' }, moveL: '往左移', moveR: '往右移', moveDrag: '按住左右拖动', home: '🏠 首页', addProf: '➕ 新增方案', delProf: '删除方案', t1: '总需求', t2: '总好感度:', t3: '已花', t4: '还需天数', resetSeason: '重置当前季节', compExp: '陪伴好感度', resetSpirit: '重置进度', cst: '季蜡', exp: '好感', profPrompt: '请输入自定义解锁方案名称：', errReq: '你还不能解锁', errReq2: '需要总好感度达到', export: '📥 导出进度', import: '📤 导入进度', addExp: '增加', day: '天', guide: '(向导)', tierLbl: '可达等级', partialNote: '这一季还有 {n} 只先祖在旧版兑换树', imgAll: '🖼️ 导出图片', imgWait: '图片生成中…', imgMissing: '有 {n} 张图标加载不到，图片里会是空的', imgFail: '导出图片失败', tabNew: '新版兑换树', tabOld: '旧版兑换树',
         pass: '拥有季卡且季节进行中', hideReward: '隐藏季节限定物品', search: '搜索项目', searchNone: '找不到符合的项目', saveFail: '⚠️ 进度存不进去（浏览器存储空间已满或被封锁）', searchMore: '显示前 {shown} 笔，共 {total} 笔，再输入细一点', searchHidden: '这个项目目前被隐藏（取消「隐藏毕业礼」才看得到）', share: '🔗 分享链接', shareCopied: '链接已复制', shareViewing: '正在查看分享的进度（只读）', shareApply: '套用到我的方案', shareLeave: '离开', shareApplied: '已套用', shareReadonly: '只读模式，请先套用或离开', shareStale: '这个链接是旧版数据生成的，无法对应目前的项目', offline: '💾 离线版', offlineWait: '打包中…', offlineDone: '已下载单档离线版', offlineFail: '导出失败，请用浏览器打开（不能从本地文件导出）', compact: '紧凑模式', needExp: '需', daily: '每日季蜡', initial: '起始季蜡', noPassNote: '无季卡：季卡限定项目（含季心）无法取得', importBad: '⚠️ 导入档含不合法栏位，已略过', diff: '⇄ 版本对照' },
-    'en': { langLabel: 'Lang', title: 'Spirit Calculator', home: '🏠 Home', addProf: '➕ Add Profile', delProf: 'Delete', t1: 'Required', t2: 'Total Affection:', t3: 'Spent', t4: 'Days Left:', resetSeason: 'Reset Season', compExp: 'Companion Aff.', resetSpirit: 'Reset Progress', cst: 'Cost', exp: 'Aff.', profPrompt: 'Enter profile name:', errReq: 'Cannot unlock', errReq2: 'Requires total affection:', export: '📥 Export', import: '📤 Import', addExp: 'Add', day: 'd', guide: '(Guide)', tierLbl: 'Max tier', partialNote: '{n} more spirits of this season are in Classic Trees', imgAll: '🖼️ Save image', imgWait: 'Creating image...', imgMissing: '{n} icons could not be loaded and are left blank', imgFail: 'Could not create the image', tabNew: 'New Trees', tabOld: 'Classic Trees',
+    'en': { langLabel: 'Lang', title: 'New Spirit Trees', seasonBg: 'Season background', bgSize: 'Background size', noText: 'Icons and prices only', hidePrice: 'Hide prices of owned items', settings: '⚙️ Settings', more: '⋯ More', left: 'Left', sort: 'Sort: ', sorts: { game: 'Game data order', short: 'Short → long', long: 'Long → short', custom: 'Custom' }, moveL: 'Move left', moveR: 'Move right', moveDrag: 'Hold and drag sideways', home: '🏠 Home', addProf: '➕ Add Profile', delProf: 'Delete profile', t1: 'Required', t2: 'Total Affection:', t3: 'Spent', t4: 'Days left', resetSeason: 'Reset Season', compExp: 'Companion Aff.', resetSpirit: 'Reset Progress', cst: 'Cost', exp: 'Aff.', profPrompt: 'Enter profile name:', errReq: 'Cannot unlock', errReq2: 'Requires total affection:', export: '📥 Export progress', import: '📤 Import progress', addExp: 'Add', day: 'd', guide: '(Guide)', tierLbl: 'Max tier', partialNote: '{n} more spirits of this season are in Classic Trees', imgAll: '🖼️ Save image', imgWait: 'Creating image...', imgMissing: '{n} icons could not be loaded and are left blank', imgFail: 'Could not create the image', tabNew: 'New Trees', tabOld: 'Classic Trees',
         pass: 'Have Season Pass and Season In Progress', hideReward: 'Hide season-limited items', search: 'Search items', searchNone: 'No matching item', saveFail: '⚠️ Could not save progress (storage full or blocked)', searchMore: 'Showing {shown} of {total} — refine the search', searchHidden: 'That item is hidden right now (turn off "Hide Season Heart items")', share: '🔗 Share link', shareCopied: 'Link copied', shareViewing: 'Viewing shared progress (read-only)', shareApply: 'Apply to my profile', shareLeave: 'Leave', shareApplied: 'Applied', shareReadonly: 'Read-only — apply or leave first', shareStale: 'This link was made from older data and no longer lines up', offline: '💾 Offline file', offlineWait: 'Packing...', offlineDone: 'Offline single-file saved', offlineFail: 'Export failed — open the page over http, not from a local file', compact: 'Compact', needExp: 'need', daily: 'Candles/day', initial: 'Starting', noPassNote: 'No pass: pass-exclusive items (incl. Season Heart) are unobtainable', importBad: '⚠️ Import contained invalid keys; they were skipped', diff: '⇄ Compare' }
 };
 
@@ -589,6 +482,46 @@ function curLabel(code) {
 const PASS_ECONOMY = { withPass: { daily: 6 }, noPass: { daily: 5 } };
 
 const versionData = [
+    { ver: 'v2.6.0', date: '2026-12-31',
+        changes: {
+            'zh-hant': [
+                '新增排序：遊戲資料順序、短 → 長、長 → 短，或自己拖曳排列',
+                '控制區重新整理：常用的留在上面，其餘收進「設定」與「更多」',
+                '數字統一改成「還需」',
+                '圖示照遊戲的顏色標示狀態：已換到米白、換得到淺藍、還沒到壓暗',
+                '修正「重置當前季節」會把其他季節的陪伴好感度一起歸零',
+                '選到有圖的季節時，畫面中央會放上那一季的圖（可在「設定」調大小或關閉），匯出的圖片也會帶上',
+                '新增「只留圖示與價格」與「換到的不顯示價格」兩個顯示選項',
+                '修正斗篷圖示偏暗',
+                '預設改為深色主題；淺色主題下，兌換樹維持遊戲的深色畫面',
+                '新配色；這一頁改名為「新版兌換樹」'
+            ],
+            'zh': [
+                '新增排序：游戏资料顺序、短 → 长、长 → 短，或自己拖动排列',
+                '控制区重新整理：常用的留在上面，其余收进“设置”与“更多”',
+                '数字统一改成“还需”',
+                '图标照游戏的颜色标示状态：已换到米白、换得到浅蓝、还没到压暗',
+                '修正“重置当前季节”会把其他季节的陪伴好感度一起归零',
+                '选到有图的季节时，画面中央会放上那一季的图（可在“设置”调大小或关闭），导出的图片也会带上',
+                '新增“只留图标与价格”与“换到的不显示价格”两个显示选项',
+                '修正斗篷图标偏暗',
+                '默认改为深色主题；浅色主题下，兑换树维持游戏的深色画面',
+                '新配色；这一页改名为“新版兑换树”'
+            ],
+            'en': [
+                'Sorting: game data order, short to long, long to short, or drag cards into your own order',
+                'Tidier controls: everyday ones stay on top, the rest are under Settings and More',
+                'Totals now show what is left to spend',
+                'Icons now use the in-game colours: cream for owned, light blue for available, dimmed for not yet reachable',
+                'Fixed Reset Season also clearing the companion affection of every other season',
+                'Seasons with artwork now show it behind the trees and in saved images (resize it or turn it off in Settings)',
+                'Two new display options: icons and prices only, and hide prices of owned items',
+                'Fixed cape icons looking too dark',
+                'Dark theme is now the default; in the light theme the trees keep the dark in-game look',
+                'New colours; this page is now called New Spirit Trees'
+            ]
+        }
+    },
     { ver: 'v2.5.0', date: '2026-11-20',
         changes: {
             'zh-hant': [
@@ -742,7 +675,7 @@ const firstFrame = v => Array.isArray(v) ? (v[0] || '') : (v || '');
 
 /* 代幣圖。網址在 images 的 cur.<ctyp>，季蠟與季心另有各季自己的 cur.<ctyp>.season_NN。
    季蠟染橘色，跟遊戲一樣，也才分得出白色的一般蠟燭。 */
-const CUR_TINT = { season_candle: '#ff8c1a', season_heart: '#ff8c1a' };
+const CUR_TINT = { season_candle: '#e09028', season_heart: '#e09028' };
 const curEmoji = code => (CURRENCIES[code] || {}).icon || '🎟️';
 function curImg(code, group) {
     const w = document.createElement('span');
@@ -924,8 +857,6 @@ const classicHref = () => `classic.html?g=${encodeURIComponent(currentSeason)}`;
 function initApp() {
     const wantedGroup = takeGroupParam();
     if (document.getElementById('embedded-data')) document.getElementById('treeTabs').style.display = 'none';
-    const theme = localStorage.getItem('sky_tool_theme') || 'light';
-    if (theme === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
     document.getElementById('langSelect').value = currentLang;
     // 沒存過就看螢幕寬度決定預設：手機預設開，桌機預設關。存過就照存的。
     const cp = localStorage.getItem('sky_tool_compact');
@@ -1236,13 +1167,24 @@ function leaveShared() {
 /* ══════════ 單檔離線版 ══════════
    現在的 1.html 下載下來雙擊是打不開的：file:// 的 origin 是 null，
    fetch('data/*.json') 會被 CORS 擋掉。把三支 JSON 內嵌成一個 <script>
-   就沒有這個問題 —— 載入時優先讀內嵌資料，讀不到才走 fetch。 */
+   就沒有這個問題 —— 載入時優先讀內嵌資料，讀不到才走 fetch。site.css 與共用的 js 也一起寫進去。 */
 async function exportOffline() {
     const t = uiDict[currentLang];
     try {
         showToast(t.offlineWait || 'Packing...');
         const res = await fetch(location.href.split('#')[0], { cache: 'no-store' });
         let html = await res.text();
+        // 單檔旁邊沒有其他檔案，所以把 site.css 與共用的 js 直接寫進去。只處理同站的檔名（不含 / 與 :）。
+        const inline = async (re, wrap) => {
+            for (const m of [...html.matchAll(re)]) {
+                const r = await fetch(m[1], { cache: 'no-store' });
+                if (!r.ok) throw new Error(m[1]);
+                const text = await r.text();
+                html = html.replace(m[0], () => wrap(text));     // 用函式，內容裡的 $ 才不會被當成代換記號
+            }
+        };
+        await inline(/<link rel="stylesheet" href="([\w.-]+)">/g, t => `<style>\n${t}</style>`);
+        await inline(new RegExp('<scr' + 'ipt src="([\\w.-]+)"></scr' + 'ipt>', 'g'), t => `<scr` + `ipt>\n${t}</scr` + `ipt>`);
         // 移除上一版的內嵌標籤（重複匯出時）。只在 <head> 範圍內找 ——
         // 整份搜尋會比對到本函式自己的樣板字串，然後一路吃到主程式的結束標籤，
         // 把半個程式刪掉（實測匯出檔會從這行註解處被截斷）。
@@ -1305,16 +1247,16 @@ function tintFilter(color) {
     return v;
 }
 
-/* 回傳「要放進版面的那個元素」：沒染色就是 img 本身，有染色則是包著它的底板。
-   呼叫端一律 append 回傳值，不要 append img。 */
+/* 圖示一律包一層底板再放進版面，底板不跟著染色或淡化。呼叫端 append 回傳值，不要 append img。 */
+const isDark = c => { const n = parseInt(String(c).trim().replace('#', ''), 16); return (n >> 16 & 255) * 0.3 + (n >> 8 & 255) * 0.59 + (n & 255) * 0.11 < 70; };
 function applyTint(img, tn) {
-    if (!tn) return img;
-    const f = tintFilter(tn);
-    if (!f) return img;
-    img.style.filter = f;
-    img.classList.add('tinted');
+    const f = tn && tintFilter(tn);
+    if (f) {
+        img.style.filter = f;
+        img.classList.add('tinted');
+    }
     const tile = document.createElement('span');
-    tile.className = 'tint-tile';
+    tile.className = 'tint-tile' + (f && isDark(tn) ? ' on-light' : '');
     tile.appendChild(img);
     return tile;
 }
@@ -1374,6 +1316,7 @@ function toggleChangelog() {
 
 /* 緊湊模式是純顯示設定，跟方案、季節都無關，所以單獨一個全域 key，
    不塞進 economy（那是每季各自記的）。切換只加減 class，不重繪，不碰進度。 */
+function onViewChange() { updateUI(); }      // site.js 的顯示選項，格高會變，要重新對齊
 function toggleCompact() {
     const on = document.getElementById('compactToggle').checked;
     document.body.classList.toggle('compact', on);
@@ -1381,11 +1324,6 @@ function toggleCompact() {
     alignCardSections(document.getElementById('spiritsContainer'));  // 字級變了要重量
 }
 
-function toggleTheme() {
-    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-    document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
-    localStorage.setItem('sky_tool_theme', isDark ? 'light' : 'dark');
-}
 
 function changeLang() {
     currentLang = document.getElementById('langSelect').value;
@@ -1401,11 +1339,17 @@ function updateUIText() {
     document.getElementById('tab-new').textContent = t.tabNew;
     document.getElementById('tab-old').textContent = t.tabOld;
     //document.getElementById('ui-home').textContent = t.home;
+    document.getElementById('ui-settings').textContent = t.settings;
+    updateMoreLabel();
     document.getElementById('ui-add-profile').textContent = t.addProf;
     document.getElementById('ui-del-profile').textContent = t.delProf;
     document.getElementById('ui-pass').textContent = t.pass;
     document.getElementById('ui-hidereward').textContent = t.hideReward;
     document.getElementById('ui-compact').textContent = t.compact;
+    document.getElementById('ui-seasonbg').textContent = t.seasonBg;
+    document.getElementById('ui-bgsize').textContent = t.bgSize;
+    document.getElementById('ui-notext').textContent = t.noText;
+    document.getElementById('ui-hideprice').textContent = t.hidePrice;
     document.getElementById('searchInput').placeholder = t.search;
     document.getElementById('ui-share').textContent = t.share;
     document.getElementById('ui-offline').textContent = t.offline;
@@ -1443,7 +1387,13 @@ function loadLangData() {
     loadSeasonData();
 }
 
+/* 有好幾個方案時，把目前的方案名寫在「更多」上，收起來也看得到 */
+function updateMoreLabel() {
+    const p = spiritProfiles.find(p => p.id === currentProfileId);
+    document.getElementById('ui-more').textContent = uiDict[currentLang].more + (spiritProfiles.length > 1 && p ? ` · ${p.name}` : '');
+}
 function updateProfileDropdown() {
+    updateMoreLabel();
     const select = document.getElementById('profileSelect');
     select.innerHTML = '';
     spiritProfiles.forEach(p => {
@@ -1457,6 +1407,7 @@ function updateProfileDropdown() {
 
 function switchProfile() {
     currentProfileId = document.getElementById('profileSelect').value;
+    updateMoreLabel();
     localStorage.setItem('currentSpiritProfileId', currentProfileId);
     loadSeasonData();
 }
@@ -2280,7 +2231,8 @@ function renderSpiritCard(spiritKey, spiritItems, t, totals, maxRowsPerLevel) {
     const spiritName = spiritItems[0].spiritName;
 
     const ancDiv = document.createElement('div');
-    ancDiv.className='spirit';
+    ancDiv.className='spirit scene';
+    ancDiv.dataset.code = spiritItems[0].spiritCode;      // 自訂排序用
     // 嚮導自成一群對齊（它比先祖樹高一倍，拉著大家一起長會空出一大片）
     if (spiritItems[0].spiritKind === 'guide') ancDiv.classList.add('is-guide');
 
@@ -2605,10 +2557,10 @@ function renderSpiritCard(spiritKey, spiritItems, t, totals, maxRowsPerLevel) {
             // 塞入透明假節點撐開高度
             emptyRow.innerHTML = `
                     <div class="item" style="border-color:transparent; background:transparent; box-shadow:none;">
-                        <img src="${imgPlaceholder}">
+                        <span class="tint-tile"><img src="${imgPlaceholder}"></span>
                         <div class="nm">_</div>
-                        <div>_</div>
-                        <div>_</div>
+                        <div class="price"><span class="cur"></span>_</div>
+                        <div class="aff">_</div>
                     </div>
                 `;
             levelRowWrapper.insertBefore(emptyRow, label);
@@ -2640,6 +2592,51 @@ function renderCards(container, list, totals, t) {
     alignCardSections(container);   // 全部塞進 DOM 之後才量得到高度
 }
 
+/* ══════════ 排序 ══════════
+   game  資料裡的順序    short / long  項目數    custom  自己排，每一組各記一份
+   custom 以外，嚮導固定在最左邊；整組都是嚮導（舊季）時才一起排。
+   只影響卡片的左右位置，分享連結與進度都不看這個順序。 */
+const SORTS = ['game', 'short', 'long', 'custom'];
+const customOrder = TreeSort.store('spirit_order');
+function sortMode() {
+    const v = localStorage.getItem('spirit_sort');
+    return SORTS.includes(v) ? v : 'game';
+}
+function spiritOrder(mode = sortMode()) {
+    const sp = (spiritData[currentSeason] || {}).spirits || {}, codes = Object.keys(sp);
+    if (mode === 'custom') return TreeSort.apply(codes, customOrder.get(currentSeason));
+    const n = c => sp[c].items.length;
+    if (mode === 'short') codes.sort((a, b) => n(a) - n(b));
+    if (mode === 'long') codes.sort((a, b) => n(b) - n(a));
+    const pin = c => sp[c].kind === 'guide' ? 0 : 1;
+    return codes.sort((a, b) => pin(a) - pin(b));
+}
+function sortItems(list) {
+    const at = new Map(spiritOrder().map((c, i) => [c, i]));
+    return [...list].sort((a, b) => at.get(a.spiritCode) - at.get(b.spiritCode));   // 穩定排序：同一隻的項目順序不變
+}
+function fillSorts() {
+    const t = uiDict[currentLang], sel = document.getElementById('sortSelect');
+    sel.textContent = '';
+    SORTS.forEach(m => {
+        const o = document.createElement('option');
+        o.value = m;
+        o.textContent = `${t.sort}${t.sorts[m]}`;
+        sel.appendChild(o);
+    });
+    sel.value = sortMode();
+    // 多數舊季只有一隻嚮導，沒有東西可以排
+    sel.style.display = spiritOrder().length > 1 ? '' : 'none';
+}
+function switchSort() {
+    const v = document.getElementById('sortSelect').value;
+    // 第一次用自訂：從現在看到的順序開始排
+    if (v === 'custom' && !customOrder.get(currentSeason)) customOrder.set(currentSeason, spiritOrder());
+    try { localStorage.setItem('spirit_sort', v); } catch (_) {}
+    document.getElementById('spiritsContainer').scrollLeft = 0;
+    updateUI();
+}
+
 function updateUI(){
     // 所有重繪都會經過這裡（切語言、隱藏畢業禮、勾選…）。歷史檢視中一律改畫歷史，
     // 否則任何一個開關都會把畫面打回一般模式。
@@ -2653,30 +2650,32 @@ function updateUI(){
     const totals = calcTotals();
     const days = calcDaysRequired(totals.spent, totals.required);
 
+    setSeasonBg(currentSeason);
     document.getElementById('tab-old').href = classicHref();
-    // --- 動態產生幣別標籤：每個出現過的幣別一組「已花 / 總需求」 ---
+    // --- 動態產生幣別標籤：每個出現過的幣別一組「還需 / 總需求」 ---
     const row = document.getElementById('totalsRow');
     row.innerHTML = '';
-    const tag = (label, value) => {
+    const tag = (label, value, rest) => {
         const d = document.createElement('div');
         d.className = 'total-tag';
-        const l = document.createElement('span');
-        l.style.cssText = 'color:inherit;font-weight:bold;font-size:13px;margin:0;';
-        l.textContent = label;
-        const v = document.createElement('span');
+        const v = document.createElement('b');
         v.textContent = value;
-        d.appendChild(l); d.appendChild(v);
+        d.append(label, v);
+        if (rest) d.append(rest);
         row.appendChild(d);
+        return d;
     };
     const codes = curCodes(totals.required, totals.spent);
+    if (codes.length) row.append(t.left);
     codes.forEach(c => {
-        tag(`${curLabel(c)} ${t.t3}/${t.t1}:`,
-            `${totals.spent[c] || 0} / ${totals.required[c] || 0}`);
-        row.lastChild.prepend(curImg(c, currentSeason));
+        const need = totals.required[c] || 0, used = totals.spent[c] || 0;
+        const d = tag(curLabel(c), Math.max(0, need - used), `/ ${need}`);
+        d.title = `${t.t1} ${need} / ${t.t3} ${used}`;
+        d.prepend(curImg(c, currentSeason));
     });
-    tag(t.t2, Math.round(totals.totalExp));
     // 常駐先祖沒有季節截止日，天數估算對它們沒有意義
     if (!isTimeless()) tag(t.t4, Number.isFinite(days) ? days : '∞');
+    tag(t.t2.replace(/[:：]$/, ''), Math.round(totals.totalExp));
 
     // 進度條用該分組的主要幣別，而非固定季蠟（常駐是愛心/升華蠟燭）
     const mainCur = codes[0] || PRIMARY_CURRENCY;
@@ -2709,7 +2708,14 @@ function updateUI(){
         row.appendChild(note);
     }
 
-    renderCards(container, items, totals, t);
+    fillSorts();
+    renderCards(container, sortItems(items), totals, t);
+    if (sortMode() === 'custom') {
+        TreeSort.attach({ box: container, labels: { l: t.moveL, r: t.moveR, drag: t.moveDrag },
+            place: (card, bar) => card.querySelector('.spirit-controls').prepend(bar),
+            onChange: codes => { if (!customOrder.set(currentSeason, codes)) showToast(t.saveFail); } });
+        alignCardSections(container);      // 多了一列按鈕，重新對齊
+    }
 }
 
 /* 匯出圖片（export-image.js）。cards 是要畫的卡片，不給就是目前這一組全部 */
@@ -2767,7 +2773,7 @@ function renderFooter(ancDiv, spiritKey, spiritItems, totals, t){
         .forEach(c => {
             const s = document.createElement('div');
             s.append(curImg(c, spiritItems[0].__gk || currentSeason),
-                     `${curLabel(c)} ${spT.cost[c] || 0} / ${spReq[c] || 0}`);
+                     `${curLabel(c)} ${t.left} ${Math.max(0, (spReq[c] || 0) - (spT.cost[c] || 0))} / ${spReq[c] || 0}`);
             footer.appendChild(s);
         });
     const expLine = document.createElement('div');
@@ -2891,6 +2897,7 @@ function createItemDiv(item, spiritItems, spiritKey, t){
     }
     const locked = !isObtainable(item);
     if(locked) div.classList.add('locked');
+    else if (!item.unlocked && !item.gh && !historyView && item.level > calcMaxLevel(spiritKey, spiritItems)) div.classList.add('blocked');
 
     const placeholder = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MCIgaGVpZ2h0PSI1MCI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iI2RkZCIvPjxwYXRoIGQ9Ik0yNSAxNWwtMTAgMTBoMjB6IiBmaWxsPSIjOTk5Ii8+PC9zdmc+';
 
@@ -2901,6 +2908,7 @@ function createItemDiv(item, spiritItems, spiritKey, t){
     const openImg = item.unlocked ? imageData[`item.${item.k}.open`] : null;
     const frames = !openImg && Array.isArray(item.image) ? item.image : null;
     img.src = openImg || firstFrame(item.image) || placeholder;
+    if (item.k === 'outfit_wing') img.classList.add('solid');
     const icon = applyTint(img, item.tn);   // 染料與季心的白色線稿
     img.onerror = () => { img.src = placeholder; };
     div.appendChild(icon);
@@ -2936,6 +2944,7 @@ function createItemDiv(item, spiritItems, spiritKey, t){
     // 縮寫版是為了讓 46px 的格子一行放得下：「季節之心: 2」會折行，「💙2」不會。
     const numLine = (full, short) => {
         const d = document.createElement('div');
+        d.className = 'aff';
         const a = document.createElement('span'); a.className = 'full'; a.textContent = full;
         const b = document.createElement('span'); b.className = 'short'; b.textContent = short;
         d.append(a, b);
@@ -2948,7 +2957,7 @@ function createItemDiv(item, spiritItems, spiritKey, t){
     const df = (dm && dm.fields) || {};
     const cstTxt = df.cst ? `${df.cst[0]}\u2192${df.cst[1]}` : `${item.cst}`;
     const expTxt = df.exp ? `${df.exp[0]}\u2192${df.exp[1]}` : `${item.exp}`;
-    line('');                             // 價格：代幣圖＋數字，兩種模式都一樣，幣別名稱在 tooltip
+    line('', 'price');                    // 價格：代幣圖＋數字，兩種模式都一樣，幣別名稱在 tooltip
     div.lastChild.append(curImg(cur, item.__gk || currentSeason), cstTxt);
     numLine(`${t.exp}: ${expTxt}`, `♡${expTxt}`);
     div.title = item.nm;                  // 緊湊模式名稱被截斷，全名靠 tooltip
@@ -2998,9 +3007,8 @@ function resetspirit(spiritKey){
 function resetSeason(){
     if(confirm(`⚠️ 確定要重置當前季節的所有進度嗎？`)){
         items.forEach(i=>i.unlocked=false);
-        Object.keys(spiritExpMap).forEach(key => {
-            spiritExpMap[key] = 0;
-        });
+        // 好感度整個方案共用一份（全部季節都在裡面），只清這一季的先祖
+        Object.keys(spiritData[currentSeason].spirits).forEach(code => { spiritExpMap[`season_data_${code}`] = 0; });
         saveState();
         updateUI();
         showToast('🔄 季節已重置');

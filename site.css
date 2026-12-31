@@ -1,0 +1,192 @@
+/* 五頁共用的樣式：色盤、頁首、控制區、分頁列。改配色只改這一份。
+   各頁自己的 <style> 接在後面，只放那一頁才有的東西。
+   「離線版」會把這支一起包進單檔，所以這裡不要用 url() 引用其他檔案。 */
+
+/* ═══ 色盤 ═══ 深色主題照遊戲兌換樹的畫面取色。遊戲的圖是畫在暗處的白色線稿，
+   放到淺色底上怎麼調都不對，所以淺色主題只換頁面，兌換樹的卡片（.scene）整張維持遊戲的深色畫面。
+   遊戲用圖示的顏色表示狀態：已換到＝米白 #fff7da、換得到＝淺藍 #a1d5f5、還沒到＝同一個藍但壓暗 */
+:root {
+    color-scheme: light;
+    --bg-color: #eef3f8;
+    --sky-top: #d3e3f2;            /* 頁面最上方的天色，往下淡進 --bg-color */
+    --text-color: #26324a;
+    --text-muted: #5b6982;
+    --card-bg: #ffffff;
+    --header-bg: linear-gradient(120deg, #3a5a8f, #5a87b8);
+    --border-color: #d7e0eb;
+    --primary-color: #3f74b5;
+    --primary-hover: #34649f;
+    --on-primary: #ffffff;
+    --danger-color: #c8402f;
+    --lit: #dfa33a;                /* 已換到：外框、進度條、連線 */
+    --success-color: #94600a;      /* 同一件事，寫成文字時用的深一階（白底要看得清楚） */
+    --success-bg: #fff6e0;
+    --season-color: #ff9800;
+    --item-bg: #ffffff;
+    /* 兌換樹的格子。遊戲的 UI 圖幾乎全是白色線稿，所以不跟主題走，一律深底 */
+    --tile-bg: #16262c;
+    --tile-text: #e2e1cd;          /* 價格 */
+    --tile-own: #fff7da;           /* 已換到的項目名 */
+    --icon-bg: var(--tile-bg);
+    --icon-border: transparent;
+    --edge: #c3cfdd;               /* 樹上的連線 */
+    --edge-on: var(--lit);
+    /* 版本對照專用。「改動」用紫色，才不會跟已換到的金色混在一起 */
+    --diff-add: #2e9e5b;
+    --diff-chg: #8b5fc7;
+    --diff-del: var(--text-muted);
+    --shadow: 0 4px 14px rgba(45,72,112,0.10);
+    --item-shadow: none;
+    --item-shadow-hover: 0 6px 14px rgba(45,72,112,0.18);
+}
+/* 語意層：規則只引用這一層，想單獨換某一種就在這裡改。
+   .scene 也要列：var() 在哪個元素宣告就在哪裡求值，只寫 :root 的話卡片裡會拿到頁面的顏色 */
+:root, .scene {
+    --outline:      var(--border-color);  /* 控制區與卡片外框 */
+    --divider:      var(--border-color);  /* 分隔線 */
+    --track:        var(--border-color);  /* 進度條底槽、捲軸 */
+    --field-border: var(--border-color);  /* 選單、輸入框、按鈕的框 */
+    --field-bg:     var(--bg-color);
+    --footer-bg:    var(--bg-color);      /* 卡片底部小計 */
+    --footer-text:  var(--text-muted);
+    --item-border:  transparent;          /* 平常不畫框，跟遊戲一樣只有圖示；換到才亮框 */
+}
+[data-theme="dark"], .scene {
+    color-scheme: dark;
+    --bg-color: #0d181d;
+    --sky-top: #203842;
+    --text-color: #f0efe2;
+    --text-muted: #a6b7bc;
+    --card-bg: #263b44;
+    --header-bg: linear-gradient(120deg, #13242b, #2c4a55);
+    --border-color: #3d5660;
+    --primary-color: #a1d5f5;
+    --primary-hover: #c2ffff;
+    --on-primary: #0d181d;
+    --danger-color: #f0a195;
+    --lit: #fff7da;
+    --success-color: #fff7da;
+    --success-bg: #3a4d52;
+    --item-bg: #263b44;
+    --edge: #aee3ff;               /* 還沒換到的連線是淺藍，換到了是白 */
+    --shadow: 0 4px 14px rgba(0,0,0,0.30);
+    --item-shadow-hover: 0 6px 16px rgba(0,0,0,0.50);
+}
+
+/* ═══ 頁面與頁首 ═══ */
+* { box-sizing: border-box; }
+body { font-family: "Segoe UI", -apple-system, "Microsoft JhengHei", sans-serif; margin: 0; padding: 0; color: var(--text-color);
+    background: var(--bg-color) linear-gradient(var(--sky-top), var(--bg-color)) no-repeat 0 0 / 100% 460px; }
+
+header { display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 10px 20px;
+    background: var(--header-bg); color: #fff; box-shadow: 0 2px 8px rgba(20,35,65,0.22); }
+/* 左右兩塊等寬，標題才會在正中間 */
+.top-left-controls, .top-controls { flex: 1 1 0; display: flex; gap: 8px; align-items: center; }
+.top-controls { justify-content: flex-end; }
+.header-title { flex: 0 1 auto; min-width: 0; font-size: 20px; font-weight: bold; letter-spacing: 1px; text-align: center; line-height: 1.25; }
+.header-title h1 { margin: 0; font-size: 1em; letter-spacing: inherit; }
+.header-title p { margin: 2px 0 0; font-size: 12px; font-weight: normal; letter-spacing: 0; opacity: 0.9; }
+#ui-lang-label { display: none; }
+.top-btn, .top-select { background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.38); color: #fff; padding: 6px 12px;
+    border-radius: 20px; cursor: pointer; font-size: 12px; font-weight: normal; line-height: 1.4; text-decoration: none; white-space: nowrap; }
+.top-btn:hover, .top-select:hover { background: rgba(255,255,255,0.28); }
+.top-select option { background: #1d2840; color: #fff; }
+
+/* ═══ 按鈕：平常低調，只有主要動作才上色；刪除與重置只用紅字 ═══ */
+button, .btn-secondary { background: var(--field-bg); color: var(--text-color); border: 1px solid var(--field-border); border-radius: 10px;
+    padding: 8px 12px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none;
+    transition: border-color 0.2s, background-color 0.2s; }
+button:hover, .btn-secondary:hover { border-color: var(--primary-color); }
+button.btn-reset { color: var(--danger-color); }
+button.btn-reset:hover { border-color: var(--danger-color); }
+button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible, summary:focus-visible, .top-btn:focus-visible {
+    outline: 2px solid var(--primary-color); outline-offset: 2px; }
+header :focus-visible { outline-color: #fff !important; }
+
+/* ═══ 新版／舊版 分頁列 ═══ */
+.tree-tabs { display: flex; justify-content: center; gap: 4px; margin: 14px auto 0; padding: 4px; width: max-content; max-width: 95%;
+    background: var(--card-bg); border: 1px solid var(--outline); border-radius: 14px; box-shadow: var(--shadow); }
+.tree-tabs a { padding: 7px 18px; border-radius: 10px; font-size: 14px; font-weight: bold; text-decoration: none; color: var(--text-muted); }
+.tree-tabs a:hover { color: var(--text-color); }
+.tree-tabs a[aria-current="page"] { background: var(--primary-color); color: var(--on-primary); }
+
+/* ═══ 控制區：常用的一列＋數字一列，其餘收進「設定」「更多」 ═══ */
+.dashboard { background: var(--card-bg); padding: 14px 16px; margin: 14px auto; width: 95%; max-width: 850px;
+    border-radius: 16px; box-shadow: var(--shadow); border: 1px solid var(--outline); }
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.toolbar select { flex: 1 1 140px; min-width: 0; }
+.toolbar select, .panel select, .toolbar input, .panel input[type="number"] { padding: 8px 10px; border-radius: 10px; border: 1px solid var(--field-border);
+    background: var(--field-bg); color: var(--text-color); font: inherit; font-size: 13px; font-weight: 600; }
+.panel-btn[aria-expanded="true"] { background: var(--primary-color); border-color: var(--primary-color); color: var(--on-primary); }
+.panel { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--divider); }
+.panel[hidden] { display: none; }
+.panel hr { flex: 1 0 100%; margin: 0; border: 0; border-top: 1px dashed var(--divider); }
+.panel .note { flex: 1 0 100%; }
+.toggle { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; cursor: pointer; user-select: none; }
+.toggle input { width: 16px; height: 16px; margin: 0; cursor: pointer; accent-color: var(--primary-color); }
+.num-field { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; }
+.num-field input { width: 62px; text-align: center; }
+
+.totals { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 8px; margin-top: 12px;
+    font-size: 13px; font-weight: 600; color: var(--text-muted); }
+.total-tag { display: flex; align-items: center; gap: 5px; background: var(--field-bg); color: inherit; padding: 4px 10px;
+    border-radius: 10px; border: 1px solid var(--field-border); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.total-tag b { font-weight: 800; color: var(--success-color); font-size: 15px; }
+.total-tag .cur { margin: 0; }
+.progress { width: 100%; height: 6px; margin-top: 12px; background: var(--track); border-radius: 3px; overflow: hidden; }
+.progress > div { height: 100%; width: 0; background: var(--lit); transition: width 0.5s ease; }
+
+/* 代幣圖是白色線稿。不墊底板：淺色主題壓成深灰，深色主題維持白色，跟旁邊的字同一個調子。
+   季蠟的橘色寫在元素上，兩種主題都一樣。載不到就退回 emoji */
+.cur { display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; flex: none;
+    width: 14px; height: 14px; margin: 0 3px 0 0; }
+.cur img { display: block; width: 100%; height: 100%; object-fit: contain; filter: brightness(0.4); }
+[data-theme="dark"] .cur img, .scene .cur img { filter: none; }
+.scene { color: var(--text-color); }
+.item .cur img:not([style*="tint-"]) { filter: brightness(0.88); }        /* 格子裡一律深底：遊戲的代幣是 #e1e1cd */
+.cur.glyph { font-size: 10px; line-height: 14px; }
+
+/* ═══ 自訂排序的 ◀ ⠿ ▶（tree-sort.js） ═══ */
+.sort { display: flex; justify-content: center; gap: 6px; }
+.sort button { font-size: 13px; line-height: 1; padding: 6px 12px; }
+.sort button:disabled { opacity: 0.35; cursor: default; border-color: var(--field-border); }
+.sort .grip { cursor: grab; touch-action: none; }
+.dragging { border-color: var(--primary-color) !important; box-shadow: var(--item-shadow-hover) !important; }
+.dragging .grip { cursor: grabbing; }
+
+@media (max-width: 480px) {
+    header { padding: 8px 12px; gap: 6px; }
+    .header-title { font-size: 16px; letter-spacing: 0; }
+    .top-left-controls, .top-controls { gap: 6px; }
+    .top-btn .lbl { display: none; }         /* 手機只留圖示，標題才放得下 */
+    .top-btn { padding: 6px 9px; }
+    .top-select { padding: 6px 4px 6px 8px; max-width: 92px; }
+    .tree-tabs { margin-top: 10px; }
+    .dashboard { padding: 12px; margin: 10px auto; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } }
+
+/* ═══ 兌換樹的格子：狀態與顯示選項，新版、舊版、好友樹共用 ═══
+   名稱 .nm、價格 .price、好感度 .aff */
+.item.unlocked > .nm { color: var(--tile-own); }
+.item.unlocked > .price, .item.unlocked > .aff { opacity: 0.5; }
+.item.blocked > div { opacity: 0.6; }
+/* 用 visibility 不用 display：格子高度不變，分層才對得齊 */
+.hideprice .item.unlocked:not(.d-chg) > .price, .hideprice .item.unlocked:not(.d-chg) > .aff { visibility: hidden; }
+.notext .item > .nm, .notext .item > .aff { display: none; }
+
+/* ═══ 季節背景 ═══ 季卡宣傳圖放在畫面中央，圖的邊緣本來就是淡出的，不鋪滿整頁。
+   --bg-size 是視窗短邊的百分比，由「背景大小」滑桿設定。每一季都用同一組設定，不逐張調 */
+#seasonBg { display: none; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background: center 58% / calc(var(--bg-size, 80) * 1vmin) auto no-repeat; opacity: 0.6; animation: bgIn 0.6s ease; }
+.seasonbg.has-bg #seasonBg { display: block; }
+@keyframes bgIn { from { opacity: 0; } }
+.seasonbg.has-bg .scene { background: rgba(22,39,47,0.74); }      /* 每一季、兩種主題都同一個色 */
+.seasonbg.has-bg[data-theme="light"] .scene { background: rgba(22,39,47,0.90); }     /* 底下是白的，要更實才看得清楚 */
+.seasonbg.has-bg[data-theme="dark"] .dashboard { background: rgba(22,39,47,0.84); }
+.seasonbg.has-bg .scene .item { background: rgba(8,16,20,0.58); }
+.seasonbg.has-bg .scene .spirit-footer { background: rgba(8,16,20,0.45); }
+.seasonbg.has-bg #hScroll { background: transparent; }
+.bg-size { display: none; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; }
+.seasonbg.has-bg .bg-size { display: flex; }          /* 這一季有背景時才顯示滑桿 */
+.bg-size input { width: 120px; accent-color: var(--primary-color); }

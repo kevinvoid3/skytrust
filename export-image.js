@@ -65,11 +65,11 @@ function collect(root) {
 
         if (el.tagName === 'IMG') {
             const pl = px(cs.paddingLeft) + L.w, pt = px(cs.paddingTop) + T.w;
-            // 染色（url(#tint-rrggbb)）與淺色主題的壓暗（brightness）自己做，不用 ctx.filter：Safari 不支援
-            const tint = /tint-([0-9a-f]{6})/i.exec(cs.filter), br = /brightness\(([\d.]+)\)/.exec(cs.filter);
+            // 染色（url(#tint-rrggbb)）、乘色（url(#mul-rrggbb)）與淺色主題的壓暗（brightness）自己做，不用 ctx.filter：Safari 不支援
+            const tint = /tint-([0-9a-f]{6})/i.exec(cs.filter), mul = /mul-([0-9a-f]{6})(-solid)?/i.exec(cs.filter), br = /brightness\(([\d.]+)\)/.exec(cs.filter);
             ops.push({ ...base, t: 'img', src: el.currentSrc || el.src, x: r.x + pl, y: r.y + pt,
                 w: r.w - pl - px(cs.paddingRight) - R.w, h: r.h - pt - px(cs.paddingBottom) - B.w,
-                tint: tint ? '#' + tint[1] : '', dim: br ? 1 - br[1] : 0 });
+                tint: tint ? '#' + tint[1] : '', mul: mul ? '#' + mul[1] : '', solid: !!(mul && mul[2]), dim: br ? 1 - br[1] : 0 });
             return;
         }
         const inner = cs.overflowX === 'hidden' ? r : clip;
@@ -116,12 +116,22 @@ function drawImg(ctx, op, im, scale) {
     const w = im.naturalWidth * k, h = im.naturalHeight * k;
     if (!(w > 0 && h > 0)) return;
     const x = op.x + (op.w - w) / 2, y = op.y + (op.h - h) / 2;
-    if (!op.tint && !op.dim) { ctx.drawImage(im, x, y, w, h); return; }
+    if (!op.tint && !op.dim && !op.mul) { ctx.drawImage(im, x, y, w, h); return; }
     const c = document.createElement('canvas');
     c.width = Math.ceil(w * scale); c.height = Math.ceil(h * scale);
     const g = c.getContext('2d');
     g.imageSmoothingQuality = 'high';
-    g.drawImage(im, 0, 0, c.width, c.height);
+    // 半透明的圖（斗篷）疊幾次，不透明度就上去了
+    const shape = () => { for (let i = 0; i < (op.solid ? 6 : 1); i++) sg.drawImage(im, 0, 0, c.width, c.height); };
+    const sc = document.createElement('canvas'), sg = sc.getContext('2d');
+    sc.width = c.width; sc.height = c.height; sg.imageSmoothingQuality = 'high'; shape();
+    g.drawImage(sc, 0, 0);
+    if (op.mul) {      // 乘色會連透明的地方一起填滿，再用原圖的形狀裁回來
+        g.globalCompositeOperation = 'multiply'; g.fillStyle = op.mul; g.fillRect(0, 0, c.width, c.height);
+        g.globalCompositeOperation = 'destination-in'; g.drawImage(sc, 0, 0);
+        ctx.drawImage(c, x, y, w, h);
+        return;
+    }
     g.globalCompositeOperation = 'source-atop';
     g.fillStyle = op.tint || `rgba(0,0,0,${op.dim})`;
     g.fillRect(0, 0, c.width, c.height);
@@ -178,6 +188,12 @@ window.exportTreeImage = async ({ title, totals, cards, name }) => {
         head = totals && totals.children.length ? collect(totals) : null;
     } finally { document.body.classList.remove('exporting'); }
 
+    // 季節背景：畫面上有顯示才畫（#seasonBg 由 site.js 建立）。載不到就只是沒有背景，不影響其他部分
+    const bgEl = document.getElementById('seasonBg');
+    const bgCs = bgEl && getComputedStyle(bgEl), bgOn = bgCs && bgCs.display !== 'none' && bgEl.dataset.src;
+    const bgIm = bgOn ? (await loadAll(new Set([bgEl.dataset.src]))).get(bgEl.dataset.src) : null;
+    const bgScale = (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--bg-size')) || 80) / 80;
+
     const imgs = await loadAll(new Set([...parts, ...(head ? [head] : [])]
         .flatMap(p => p.ops.filter(o => o.t === 'img').map(o => o.src))));
     const all = [...parts, ...(head ? [head] : [])].flatMap(p => p.ops).filter(o => o.t === 'img');
@@ -199,6 +215,13 @@ window.exportTreeImage = async ({ title, totals, cards, name }) => {
         ctx.imageSmoothingQuality = 'high';      // 原圖縮很多，預設的低品質會糊
         ctx.fillStyle = cs.backgroundColor;
         ctx.fillRect(0, 0, W, H);
+        if (bgIm) {
+            // 放在正中間。整組以短邊為準；單隻先祖又窄又高，改以高度的六成為準，不然只剩一小塊
+            const bw = Math.max(Math.min(W, H), Math.max(W, H) * 0.6) * bgScale, bh = bw * bgIm.naturalHeight / bgIm.naturalWidth;
+            ctx.globalAlpha = 0.6;                   // 跟 site.css 的 #seasonBg 一樣
+            ctx.drawImage(bgIm, (W - bw) / 2, (H - bh) / 2, bw, bh);
+            ctx.globalAlpha = 1;
+        }
         ctx.fillStyle = cs.color;
         ctx.textAlign = 'center';
         let y = PAD;

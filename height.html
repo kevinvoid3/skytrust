@@ -10,7 +10,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#66a6ff">
+<meta name="theme-color" content="#1a2f38">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="光遇工具站 Sky Tools">
 <meta property="og:title" content="光遇身高計算器｜用造型 QR Code 算目前身高與最高最矮 | Sky Height Calculator">
@@ -22,70 +22,40 @@
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "光遇身高計算器 Sky Height Calculator", "url": "https://kevinvoid3.github.io/skytrust/height.html", "applicationCategory": "GameApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": ["zh-Hant", "zh-Hans", "en"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "上傳《Sky 光·遇》造型 QR Code 截圖，計算光之子目前的身高，以及這個帳號可能的最高與最矮身高。圖片只在瀏覽器內解碼，不會上傳。", "isPartOf": {"@type": "WebSite", "name": "光遇工具站", "url": "https://kevinvoid3.github.io/skytrust/"}}</script>
 <title>光遇身高計算器｜用造型 QR Code 算目前身高與最高最矮 | Sky Height Calculator</title>
+<link rel="stylesheet" href="site.css">
+<script src="site.js"></script>
 <style>
-    :root {
-        --bg-page: #f4f7f6;
-        --bg-card: #ffffff;
-        --text-main: #333;
-        --text-sub: #666;
-        --border: #e5e5e5;
-        --input-bg: #fff;
-    }
-    body.dark-mode {
-        --bg-page: #1a1a1a;
-        --bg-card: #2a2a2a;
-        --text-main: #ddd;
-        --text-sub: #aaa;
-        --border: #444;
-        --input-bg: #333;
-    }
-
-    body { font-family: "Segoe UI", "Microsoft JhengHei", sans-serif; background-color: var(--bg-page); color: var(--text-main); margin: 0; padding: 0; line-height: 1.6; transition: 0.3s; }
-    
-    header { text-align: center; background: linear-gradient(135deg, #66a6ff, #89f7fe); color: #fff; padding: 30px 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.15); position: relative; }
-    body.dark-mode header { background: linear-gradient(135deg, #1e3c72, #2a5298); }
-    header h1 { margin: 0; font-size: 28px; letter-spacing: 2px; }
-    header p { margin: 5px 0 0; font-size: 14px; opacity: 0.9; }
-
-    .top-controls { position: absolute; top: 15px; right: 15px; display: flex; gap: 8px; align-items: center; }
-    .top-left-controls { position: absolute; top: 15px; left: 15px; display: flex; gap: 8px; align-items: center; }
-    .lang-label { font-size: 12px; font-weight: bold; color: rgba(255,255,255,0.9); }
-    .top-btn, .top-select { background: rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.3); color: white; padding: 6px 10px; border-radius: 15px; cursor: pointer; font-size: 12px; transition: 0.2s; outline: none; text-decoration: none; }
-    .top-btn:hover, .top-select:hover { background: rgba(0,0,0,0.4); }
-    .top-select option { background: #333; color: #fff; }
+    /* 色盤與頁首在 site.css。下面幾個是這一頁原本的變數名，指回共用色盤 */
+    body { --bg-card: var(--card-bg); --text-main: var(--text-color); --text-sub: var(--text-muted); --border: var(--border-color); --input-bg: var(--field-bg); line-height: 1.6; }
 
     .container { max-width: 760px; margin: 40px auto; padding: 0 20px; display: flex; flex-direction: column; gap: 20px; }
     
-    .card { background-color: var(--bg-card); border-radius: 12px; padding: 25px 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); border: 2px solid transparent; transition: 0.3s; }
-    body.dark-mode .card { box-shadow: 0 4px 6px rgba(0,0,0,0.3); border-color: var(--border); }
-    .card h2 { margin: 0 0 15px; font-size: 18px; color: #66a6ff; display: flex; align-items: center; gap: 8px; }
-    body.dark-mode .card h2 { color: #89f7fe; }
+    .card { background-color: var(--bg-card); border-radius: 12px; padding: 25px 20px; box-shadow: var(--shadow); border: 1px solid var(--outline); }
+    .card h2 { margin: 0 0 15px; font-size: 18px; color: var(--primary-color); display: flex; align-items: center; gap: 8px; }
 
     .qr-upload-area { border: 2px dashed var(--border); border-radius: 10px; padding: 30px 16px; text-align: center; cursor: pointer; transition: 0.2s; }
-    .qr-upload-area:hover { border-color: #66a6ff; background: rgba(102,166,255,0.05); }
+    .qr-upload-area:hover { border-color: var(--primary-color); background: rgba(102,166,255,0.05); }
     .qr-icon { font-size: 36px; margin-bottom: 10px; }
 
     label { display: block; font-size: 14px; font-weight: bold; margin: 15px 0 8px; }
     textarea { width: 100%; box-sizing: border-box; padding: 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--input-bg); color: var(--text-main); font-family: monospace; resize: vertical; min-height: 80px; }
     
-    button.primary-btn { margin-top: 15px; width: 100%; padding: 12px; border: none; border-radius: 8px; cursor: pointer; background: linear-gradient(135deg, #66a6ff, #89f7fe); color: #fff; font-size: 16px; font-weight: bold; transition: 0.2s; }
+    button.primary-btn { margin-top: 15px; width: 100%; padding: 12px; border: none; border-radius: 8px; cursor: pointer; background: var(--primary-color); color: var(--on-primary); font-size: 16px; font-weight: bold; transition: 0.2s; }
     button.primary-btn:hover { filter: brightness(1.05); transform: translateY(-2px); box-shadow: 0 4px 10px rgba(102, 166, 255, 0.3); }
 
     .result-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; text-align: center; margin-top: 20px; }
     .result-item { background: rgba(102, 166, 255, 0.1); border-radius: 8px; padding: 15px 10px; }
     .result-label { display: block; font-size: 13px; color: var(--text-sub); margin-bottom: 5px; }
-    .result-value { font-size: 24px; font-weight: bold; font-family: "Courier New", monospace; color: #66a6ff; }
-    body.dark-mode .result-value { color: #89f7fe; }
+    .result-value { font-size: 24px; font-weight: bold; font-family: "Courier New", monospace; color: var(--primary-color); }
 
     #status { margin-top: 15px; padding: 10px; border-radius: 8px; font-size: 14px; text-align: center; display: none; }
     .status-success { background: rgba(46, 204, 113, 0.2); color: #27ae60; }
     .status-error { background: rgba(231, 76, 60, 0.2); color: #c0392b; }
-    body.dark-mode .status-success { color: #2ecc71; }
-    body.dark-mode .status-error { color: #e74c3c; }
-    .version-item { border-left: 3px solid #66a6ff; padding: 4px 0 4px 12px; margin-bottom: 12px; }
+    [data-theme="dark"] .status-success { color: #2ecc71; }
+    [data-theme="dark"] .status-error { color: #e74c3c; }
+    .version-item { border-left: 3px solid var(--primary-color); padding: 4px 0 4px 12px; margin-bottom: 12px; }
     .version-header { display: flex; gap: 10px; align-items: baseline; margin-bottom: 4px; }
-    .version-tag { font-weight: bold; color: #2b5876; font-size: 13px; }
-    [data-theme="dark"] .version-tag { color: #89f7fe; }
+    .version-tag { font-weight: bold; color: var(--text-color); font-size: 13px; }
     .version-date { font-size: 11px; color: var(--text-sub); }
     .version-content { margin: 0; padding-left: 18px; font-size: 12.5px; color: var(--text-sub); }
     .collapsible-header { cursor: pointer; user-select: none; justify-content: space-between; }
@@ -100,19 +70,17 @@
 <header>
     <div class="top-left-controls">
         <span id="ui-lang-label" class="lang-label">語言</span>
-        <select id="langSelect" class="top-select" onchange="changeLang()">
+        <select id="langSelect" class="top-select" onchange="changeLang()" aria-label="Language">
             <option value="zh-hant">繁體中文</option>
             <option value="zh">简体中文</option>
             <option value="en">English</option>
         </select>
     </div>
 
-    <h1 id="ui-title">光遇身高計算器</h1>
-    <p id="ui-subtitle">Sky: Children of the Light — Height Tool</p>
-    
+    <div class="header-title"><h1 id="ui-title">光遇身高計算器</h1><p id="ui-subtitle">Sky: Children of the Light — Height Tool</p></div>
     <div class="top-controls">
-        <button class="top-btn" onclick="toggleTheme()">🌓 Theme</button>
-        <a href="index.html" class="top-btn">🏠 Home</a>
+        <button class="top-btn" onclick="toggleTheme()" aria-label="Theme">🌓<span class="lbl"> Theme</span></button>
+        <a href="index.html" class="top-btn" aria-label="Home">🏠<span class="lbl"> Home</span></a>
     </div>
 </header>
 
@@ -203,8 +171,6 @@
     let currentLang = localStorage.getItem('sky_tool_lang') || 'zh-hant';
     
     function init() {
-        const theme = localStorage.getItem('sky_tool_theme') || 'light';
-        if (theme === 'dark') document.body.classList.add('dark-mode');
         document.getElementById('langSelect').value = currentLang;
         updateUI();
         renderChangelog();
@@ -245,10 +211,6 @@
         localStorage.setItem('sky_tool_changelog_collapsed', collapsed ? '1' : '0');
     }
 
-    function toggleTheme() {
-        document.body.classList.toggle('dark-mode');
-        localStorage.setItem('sky_tool_theme', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
-    }
 
     function changeLang() {
         currentLang = document.getElementById('langSelect').value;
@@ -393,7 +355,7 @@
 
     // 拖曳與貼上支援
     const dropZone = document.getElementById('qr-upload-area');
-    dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.style.borderColor = '#66a6ff'; });
+    dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.style.borderColor = 'var(--primary-color)'; });
     dropZone.addEventListener('dragleave', () => dropZone.style.borderColor = 'var(--border)');
     dropZone.addEventListener('drop', (e) => {
         e.preventDefault();

@@ -8,20 +8,24 @@ A small collection of tools for **Sky: Children of the Light** players: spirit t
 
 ## ✨ Features
 
-### 🕯️ Season Spirit Calculator (`spirit.html`)
+### 🕯️ New Spirit Trees (`spirit.html`)
 
 - **Complete spirit trees**: season spirits, guides, regular spirits and elders, grouped by season and realm, laid out the way the game shows them
-- **Progress tracking**: click an item to mark it unlocked; season candles required and spent, plus current affection and level, are calculated automatically
+- **Progress tracking**: click an item to mark it unlocked; season candles still needed, plus current affection and level, are calculated automatically
 - **Affection thresholds**: each tier shows the affection needed to reach it, and a segmented bar on the left shows which tier you are in
 - **Days remaining**: estimated from your daily candle income and starting candles
+- **Status at a glance**: icons use the in-game colours: cream for owned, light blue for available, dimmed when you need more affection
 - **Season Pass marker**: Pass-only items carry a season pendant badge in the top-left corner of the icon
 - **Hide season-limited items**: tuck away graduation gifts, season pendants and other items that can no longer be bought; they are left out of the totals
 - **Cross-group search**: type an item, spirit or season name to jump to that cell and highlight it
 - **Share links**: pack the current group's progress into a URL; the recipient sees a read-only view and can choose to apply it
-- **Single-file offline version** (💾 Offline): the data is embedded in one HTML file you can open by double-clicking, no network needed
+- **Single-file offline version** (💾 Offline): the data is embedded in one HTML file you can open by double-clicking, no server needed; icons still load from the network, so only they go missing when you are offline
 - **Multiple profiles**: keep separate progress for different characters, with export / import for backups
+- **Sorting**: game data order, number of items, or your own order by dragging; guides stay on the left (movable in custom order)
+- **Season background**: seasons with artwork show it behind the trees; resize it or turn it off (also on the classic page)
+- **Display options**: show only icons and prices, or hide the prices of owned items (shared by all three tree pages)
 - **Compact mode**: on by default on phones, cells about 30% shorter
-- **Save as image**: export the whole group or a single spirit as a PNG that matches what is on screen
+- **Save as image**: export the whole group or a single spirit as a PNG that matches what is on screen, season background included
 - **Switch to classic trees**: tabs at the top open the classic page on the same season, with a note when a season still has spirits there
 
 ### 📜 Classic Spirit Trees (`classic.html`)
@@ -30,14 +34,17 @@ The game is gradually converting its old spirit trees to the new affection-tier 
 
 - **Full trees**: branches and links laid out the way the game shows them; check off what you own to see how much of each currency is left
 - **Two checking modes**: "From scratch" requires the previous node first; "Open all" lets you check any node directly, for items you already own
-- **Event spirits**: choose which events to show
-- **Exclude pass items**, **compact mode** and **save as image**
-- **Shared progress**: uses the same profiles as the Season Spirit Calculator. Your ticks carry over when a spirit moves to the new layout, and backups are exported together from the calculator page
+- **Event spirits**: choose which events to show; each is labelled with its usual month
+- **Sorting**: game data order, tree length, event month, or your own order by dragging
+- **Exclude pass items**, **display options**, **compact mode** and **save as image**
+- **Shared progress**: uses the same profiles as New Spirit Trees. Your ticks carry over when a spirit moves to the new layout, and backups are exported together from New Spirit Trees
 
 ### 🤝 Friend Tree Planner (`friend.html`)
 
 - Track several friends, each with their own unlock record
 - Set a target level to see the candles and affection threshold needed, checked against your candle stock
+- Laid out and coloured like the in-game friend tree, with a path on the left showing which tier your affection has reached
+- Show only icons and prices, or hide the prices of unlocked items
 - Full-unlock preview, reset, export / import
 
 ### 👤 Height Calculator (`height.html`)
@@ -49,7 +56,7 @@ The game is gradually converting its old spirit trees to the new affection-tier 
 ### Shared across pages
 
 - **Three languages**: Traditional Chinese / Simplified Chinese / English, one language setting for every page
-- **Dark / light theme**: one theme setting for every page
+- **Dark / light theme**: dark by default, one setting for every page. In the light theme the spirit and friend trees keep the dark in-game look
 - **Fully static**: no backend; works on GitHub Pages or any static host
 
 ## 📁 Project Structure
@@ -57,13 +64,16 @@ The game is gradually converting its old spirit trees to the new affection-tier 
 ```
 .
 ├── index.html          # Home page: links to each tool
-├── spirit.html         # Season Spirit Calculator (new trees)
+├── spirit.html         # New Spirit Trees
 ├── classic.html        # Classic Spirit Trees
 ├── friend.html         # Friend Tree Planner
 ├── height.html         # Height Calculator
 ├── about.html          # About this site
+├── site.css            # Shared styles: colours, header, controls, item states
+├── site.js             # Shared script: theme (dark by default) and display options
+├── tree-sort.js        # Custom sorting, shared by spirit.html and classic.html
 ├── export-image.js     # Image export, shared by spirit.html and classic.html
-├── index.old.html      # Old (v1) calculator, kept for reference
+├── favicon.*, apple-touch-icon.png   # Site icons
 ├── data/
 │   ├── spirits.data.json    # New spirit tree data (generated by the build script)
 │   ├── spirits.i18n.json    # Display strings in three languages
@@ -189,7 +199,7 @@ The remaining fields match `spirits.data.json`.
    python -m http.server 8000
    ```
    then open `http://localhost:8000/`
-3. For offline use on your own machine, press "💾 Offline" in the calculator to get a single HTML file
+3. For offline use on your own machine, press "💾 Offline" under More in New Spirit Trees to get a single HTML file
 
 ## 🔒 Privacy
 

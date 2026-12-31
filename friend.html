@@ -10,7 +10,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#66a6ff">
+<meta name="theme-color" content="#1a2f38">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="光遇工具站 Sky Tools">
 <meta property="og:title" content="光遇好友樹規劃器｜友誼動作解鎖・蠟燭與好感度計算 | Sky Friend Tree Planner">
@@ -25,60 +25,15 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https://skyinfo-image.pages.dev data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <title>光遇好友樹規劃器｜友誼動作解鎖・蠟燭與好感度計算 | Sky Friend Tree Planner</title>
 
+<link rel="stylesheet" href="site.css">
+<script src="site.js"></script>
 <style>
-/* --- CSS 變數：輕鬆管理亮/暗色主題 --- */
+/* 色盤與頁首在 site.css，這裡只有好友樹自己的顏色 */
 :root {
-    --bg-color: #f4f6f8;
-    --text-color: #333;
-    --text-muted: #666;
-    --card-bg: #ffffff;
-    --header-bg: linear-gradient(135deg, #66a6ff, #89f7fe);
-    --border-color: #e0e0e0;
-    --primary-color: #66a6ff;
-    --primary-hover: #5597f0;
-    --danger-color: #e74c3c;
-    --success-color: #4CAF50;
-    --success-bg: #e7fbe7;
     --warning-color: #f1c40f;
-    --candle-color: #f39c12; 
-    --preview-color: #9b59b6;
-    --item-bg: #fdfdfd;
-    --item-border: #dcdcdc;
-    --shadow: 0 4px 12px rgba(0,0,0,0.08);
-    --modal-bg: rgba(0,0,0,0.5);
-    /* 圖示底板不跟主題走：skyinfoweb 的友誼動作圖是白色線稿，
-       鋪在淺色底上會白壓白看不見（同 spirit.html 的 --icon-bg） */
-    --icon-bg: #030913;
-    --icon-border: rgba(120,170,230,0.10);
+    --preview-color: #6d5bb0;
+    --modal-bg: rgba(6,14,18,0.6);
 }
-
-[data-theme="dark"] {
-    --bg-color: #1a1a20;
-    --text-color: #f0f0f0;
-    --text-muted: #aaa;
-    --card-bg: #2a2a35;
-    --header-bg: linear-gradient(135deg, #1e3c72, #2a5298);
-    --border-color: #444;
-    --primary-color: #4e8cf5;
-    --item-bg: #33333e;
-    --item-border: #555;
-    --success-color: #27ae60;
-    --success-bg: #4a3b22;
-    --candle-color: #e67e22; 
-    --shadow: 0 4px 12px rgba(0,0,0,0.3);
-    --modal-bg: rgba(0,0,0,0.7);
-}
-
-* { box-sizing: border-box; }
-body { font-family: "Segoe UI", -apple-system, sans-serif; background-color: var(--bg-color); color: var(--text-color); margin: 0; padding: 0; transition: 0.3s; }
-
-/* --- 頂部導航列 --- */
-header { background: var(--header-bg); color: #fff; padding: 15px 20px; box-shadow: 0 2px 6px rgba(0,0,0,0.2); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
-.header-title { font-size: 20px; font-weight: bold; letter-spacing: 1px; text-align: center; flex: 1; min-width: 200px;}
-.top-controls { display: flex; gap: 8px; align-items: center; font-size: 13px;}
-.top-select, .top-btn { background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.4); color: white; padding: 6px 12px; border-radius: 20px; cursor: pointer; transition: 0.2s; outline: none; backdrop-filter: blur(4px); }
-.top-select:hover, .top-btn:hover { background: rgba(255,255,255,0.3); }
-.top-select option { background: #333; color: #fff; }
 
 /* --- 主控台面版 --- */
 .dashboard { background-color: var(--card-bg); padding: 20px; margin: 20px auto; width: 92%; max-width: 650px; border-radius: 16px; box-shadow: var(--shadow); border: 1px solid var(--border-color); transition: 0.3s; }
@@ -95,58 +50,48 @@ header { background: var(--header-bg); color: #fff; padding: 15px 20px; box-shad
 .progress-header { display: flex; justify-content: space-between; font-size: 14px; font-weight: bold; margin-bottom: 8px; }
 .progress-header .highlight { color: var(--success-color); font-size: 16px; }
 .progress-container { width: 100%; height: 12px; background: var(--border-color); border-radius: 6px; overflow: hidden; }
-.progress-bar { height: 100%; background: var(--success-color); width: 0%; transition: width 0.5s ease; }
+.progress-bar { height: 100%; background: var(--lit); width: 0%; transition: width 0.5s ease; }
 
 .actions-group { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 15px; }
-button { background-color: var(--primary-color); color: white; border: none; border-radius: 8px; padding: 8px 14px; font-size: 14px; cursor: pointer; transition: 0.2s; font-weight: 600; }
+button { background-color: var(--primary-color); color: var(--on-primary); border: 1px solid transparent; border-radius: 8px; padding: 8px 14px; font-size: 14px; cursor: pointer; transition: 0.2s; font-weight: 600; }
 button:hover { filter: brightness(1.1); transform: translateY(-2px); box-shadow: 0 4px 8px rgba(0,0,0,0.15); }
 button:active { transform: translateY(0); }
 
-.btn-secondary { background-color: #888; text-decoration: none; display: inline-block; }
-.btn-danger { background-color: var(--danger-color); }
-.btn-preview { background-color: var(--preview-color); }
+.btn-secondary { background-color: var(--field-bg); color: var(--text-color); border-color: var(--field-border); text-decoration: none; display: inline-block; }
+.btn-danger { background-color: var(--field-bg); color: var(--danger-color); border-color: var(--field-border); }
+.btn-preview { background-color: var(--preview-color); color: #fff; }
 .btn-preview.active { background-color: var(--warning-color); color: #222; box-shadow: 0 0 12px var(--warning-color); }
 
 .hint-box { background: rgba(102, 166, 255, 0.1); border-radius: 8px; padding: 12px; font-size: 13px; color: var(--text-muted); line-height: 1.5; margin-top: 10px; }
 
-/* --- 樹狀圖顯示區 --- */
-#treeContainer { display: flex; flex-direction: column-reverse; align-items: center; gap: 25px; padding: 20px; margin: 0 auto; max-width: 800px; }
-.tier-row { display: flex; flex-direction: column; align-items: center; width: 100%; padding: 15px 0; border-bottom: 1px dashed var(--border-color); position: relative; }
-.tier-label { font-size: 13px; color: var(--text-muted); margin-bottom: 12px; font-weight: bold; background: var(--bg-color); padding: 0 10px; position: relative; top: -25px; border-radius: 10px; }
+/* --- 樹狀圖顯示區：一整塊遊戲畫面（.scene），由下往上 --- */
+#treeContainer { display: flex; flex-direction: column-reverse; width: max-content; max-width: 95%; margin: 0 auto 40px; padding: 14px 16px;
+    background: var(--card-bg); border: 1px solid var(--outline); border-radius: 16px; box-shadow: var(--shadow); }
+.tier-row { display: flex; gap: 12px; padding: 10px 0 12px; border-top: 1px solid var(--divider); }
+.tier-row:last-child { border-top: 0; }
+.tier-main { flex: 1; min-width: 0; }
+.tier-label { font-size: 12px; font-weight: bold; text-align: center; color: var(--text-muted); margin-bottom: 8px; }
+.tier-label.met { color: var(--lit); }
+/* 左邊的好感度路線：走過＝米白，沒走到＝暗藍 */
+.tier-seg { position: relative; flex: none; width: 10px; border-radius: 5px; background: rgba(91,132,155,0.45); overflow: hidden; }
+.tier-seg > i { position: absolute; left: 0; right: 0; bottom: 0; background: var(--lit); transition: height 0.5s ease; }
 
-.items-row { display: flex; justify-content: flex-start; gap: 15px; width: 255px; margin-bottom: 10px; }
-.item { width: 75px; text-align: center; cursor: pointer; border: 2px solid var(--item-border); border-radius: 14px; padding: 8px 6px 12px 6px; transition: 0.3s; background-color: var(--item-bg); user-select: none; position: relative; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
-.item:hover { border-color: var(--primary-color); transform: translateY(-4px) scale(1.03); }
-.item.unlocked { border-color: var(--success-color); background-color: var(--success-bg); box-shadow: 0 0 8px rgba(76, 175, 80, 0.3); }
-.item.locked { opacity: 0.75; filter: grayscale(80%); }
-.item img { width: 100%; height: auto; border-radius: 10px; margin-bottom: 6px; pointer-events: none; background: var(--icon-bg); border: 1px solid var(--icon-border); padding: 4px; aspect-ratio: 1; object-fit: contain;}
-.item-name { font-size: 12px; font-weight: bold; line-height: 1.2; margin-bottom: 0px; color: var(--text-color); }
-
-/* --- 徽章 UI (蠟燭與解鎖狀態) --- */
-.item-badge {
-    position: absolute;
-    top: -8px;
-    right: -8px;
-    background-color: var(--candle-color);
-    color: white;
-    font-size: 11px;
-    font-weight: 900;
-    padding: 3px 6px;
-    border-radius: 12px;
-    border: 2px solid var(--item-bg);
-    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
-    z-index: 2;
-    display: flex;
-    align-items: center;
-    gap: 2px;
-    transition: 0.3s;
-}
-.item.unlocked .item-badge {
-    background-color: var(--success-color);
-}
-.item.locked:hover .item-badge {
-    transform: scale(1.1);
-}
+.items-row { display: flex; gap: 8px; width: 304px; margin-bottom: 8px; }
+.items-row:last-child { margin-bottom: 0; }
+/* 格子由上到下：等級、圖示、價格、名稱。高度固定，換到之後少了價格也不會跳動 */
+.item { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    width: 96px; height: 116px; padding: 5px 4px; text-align: center; cursor: pointer; user-select: none; -webkit-touch-callout: none;
+    background: var(--tile-bg); color: var(--tile-text); border: 1px solid transparent; border-radius: 16px; transition: border-color 0.2s, transform 0.2s; }
+@media (hover: hover) { .item:hover { border-color: var(--primary-color); transform: translateY(-3px); } }
+.item img.act { width: 52px; height: 52px; object-fit: contain; pointer-events: none; filter: url(#mul-a1d5f5); }
+.item.unlocked img.act { filter: url(#mul-fff7da); }
+.item.blocked img.act { opacity: 0.42; }
+.item > .lv { height: 16px; line-height: 16px; font-size: 12px; font-weight: 600; color: #c2ffff; }
+.item.unlocked > .lv { color: var(--tile-own); }
+.item > .price { display: flex; align-items: center; height: 16px; font-size: 14px; }
+.item > .price .cur { width: 15px; height: 15px; }
+.item > .nm { max-width: 100%; font-size: 11px; font-weight: 600; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.notext .item { height: 100px; }
 
 /* 解鎖特效動畫 */
 @keyframes unlockPop {
@@ -181,10 +126,8 @@ button:active { transform: translateY(0); }
 @keyframes toastFadeOut { from { opacity: 1; } to { opacity: 0; } }
 
 @media (max-width: 480px) {
-    .header-title { order: -1; min-width: 100%; margin-bottom: 5px; }
-    .item { width: 65px; padding: 6px 4px 10px 4px; }
-    .item-badge { font-size: 10px; padding: 2px 5px; top: -6px; right: -6px; }
-    .items-row { width: 225px; } 
+    .items-row { width: 280px; }
+    .item { width: 88px; }
 }
 .collapse-arrow { font-size: 14px; transition: transform 0.25s ease; color: var(--text-muted); }
 .collapsible-header.collapsed .collapse-arrow { transform: rotate(-90deg); }
@@ -200,9 +143,9 @@ button:active { transform: translateY(0); }
 <body>
 
 <header>
-    <div class="top-controls">
+    <div class="top-left-controls">
         <span id="ui-lang-label">語言</span>
-        <select id="langSelect" class="top-select" onchange="changeLang()">
+        <select id="langSelect" class="top-select" onchange="changeLang()" aria-label="Language">
             <option value="zh-hant">繁體中文</option>
             <option value="zh">简体中文</option>
             <option value="en">English</option>
@@ -210,10 +153,9 @@ button:active { transform: translateY(0); }
     </div>
     <div class="header-title" id="ui-title">光遇好友樹規劃器</div>
     <div class="top-controls">
-        <button class="top-btn" onclick="toggleTheme()">🌓 Theme</button>
-        <a href="index.html" class="top-btn">🏠 Home</a>
+        <button class="top-btn" onclick="toggleTheme()" aria-label="Theme">🌓<span class="lbl"> Theme</span></button>
+        <a href="index.html" class="top-btn" aria-label="Home">🏠<span class="lbl"> Home</span></a>
     </div>
-    
 </header>
 
 <div class="dashboard">
@@ -255,6 +197,11 @@ button:active { transform: translateY(0); }
         <input type="file" id="importFile" accept=".json" style="display:none;" onchange="importData(event)">
     </div>
     
+    <div class="actions-group" style="margin: 14px 0 0;">
+        <label class="toggle"><input type="checkbox" data-view="notext"><span id="ui-notext">只留圖示與價格</span></label>
+        <label class="toggle"><input type="checkbox" data-view="hideprice"><span id="ui-hideprice">換到的不顯示價格</span></label>
+    </div>
+
     <div class="hint-box">
         <div id="ui-hint">💡 提示：在未解鎖的圖示上 <b>點擊右鍵 (手機長按)</b> 可計算目標花費。
         </div>
@@ -268,7 +215,12 @@ button:active { transform: translateY(0); }
     </div>
 </div>
 
-<div id="treeContainer"></div>
+<svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
+    <!-- 乘色，同 spirit.html -->
+    <filter id="mul-fff7da" color-interpolation-filters="sRGB"><feColorMatrix values="1 0 0 0 0  0 .969 0 0 0  0 0 .855 0 0  0 0 0 1 0"/></filter>
+    <filter id="mul-a1d5f5" color-interpolation-filters="sRGB"><feColorMatrix values=".631 0 0 0 0  0 .835 0 0 0  0 0 .961 0 0  0 0 0 1 0"/></filter>
+</svg>
+<div id="treeContainer" class="scene"></div>
 
 <!-- ================= Modal 彈窗區塊 ================= -->
 
@@ -325,7 +277,7 @@ button:active { transform: translateY(0); }
 <script>
 // --- 多國語言設定 ---
 const uiDict = {
-    'zh-hant': { langLabel: '語言', title: '好友樹規劃器', addFr: '➕ 新增', delFr: '刪除當前', t1: '總好感度:', t2: '已花費蠟燭:', b1: '點火 (+1)', b5: '送心 (+5)', b10: '禮包 (+10)', pv: '👀 全解鎖預覽', pvExit: '🔙 退出預覽', rst: '重置樹狀圖', export: '📥 匯出', import: '📤 匯入', myCandles: '我的蠟燭:', fmTitle: '選擇好友', search: '🔍 搜尋好友名稱...', cancel: '取消', ok: '確定', 
+    'zh-hant': { langLabel: '語言', title: '好友樹規劃器', noText: '只留圖示與價格', hidePrice: '換到的不顯示價格', lvName: '等級{0}', addFr: '➕ 新增', delFr: '刪除當前', t1: '總好感度:', t2: '已花費蠟燭:', b1: '點火 (+1)', b5: '送心 (+5)', b10: '禮包 (+10)', pv: '👀 全解鎖預覽', pvExit: '🔙 退出預覽', rst: '重置樹狀圖', export: '📥 匯出', import: '📤 匯入', myCandles: '我的蠟燭:', fmTitle: '選擇好友', search: '🔍 搜尋好友名稱...', cancel: '取消', ok: '確定', 
         hint: `💡 提示：在未解鎖的圖示上 <b>點擊右鍵 (手機長按)</b> 可計算目標花費。`, 
         promptName: '請輸入好友暱稱：', noAff: '好感度不足', need: '需要', target: '🎯 目標計算', errOrd: '請先解鎖前一級的動作！',
         delConfirm: '確認刪除當前好友紀錄嗎？', resetConfirm: '⚠️ 警告：這將清空當前好友的所有解鎖紀錄，確定嗎？', cancelUnlock: '確定要取消解鎖「{0}」嗎？',
@@ -340,7 +292,7 @@ const uiDict = {
         exported: '📥 匯出成功', imported: '📤 匯入成功！重新載入中...', importBad: '檔案格式不正確！', importEmpty: '檔案裡沒有可匯入的好友紀錄。',
         loadFail: '無法載入資料，請確認 data/friend_tree.json 存在。'
     },
-    'zh': { langLabel: '语言', title: '好友树规划器', addFr: '➕ 新增', delFr: '删除当前', t1: '总好感度:', t2: '已花费蜡烛:', b1: '点火 (+1)', b5: '送心 (+5)', b10: '礼包 (+10)', pv: '👀 全解锁预览', pvExit: '🔙 退出预览', rst: '重置树状图', export: '📥 导出', import: '📤 导入', myCandles: '我的蜡烛:', fmTitle: '选择好友', search: '🔍 搜索好友名称...', cancel: '取消', ok: '确定', 
+    'zh': { langLabel: '语言', title: '好友树规划器', noText: '只留图标与价格', hidePrice: '换到的不显示价格', lvName: '等级{0}', addFr: '➕ 新增', delFr: '删除当前', t1: '总好感度:', t2: '已花费蜡烛:', b1: '点火 (+1)', b5: '送心 (+5)', b10: '礼包 (+10)', pv: '👀 全解锁预览', pvExit: '🔙 退出预览', rst: '重置树状图', export: '📥 导出', import: '📤 导入', myCandles: '我的蜡烛:', fmTitle: '选择好友', search: '🔍 搜索好友名称...', cancel: '取消', ok: '确定', 
         hint: `💡 提示：在未解锁的图标上 <b>点击右键 (手机长按)</b> 可计算目标花费。`, 
         promptName: '请输入好友昵称：', noAff: '好感度不足', need: '需要', target: '🎯 目标计算', errOrd: '请先解锁前一级的动作！',
         delConfirm: '确认删除当前好友纪录吗？', resetConfirm: '⚠️ 警告：这将清空当前好友的所有解锁纪录，确定吗？', cancelUnlock: '确定要取消解锁「{0}」吗？',
@@ -355,7 +307,7 @@ const uiDict = {
         exported: '📥 导出成功', imported: '📤 导入成功！重新加载中...', importBad: '文件格式不正确！', importEmpty: '文件里没有可导入的好友纪录。',
         loadFail: '无法加载数据，请确认 data/friend_tree.json 存在。'
     },
-    'en': { langLabel: 'Lang', title: 'Friend Tree Planner', addFr: '➕ Add', delFr: 'Del Current', t1: 'Affection:', t2: 'Candles Spent:', b1: 'Light (+1)', b5: 'Heart (+5)', b10: 'Pack (+10)', pv: '👀 Preview All', pvExit: '🔙 Exit Preview', rst: 'Reset Tree', export: '📥 Export', import: '📤 Import', myCandles: 'My Candles:', fmTitle: 'Select Friend', search: '🔍 Search name...', cancel: 'Cancel', ok: 'OK', 
+    'en': { langLabel: 'Lang', title: 'Friend Tree Planner', noText: 'Icons and prices only', hidePrice: 'Hide prices of owned items', lvName: 'Lv.{0}', addFr: '➕ Add', delFr: 'Del Current', t1: 'Affection:', t2: 'Candles Spent:', b1: 'Light (+1)', b5: 'Heart (+5)', b10: 'Pack (+10)', pv: '👀 Preview All', pvExit: '🔙 Exit Preview', rst: 'Reset Tree', export: '📥 Export', import: '📤 Import', myCandles: 'My Candles:', fmTitle: 'Select Friend', search: '🔍 Search name...', cancel: 'Cancel', ok: 'OK', 
         hint: `💡 Hint: <b>Right-click (long-press)</b> to calc cost.`,
         promptName: 'Enter friend name:', noAff: 'Not enough affection', need: 'Requires', target: '🎯 Target Cost', errOrd: 'Unlock previous level first!',
         delConfirm: 'Delete current friend record?', resetConfirm: '⚠️ Warning: This will reset all unlocks for this friend. Are you sure?', cancelUnlock: 'Cancel unlock for "{0}"?',
@@ -373,6 +325,27 @@ const uiDict = {
 };
 
 const versionData = [
+    { ver: 'v1.2.0', date: '2026-12-31', changes: {
+            'zh-hant': [
+                '好友樹改成遊戲的樣子：已解鎖米白、可解鎖淺藍、好感度還沒到的壓暗',
+                '左側新增好感度路線，看得出目前走到哪一層',
+                '新增「只留圖示與價格」與「換到的不顯示價格」，跟兌換樹頁共用設定',
+                '預設改為深色主題'
+            ],
+            'zh': [
+                '好友树改成游戏的样子：已解锁米白、可解锁浅蓝、好感度还没到的压暗',
+                '左侧新增好感度路线，看得出目前走到哪一层',
+                '新增“只留图标与价格”与“换到的不显示价格”，跟兑换树页共用设置',
+                '默认改为深色主题'
+            ],
+            'en': [
+                'The tree now looks like the game: cream for unlocked, light blue for available, dimmed when you need more affection',
+                'Added an affection path on the left showing which tier you have reached',
+                'Added two display options, icons and prices only and hide prices of owned items, shared with the spirit tree pages',
+                'Dark theme is now the default'
+            ]
+        }
+    },
     { ver: 'v1.1.0', date: '2026-11-20', changes: {
             'zh-hant': [
                 '動作圖示改用 skyinfoweb 的遊戲內圖片，底板統一為深色，淺色主題下也看得清楚',
@@ -483,8 +456,6 @@ let lastLongPress = 0;
 
 // --- 初始化 ---
 function initApp() {
-    const theme = localStorage.getItem('sky_tool_theme') || 'light';
-    if (theme === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
     document.getElementById('langSelect').value = currentLang;
     
     document.getElementById('myCandles').value = localStorage.getItem('sky_my_candles') || 0;
@@ -589,11 +560,6 @@ function toggleChangelog() {
         localStorage.setItem('sky_tool_changelog_collapsed', collapsed ? '1' : '0');
     }
 
-function toggleTheme() {
-    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-    document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
-    localStorage.setItem('sky_tool_theme', isDark ? 'light' : 'dark');
-}
 
 function changeLang() {
     currentLang = document.getElementById('langSelect').value;
@@ -616,6 +582,8 @@ function updateUIText() {
     document.getElementById('ui-btn-10').textContent = t.b10;
     document.getElementById('btnPreview').textContent = isPreviewMode ? t.pvExit : t.pv;
     document.getElementById('ui-reset').textContent = t.rst;
+    document.getElementById('ui-notext').textContent = t.noText;
+    document.getElementById('ui-hideprice').textContent = t.hidePrice;
     document.getElementById('ui-export').textContent = t.export;
     document.getElementById('ui-import').textContent = t.import;
     document.getElementById('ui-my-candles').textContent = t.myCandles;
@@ -899,10 +867,20 @@ function updateUI(){
         tierRow.className = 'tier-row';
         
         const reqExpForTier = TIER_REQ_EXP[tierLv] || 0;
+        // 左邊的路線：這一層的門檻走到下一層的門檻，填滿就是升層
+        const next = TIER_REQ_EXP[+tierLv + 1], met = isPreviewMode || affection >= reqExpForTier;
+        const seg = document.createElement('div'), fill = document.createElement('i');
+        seg.className = 'tier-seg';
+        fill.style.height = `${isPreviewMode ? 100 : !next ? (met ? 100 : 0)
+            : Math.max(0, Math.min(100, (affection - reqExpForTier) / (next - reqExpForTier) * 100))}%`;
+        seg.appendChild(fill);
+        const main = document.createElement('div');
+        main.className = 'tier-main';
         const label = document.createElement('div');
-        label.className = 'tier-label';
-        label.textContent = `— Tier ${tierLv} (${t.need} ${reqExpForTier}) —`;
-        tierRow.appendChild(label); 
+        label.className = 'tier-label' + (met ? ' met' : '');
+        label.textContent = `Tier ${tierLv}　${t.need} ${reqExpForTier}`;
+        main.appendChild(label);
+        tierRow.append(seg, main);
 
         const sortedItems = tierGroups[tierLv].sort((a,b) => a.order - b.order);
         const chunks = [];
@@ -915,36 +893,52 @@ function updateUI(){
                 const itemDiv = createItemDiv(item, actionMaxUnlocked[item.actionId], t);
                 itemsRow.appendChild(itemDiv);
             });
-            tierRow.appendChild(itemsRow);
+            main.appendChild(itemsRow);
         }
         container.appendChild(tierRow);
     });
 }
 
+const CANDLE_IMG = 'https://skyinfo-image.pages.dev/image/nonoutfit/menu/heart/UiMenuHeartCandle.png';
 const PLACEHOLDER_IMG = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MCIgaGVpZ2h0PSI1MCI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iI2RkZCIvPjxwYXRoIGQ9Ik0yNSAxNWwtMTAgMTBoMjB6IiBmaWxsPSIjOTk5Ii8+PC9zdmc+';
 
 function createItemDiv(item, currentMaxLevel, t){
     const div = document.createElement('div');
     const isVisuallyUnlocked = isPreviewMode ? true : item.unlocked;
-    div.className = `item ${isVisuallyUnlocked ? 'unlocked' : 'locked'}`;
     const requiredAffection = TIER_REQ_EXP[item.tier] || 0;
+    // blocked 只影響顏色（好感度還沒到），能不能解鎖仍由下面的 click 判斷
+    div.className = `item ${isVisuallyUnlocked ? 'unlocked' : affection >= requiredAffection ? 'locked' : 'blocked'}`;
 
     // 一律用 DOM 組，不把資料字串拼進 innerHTML
-    const badge = document.createElement('div');
-    badge.className = 'item-badge';
-    badge.textContent = isVisuallyUnlocked ? `✅ Lv.${item.level}` : `🕯️ ${item.cst}`;
+    const lv = document.createElement('div');
+    lv.className = 'lv';
+    if (item.level > 1) lv.textContent = `${isVisuallyUnlocked ? '' : '︿ '}${fmt(t.lvName, item.level)}`;
+
+    const price = document.createElement('div');
+    price.className = 'price';
+    const cur = document.createElement('span');
+    cur.className = 'cur';
+    const candle = document.createElement('img');
+    candle.alt = '';
+    candle.onerror = () => { cur.classList.add('glyph'); cur.textContent = '🕯️'; };
+    candle.src = CANDLE_IMG;
+    cur.appendChild(candle);
+    price.append(cur, `${item.cst}`);
 
     const img = document.createElement('img');
     img.alt = item.nm;
+    img.className = 'act';
     img.loading = 'lazy';
     img.addEventListener('error', () => { if (img.src !== PLACEHOLDER_IMG) img.src = PLACEHOLDER_IMG; });
     img.src = item.image || PLACEHOLDER_IMG;
 
     const name = document.createElement('div');
-    name.className = 'item-name';
+    name.className = 'nm';
     name.textContent = item.nm;
 
-    div.append(badge, img, name);
+    if (item.level > 1) div.appendChild(lv);
+    div.append(img, price, name);
+    div.title = `${item.nm} Lv.${item.level}`;
 
     // 點擊解鎖 (嚴格順序)
     div.addEventListener('click', ()=>{

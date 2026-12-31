@@ -3,16 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <!-- CSP 跟 spirit.html 一樣：沒有後端，只擋外部腳本載入與資料外傳。 -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https://skyinfo-image.pages.dev data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https://skyinfo-image.pages.dev https://voidcipher3.github.io data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- ── SEO ── 網址改了要一起改 canonical / og:url ── -->
-<meta name="description" content="《Sky 光·遇》舊版先祖兌換樹：過往季節先祖與活動先祖的整棵兌換樹、解鎖順序與蠟燭花費試算。進度與先祖計算器共用，免登入。">
+<meta name="description" content="《Sky 光·遇》舊版先祖兌換樹：過往季節先祖與活動先祖的整棵兌換樹、解鎖順序與蠟燭花費試算。進度與新版兌換樹共用，免登入。">
 <link rel="canonical" href="https://kevinvoid3.github.io/skytrust/classic.html">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#66a6ff">
+<meta name="theme-color" content="#1a2f38">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="光遇工具站 Sky Tools">
 <meta property="og:title" content="光遇舊版兌換樹｜過往季節與活動先祖 | Sky Classic Spirit Trees">
@@ -24,126 +24,60 @@
 <meta name="twitter:card" content="summary">
 <title>光遇舊版兌換樹｜過往季節與活動先祖 | Sky Classic Spirit Trees</title>
 
+<link rel="stylesheet" href="site.css">
+<script src="site.js"></script>
 <style>
-/* 色盤與語意層沿用 spirit.html，兩頁看起來是同一個站 */
+/* 色盤、頁首、控制區在 site.css，這裡只有這一頁自己的東西 */
 :root {
-    --bg-color: #f4f6f8;
-    --text-color: #333;
-    --text-muted: #666;
-    --card-bg: #ffffff;
-    --header-bg: linear-gradient(135deg, #66a6ff, #89f7fe);
-    --border-color: #e0e0e0;
-    --primary-color: #66a6ff;
-    --danger-color: #e74c3c;
-    --success-color: #4a9ed4;
-    --success-bg: #eef6fc;
-    --season-color: #ff9800;
-    --item-bg: #fdfdfd;
-    --icon-bg: #3a4a63;          /* 圖示底板不跟主題走：遊戲 UI 圖是白色線稿 */
-    --icon-border: rgba(58,74,99,0.25);
-    --shadow: 0 4px 12px rgba(0,0,0,0.08);
-    --item-shadow: 0 1px 2px rgba(0,0,0,0.06);
-    --item-shadow-hover: 0 6px 14px rgba(0,0,0,0.18);
-    --edge: #c9d1db;             /* 樹上的連線 */
-    --edge-on: var(--success-color);
-
     /* 樹的格子。改這裡就好，JS 從這裡讀，不另外寫死 */
     --tw: 78px;   /* 項目寬 */
     --th: 94px;   /* 項目高 */
     --ux: 94px;   /* x 一格 */
     --uy: 110px;  /* y 一格（遊戲座標 y 往上） */
 }
-[data-theme="dark"] {
-    --bg-color: #1a1a20;
-    --text-color: #f0f0f0;
-    --text-muted: #aaa;
-    --card-bg: #2a2a35;
-    --header-bg: linear-gradient(135deg, #1e3c72, #2a5298);
-    --border-color: #444;
-    --primary-color: #4e8cf5;
-    --item-bg: #33333e;
-    --success-bg: #07121f;
-    --season-color: #d35400;
-    --shadow: 0 4px 12px rgba(0,0,0,0.3);
-    --item-shadow: 0 1px 2px rgba(0,0,0,0.35);
-    --item-shadow-hover: 0 6px 16px rgba(0,0,0,0.55);
-    --edge: #555b6a;
-}
-body.compact {
-    --tw: 56px; --th: 66px; --ux: 68px; --uy: 80px;
-}
+.notext body { --th: 78px; --uy: 96px; }      /* 只留圖示與價格：少一行字，樹矮一點 */
+body.compact, .notext body.compact { --tw: 56px; --th: 66px; --ux: 68px; --uy: 80px; }
+.note { font-size: 12px; color: var(--text-muted); }
 
-* { box-sizing: border-box; }
-body { font-family: "Segoe UI", -apple-system, sans-serif; background-color: var(--bg-color); margin: 0; color: var(--text-color); transition: background-color 0.3s, color 0.3s; }
-
-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-    background: var(--header-bg); color: #fff; padding: 15px 20px; box-shadow: 0 2px 6px rgba(0,0,0,0.15); gap: 10px; }
-.header-title { flex: 1; font-size: 20px; font-weight: bold; letter-spacing: 1px; text-align: center; min-width: 200px; }
-.top-controls, .top-left-controls { display: flex; gap: 8px; align-items: center; }
-#ui-lang-label { font-size: 12px; font-weight: bold; color: rgba(255,255,255,0.9); display: none; }
-.top-btn, .top-select { background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.4); color: #fff; padding: 6px 12px;
-    border-radius: 20px; cursor: pointer; font-size: 12px; text-decoration: none; outline: none; }
-.top-btn:hover, .top-select:hover { background: rgba(255,255,255,0.4); }
-.top-select option { background: #333; color: #fff; }
-
-.dashboard { background: var(--card-bg); padding: 18px 20px; margin: 20px auto; width: 95%; max-width: 850px;
-    border-radius: 16px; box-shadow: var(--shadow); border: 1px solid var(--border-color); }
-.controls { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; }
-.controls select, .controls button { padding: 7px 10px; border-radius: 8px; border: 1px solid var(--border-color);
-    background: var(--bg-color); color: var(--text-color); font-size: 13px; cursor: pointer; }
-.controls select { font-weight: bold; }
-.controls button.danger { color: var(--danger-color); }
-.toggle { display: flex; align-items: center; gap: 5px; font-size: 13px; cursor: pointer; user-select: none; }
-.note { text-align: center; font-size: 12px; color: var(--text-muted); margin-top: 10px; }
-.note a { color: var(--primary-color); }
-
-.totals { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 12px; font-size: 13px; font-weight: bold;
-    margin: 14px 0 0; color: var(--text-muted); }
-.total-tag { display: flex; align-items: center; gap: 6px; background: var(--bg-color); padding: 6px 12px;
-    border-radius: 8px; border: 1px solid var(--border-color); }
-.total-tag b { font-weight: 900; color: var(--success-color); font-size: 15px; }
-.progress { width: 100%; height: 10px; background: var(--border-color); border-radius: 5px; overflow: hidden; margin: 14px 0 0; }
-.progress > div { height: 100%; width: 0; background: var(--success-color); transition: width 0.4s ease; }
-
-/* 新版／舊版 分頁列（spirit.html 與 classic.html 各一份，改的時候兩邊一起改） */
-.tree-tabs { display: flex; justify-content: center; gap: 6px; margin: 16px auto 0; padding: 4px; width: max-content; max-width: 95%;
-    background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 14px; box-shadow: var(--shadow); }
-.tree-tabs a { padding: 8px 18px; border-radius: 10px; font-size: 14px; font-weight: bold; text-decoration: none; color: var(--text-muted); }
-.tree-tabs a:hover { color: var(--text-color); }
-.tree-tabs a[aria-current="page"] { background: var(--primary-color); color: #fff; }
-.tree-tabs a:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 2px; }
-
-/* 代幣圖是白色線稿。不墊底板：淺色主題直接壓成深灰（brightness），深色主題維持白色，
-   看起來就跟旁邊的字同一個調子。季蠟的橘色寫在元素上，兩種主題都一樣。載不到就退回 emoji */
-.cur { display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; flex: none;
-    width: 14px; height: 14px; margin: 0 3px 0 0; }
-.cur img { display: block; width: 100%; height: 100%; object-fit: contain; filter: brightness(0.4); }
-[data-theme="dark"] .cur img { filter: none; }
-.cur.glyph { font-size: 10px; line-height: 14px; }
-body.exporting button, body.exporting input { display: none !important; }
+body.exporting button, body.exporting input, body.exporting .sort { display: none !important; }
 body.exporting .item { transform: none !important; transition: none !important; }
 
 /* 活動篩選 */
-.events { display: none; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 14px; padding-top: 14px;
-    border-top: 1px dashed var(--border-color); }
-.events.on { display: flex; }
-.chip { font-size: 12px; padding: 5px 10px; border-radius: 14px; border: 1px solid var(--border-color);
-    background: var(--bg-color); color: var(--text-muted); cursor: pointer; user-select: none; }
-.chip.on { background: var(--success-bg); border-color: var(--success-color); color: var(--text-color); }
-.chip.all { font-weight: bold; }
+.chip { font-size: 12px; font-weight: 600; padding: 5px 11px; border-radius: 14px; border: 1px solid var(--field-border);
+    background: var(--field-bg); color: var(--text-muted); }
+.chip.on { background: var(--success-bg); border-color: var(--lit); color: var(--text-color); }
+.panel.events { gap: 6px; }
 
 /* 卡片 */
-#cards { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 18px; padding: 0 12px 40px; }
+/* 卡片左右排成一列，跟 spirit.html 一樣。safe center：放得下就置中，放不下就靠左、不會切掉第一張 */
+#cards { display: flex; flex-wrap: nowrap; justify-content: safe center; align-items: flex-start; gap: 18px; padding: 8px 15px 20px;
+    margin: 0 auto; max-width: 1800px; overflow-x: auto; overscroll-behavior-x: contain; }
+#cards::-webkit-scrollbar { height: 10px; }
+#cards::-webkit-scrollbar-thumb { background: var(--edge); border-radius: 5px; }
+/* 桌機：黏在視窗底部的代理捲軸＋拖曳空白處，說明見 spirit.html 的 #hScroll。手機直接滑 */
+#hScroll { position: sticky; bottom: 0; z-index: 30; max-width: 1800px; margin: -6px auto 0; height: 14px;
+    overflow-x: auto; overflow-y: hidden; background: var(--bg-color); }
+#hScroll > div { height: 1px; }
+#hScroll::-webkit-scrollbar { height: 10px; }
+#hScroll::-webkit-scrollbar-thumb { background: var(--edge); border-radius: 5px; }
+#hScroll[hidden] { display: none; }
+@media (hover: hover) and (pointer: fine) {
+    #cards { scrollbar-width: none; }
+    #cards::-webkit-scrollbar { display: none; }
+    #cards.can-pan .card { cursor: grab; }
+    #cards.panning, #cards.panning .card { cursor: grabbing; user-select: none; }
+}
+@media not ((hover: hover) and (pointer: fine)) { #hScroll { display: none; } }
+.card .sort { margin-bottom: 8px; }
 .card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 16px; box-shadow: var(--shadow);
-    padding: 14px 16px 12px; min-width: 200px; }
+    padding: 14px 16px 12px; min-width: 200px; flex: 0 0 auto; }
 .card h3 { margin: 0 0 4px; font-size: 15px; text-align: center; }
 .card .sub { text-align: center; font-size: 11px; color: var(--text-muted); margin-bottom: 10px; min-height: 14px; }
 .card .actions { text-align: center; margin-bottom: 8px; }
-.card .actions button { font-size: 11px; padding: 3px 9px; border-radius: 10px; border: 1px solid var(--border-color);
-    background: var(--bg-color); color: var(--text-muted); cursor: pointer; }
+.card .actions button { font-size: 11px; padding: 3px 9px; color: var(--text-muted); }
 .tree { position: relative; margin: 0 auto; }
 .tree svg { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
-.tree line { stroke: var(--edge); stroke-width: 3; stroke-linecap: round; }
+.tree line { stroke: var(--edge); stroke-width: 2; stroke-linecap: round; }
 .tree line.on { stroke: var(--edge-on); }
 .foot { margin-top: 12px; padding-top: 8px; border-top: 1px dashed var(--border-color); font-size: 12px;
     color: var(--text-muted); display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 12px; }
@@ -151,38 +85,58 @@ body.exporting .item { transform: none !important; transition: none !important; 
 
 /* 項目：尺寸由 --tw/--th 決定，絕對定位在樹上 */
 .item { position: absolute; width: var(--tw); height: var(--th); text-align: center; cursor: pointer;
-    border: 1px solid var(--border-color); border-radius: 14px; padding: 4px; background: var(--item-bg);
+    border: 1px solid var(--item-border); border-radius: 14px; padding: 4px; color: var(--tile-text);
     box-shadow: var(--item-shadow); transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s; }
-.item:hover { transform: translateY(-3px); box-shadow: var(--item-shadow-hover); z-index: 2; }
+@media (hover: hover) { .item:hover { transform: translateY(-3px); border-color: var(--primary-color); box-shadow: var(--item-shadow-hover); z-index: 2; } }
 .item:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 2px; }
-.item.unlocked { border-color: var(--success-color); background: var(--success-bg); }
+.tree line.on { stroke: #ffffff; }
+.tree line.far { opacity: 0.4; }
 .item.blocked { cursor: not-allowed; }
-/* 還不能換的只淡化圖案、底板不淡：整塊一起淡，淺色主題會變成一片灰藍，跟旁邊的深底打架 */
-.item.blocked .tint-tile > img { opacity: 0.45; }
+/* 圖示的狀態色，跟遊戲一樣：換得到＝淺藍，已換到＝白，還沒到＝淺藍壓暗（舊版樹比新版亮一階）。
+   有自己顏色的（染料、季心）不乘色。寫在頁面裡而不是 site.css：url(#…) 放外部 css 時，有的瀏覽器會找錯檔案 */
+.item > .tint-tile > img { filter: url(#mul-bffcff); }
+.item.unlocked > .tint-tile > img { filter: none; }
+/* 遊戲壓到約 22%，網頁上會看不出是什麼，所以留 42% */
+.item.blocked > .tint-tile > img { opacity: 0.42; }
+.item.blocked > .tint-tile > img[style*="tint-"] { opacity: 0.45; }
+.item > .tint-tile.on-light { background: rgba(226,225,205,0.24); border-radius: 12px; }   /* 黑色染料這類深色，墊亮一點才看得到 */
+/* 斗篷的圖檔本身是半透明的（約 42%），直接用會整件暗掉，所以另外把不透明度拉滿 */
+.item > .tint-tile > img.solid { filter: url(#mul-bffcff-solid); }
+.item.unlocked > .tint-tile > img.solid { filter: url(#mul-ffffff-solid); }
+.item:not(.unlocked):not(.blocked) > .tint-tile > img[style*="tint-"] { opacity: 0.72; }
 .item.excluded { opacity: 0.4; }
-.item > img, .item > .tint-tile { display: block; width: 50px; height: 50px; margin: 0 auto; padding: 4px; border-radius: 12px;
-    object-fit: contain; background: var(--icon-bg); border: 1px solid var(--icon-border); }
+.item > .tint-tile { display: block; width: 50px; height: 50px; margin: 0 auto; padding: 4px; }
 .tint-tile > img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .item div { font-size: 10px; margin-top: 3px; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 500; }
-.item div.cost { font-size: 9px; color: var(--text-muted); }
+.item div.cost { font-size: 9px; }
 /* 季卡角標：該季的季節項鍊，同 spirit.html；圖載不到才退成 ✦ */
-.item .pass { position: absolute; top: 0; left: 6px; width: 19px; height: 19px; z-index: 2; font-style: normal;
+.item .pass { position: absolute; top: -5px; left: -4px; width: 19px; height: 19px; z-index: 2; font-style: normal;
     display: flex; align-items: center; justify-content: center; pointer-events: none; font-size: 10px; line-height: 1; color: #fff;
     filter: drop-shadow(0 1px 1.5px rgba(0,0,0,0.45)); }
 .item .pass img { width: 150%; height: 150%; object-fit: contain; }
-.item .pass.glyph { width: 14px; height: 14px; top: 2px; left: 9px; filter: none; border-radius: 50%; background: rgba(0,0,0,0.58);
+.item .pass.glyph { width: 14px; height: 14px; top: -3px; left: -3px; filter: none; border-radius: 50%; background: rgba(0,0,0,0.58);
     box-shadow: 0 0 0 1px rgba(255,255,255,0.45), 0 0 0 2px rgba(0,0,0,0.22); }
 .item .pass.glyph::after { content: '✦'; }
-body.compact .item .pass { width: 15px; height: 15px; left: 3px; }
-body.compact .item .pass.glyph { width: 12px; height: 12px; left: 5px; font-size: 8px; }
+body.compact .item .pass { width: 15px; height: 15px; }
+body.compact .item .pass.glyph { width: 12px; height: 12px; font-size: 8px; }
 body.compact .item { padding: 3px; border-radius: 10px; }
-body.compact .item > img, body.compact .item > .tint-tile { width: 40px; height: 40px; padding: 3px; border-radius: 9px; }
+body.compact .item > .tint-tile { width: 40px; height: 40px; padding: 3px; }
 body.compact .item div.nm { display: none; }
+
+/* 更新紀錄，樣子同 spirit.html */
+.changelog { flex: 1 0 100%; font-size: 13px; }
+.changelog summary { cursor: pointer; }
+#changelog-list { max-height: 320px; overflow-y: auto; margin-top: 8px; }
+.version-item { border-left: 3px solid var(--lit); padding: 4px 0 4px 12px; margin-bottom: 10px; }
+.version-tag { font-weight: bold; }
+.version-date { margin-left: 10px; font-size: 11px; color: var(--text-muted); }
+.version-content { margin: 4px 0 0; padding-left: 18px; font-size: 12.5px; color: var(--text-muted); }
 
 .empty { text-align: center; color: var(--text-muted); padding: 40px 20px; }
 #toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 1001; display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
 .toast { background: rgba(30,30,40,0.92); color: #fff; padding: 10px 16px; border-radius: 10px; font-size: 13px; animation: fade 2.6s forwards; }
 @keyframes fade { 0%{opacity:0;transform:translateY(8px)} 10%{opacity:1;transform:none} 80%{opacity:1} 100%{opacity:0} }
+.seasonbg.has-bg .scene .item { background: none; }   /* 舊版樹沒有格子 */
 </style>
 </head>
 <body>
@@ -190,7 +144,7 @@ body.compact .item div.nm { display: none; }
 <header>
     <div class="top-left-controls">
         <span id="ui-lang-label">語言</span>
-        <select id="langSelect" class="top-select" onchange="changeLang()">
+        <select id="langSelect" class="top-select" onchange="changeLang()" aria-label="Language">
             <option value="zh-hant">繁體中文</option>
             <option value="zh">简体中文</option>
             <option value="en">English</option>
@@ -198,8 +152,8 @@ body.compact .item div.nm { display: none; }
     </div>
     <div class="header-title" id="ui-title">舊版兌換樹</div>
     <div class="top-controls">
-        <button class="top-btn" onclick="toggleTheme()">🌓 Theme</button>
-        <a href="index.html" class="top-btn">🏠 Home</a>
+        <button class="top-btn" onclick="toggleTheme()" aria-label="Theme">🌓<span class="lbl"> Theme</span></button>
+        <a href="index.html" class="top-btn" aria-label="Home">🏠<span class="lbl"> Home</span></a>
     </div>
 </header>
 
@@ -209,29 +163,54 @@ body.compact .item div.nm { display: none; }
 </nav>
 
 <div class="dashboard">
-    <div class="controls">
-        <select id="profileSelect" onchange="switchProfile()" aria-label="profile"></select>
+    <div class="toolbar">
         <select id="groupSelect" onchange="switchGroup()" aria-label="group"></select>
+        <select id="sortSelect" onchange="switchSort()" aria-label="sort"></select>
+        <button class="panel-btn" id="ui-events" aria-expanded="false" aria-controls="events" onclick="togglePanel('events')" hidden></button>
+        <button class="panel-btn" id="ui-settings" aria-expanded="false" aria-controls="panelSettings" onclick="togglePanel('panelSettings')">⚙️ 設定</button>
+        <button class="panel-btn" id="ui-more" aria-expanded="false" aria-controls="panelMore" onclick="togglePanel('panelMore')">⋯ 更多</button>
+    </div>
+    <div class="panel events" id="events" hidden></div>
+    <div class="panel" id="panelSettings" hidden>
         <select id="modeSelect" onchange="switchMode()" aria-label="mode">
             <option value="seq" id="ui-mode-seq">從頭開始</option>
             <option value="free" id="ui-mode-free">全開放</option>
         </select>
         <label class="toggle"><input type="checkbox" id="passToggle" onchange="togglePass()"><span id="ui-pass">不計季卡項目</span></label>
         <label class="toggle"><input type="checkbox" id="compactToggle" onchange="toggleCompact()"><span id="ui-compact">緊湊模式</span></label>
-        <button onclick="exportImage()" id="ui-img">🖼️ 匯出圖片</button>
-        <button class="danger" onclick="resetGroup()" id="ui-reset">重置這一組</button>
+        <label class="toggle"><input type="checkbox" data-view="seasonbg"><span id="ui-seasonbg">季節背景</span></label>
+        <label class="bg-size"><span id="ui-bgsize">背景大小</span><input type="range" id="bgSize" min="30" max="200" step="5"></label>
+        <label class="toggle"><input type="checkbox" data-view="notext"><span id="ui-notext">只留圖示與價格</span></label>
+        <label class="toggle"><input type="checkbox" data-view="hideprice"><span id="ui-hideprice">換到的不顯示價格</span></label>
+        <div class="note" id="ui-mode-tip"></div>
     </div>
-    <div class="events" id="events"></div>
+    <div class="panel" id="panelMore" hidden>
+        <select id="profileSelect" onchange="switchProfile()" aria-label="profile"></select>
+        <button onclick="exportImage()" id="ui-img">🖼️ 匯出圖片</button>
+        <button class="btn-reset" onclick="resetGroup()" id="ui-reset">重置這一組</button>
+        <div class="note" id="ui-note"></div>
+        <hr>
+        <details class="changelog">
+            <summary id="ui-changelog">📝 更新紀錄</summary>
+            <div id="changelog-list"></div>
+        </details>
+    </div>
     <div class="totals" id="totals"></div>
     <div class="progress"><div id="progressBar"></div></div>
-    <div class="note" id="ui-note"></div>
 </div>
 
-<svg id="tintDefs" width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true"></svg>
+<svg id="tintDefs" width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
+    <!-- 乘色：白色線稿乘上遊戲的狀態色，圖上原本的細節（粉紅的部分）會跟著變。色碼寫在 id 裡，export-image.js 會讀 -->
+    <filter id="mul-ffffff-solid" color-interpolation-filters="sRGB"><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 2.4 0"/></filter>
+    <filter id="mul-bffcff" color-interpolation-filters="sRGB"><feColorMatrix values=".749 0 0 0 0  0 .988 0 0 0  0 0 1 0 0  0 0 0 1 0"/></filter>
+    <filter id="mul-bffcff-solid" color-interpolation-filters="sRGB"><feColorMatrix values=".749 0 0 0 0  0 .988 0 0 0  0 0 1 0 0  0 0 0 2.4 0"/></filter>
+</svg>
 <div id="cards"></div>
+<div id="hScroll" hidden aria-hidden="true"><div></div></div>
 <div id="toast"></div>
 
 <script src="export-image.js"></script>
+<script src="tree-sort.js"></script>
 <script>
 'use strict';
 /* 舊版兌換樹（普通樹）。資料來自 build_classic.py 的 classic.*.json。
@@ -242,28 +221,31 @@ body.compact .item div.nm { display: none; }
      - 遊戲把某隻改成分層樹後，那隻移到 spirit.html，已勾的項目照樣是勾的 */
 
 const uiDict = {
-    'zh-hant': { lang: '語言', title: '舊版兌換樹', imgAll: '🖼️ 匯出圖片', imgWait: '圖片產生中…', imgMissing: '有 {n} 張圖示載不到，圖片裡會是空的', imgFail: '匯出圖片失敗', tabNew: '新版兌換樹', tabOld: '舊版兌換樹', pass: '不計季卡項目', compact: '緊湊模式',
+    'zh-hant': { lang: '語言', title: '舊版兌換樹', changelog: '📝 更新紀錄', seasonBg: '季節背景', bgSize: '背景大小', noText: '只留圖示與價格', hidePrice: '換到的不顯示價格', settings: '⚙️ 設定', more: '⋯ 更多', events: '🎪 活動', evCurN: '活動貨幣 {n} 種', imgAll: '🖼️ 匯出圖片', imgWait: '圖片產生中…', imgMissing: '有 {n} 張圖示載不到，圖片裡會是空的', imgFail: '匯出圖片失敗', tabNew: '新版兌換樹', tabOld: '舊版兌換樹', pass: '不計季卡項目', compact: '緊湊模式',
         reset: '重置這一組', resetSpirit: '重置', resetAsk: '確定要清掉這一組的勾選？', resetSpiritAsk: '確定要清掉這隻先祖的勾選？',
         total: '總需', spent: '已花', left: '還需', items: '項目', allEvents: '全部活動', noEvents: '全部隱藏',
         needParent: '要先換下面那一格', note: '進度與「新版兌換樹」共用同一個方案；方案的新增、刪除與匯出請到新版兌換樹。',
         loadFail: '資料載入失敗，請稍後重新整理。', empty: '這一組目前沒有要顯示的先祖。', saveFail: '⚠️ 進度存不進去（瀏覽器儲存空間已滿或被封鎖）',
         evCur: '活動貨幣', passMark: '季卡限定',
+        sort: '排序：', sorts: { game: '遊戲資料順序', short: '短 → 長', long: '長 → 短', month: '活動月份', custom: '自訂' }, moveL: '往左移', moveR: '往右移', moveDrag: '按住左右拖曳',
         modeSeq: '從頭開始', modeFree: '全開放',
         modeTip: '從頭開始：要先換下面那一格才能勾，跟遊戲一樣。全開放：任何一格都能直接勾，適合以前已經拿到部分物品的情況。' },
-    'zh': { lang: '语言', title: '旧版兑换树', imgAll: '🖼️ 导出图片', imgWait: '图片生成中…', imgMissing: '有 {n} 张图标加载不到，图片里会是空的', imgFail: '导出图片失败', tabNew: '新版兑换树', tabOld: '旧版兑换树', pass: '不计季卡项目', compact: '紧凑模式',
+    'zh': { lang: '语言', title: '旧版兑换树', changelog: '📝 更新记录', seasonBg: '季节背景', bgSize: '背景大小', noText: '只留图标与价格', hidePrice: '换到的不显示价格', settings: '⚙️ 设置', more: '⋯ 更多', events: '🎪 活动', evCurN: '活动货币 {n} 种', imgAll: '🖼️ 导出图片', imgWait: '图片生成中…', imgMissing: '有 {n} 张图标加载不到，图片里会是空的', imgFail: '导出图片失败', tabNew: '新版兑换树', tabOld: '旧版兑换树', pass: '不计季卡项目', compact: '紧凑模式',
         reset: '重置这一组', resetSpirit: '重置', resetAsk: '确定要清掉这一组的勾选？', resetSpiritAsk: '确定要清掉这只先祖的勾选？',
         total: '总需', spent: '已花', left: '还需', items: '项目', allEvents: '全部活动', noEvents: '全部隐藏',
         needParent: '要先换下面那一格', note: '进度与“新版兑换树”共用同一个方案；方案的新增、删除与导出请到新版兑换树。',
         loadFail: '数据载入失败，请稍后刷新。', empty: '这一组目前没有要显示的先祖。', saveFail: '⚠️ 进度存不进去（浏览器存储空间已满或被阻止）',
         evCur: '活动货币', passMark: '季卡限定',
+        sort: '排序：', sorts: { game: '游戏资料顺序', short: '短 → 长', long: '长 → 短', month: '活动月份', custom: '自定义' }, moveL: '往左移', moveR: '往右移', moveDrag: '按住左右拖动',
         modeSeq: '从头开始', modeFree: '全开放',
         modeTip: '从头开始：要先换下面那一格才能勾，跟游戏一样。全开放：任何一格都能直接勾，适合以前已经拿到部分物品的情况。' },
-    'en': { lang: 'Lang', title: 'Classic Spirit Trees', imgAll: '🖼️ Save image', imgWait: 'Creating image...', imgMissing: '{n} icons could not be loaded and are left blank', imgFail: 'Could not create the image', tabNew: 'New Trees', tabOld: 'Classic Trees', pass: 'Exclude pass items', compact: 'Compact',
+    'en': { lang: 'Lang', title: 'Classic Spirit Trees', changelog: '📝 Changelog', seasonBg: 'Season background', bgSize: 'Background size', noText: 'Icons and prices only', hidePrice: 'Hide prices of owned items', settings: '⚙️ Settings', more: '⋯ More', events: '🎪 Events', evCurN: '{n} event currencies', imgAll: '🖼️ Save image', imgWait: 'Creating image...', imgMissing: '{n} icons could not be loaded and are left blank', imgFail: 'Could not create the image', tabNew: 'New Trees', tabOld: 'Classic Trees', pass: 'Exclude pass items', compact: 'Compact',
         reset: 'Reset group', resetSpirit: 'Reset', resetAsk: 'Clear all checks in this group?', resetSpiritAsk: 'Clear all checks for this spirit?',
         total: 'Total', spent: 'Spent', left: 'Left', items: 'Items', allEvents: 'All events', noEvents: 'Hide all',
         needParent: 'Unlock the node below first', note: 'Progress is shared with New Trees; add, delete or export profiles there.',
         loadFail: 'Could not load data. Please refresh later.', empty: 'Nothing to show in this group.', saveFail: '⚠️ Could not save progress (storage full or blocked)',
         evCur: 'Event Currency', passMark: 'Season Pass',
+        sort: 'Sort: ', sorts: { game: 'Game data order', short: 'Short → long', long: 'Long → short', month: 'Event month', custom: 'Custom' }, moveL: 'Move left', moveR: 'Move right', moveDrag: 'Hold and drag sideways',
         modeSeq: 'From scratch', modeFree: 'Open all',
         modeTip: 'From scratch: a node can only be checked after the one below it, like in the game. Open all: check any node directly, for items you already own.' },
 };
@@ -291,7 +273,7 @@ function curLabel(code) {
 }
 /* 代幣圖。網址在 images 的 cur.<ctyp>，季蠟與季心另有各季自己的 cur.<ctyp>.season_NN。
    季蠟染橘色，跟遊戲一樣，也才分得出白色的一般蠟燭。 */
-const CUR_TINT = { season_candle: '#ff8c1a', season_heart: '#ff8c1a' };
+const CUR_TINT = { season_candle: '#e09028', season_heart: '#e09028' };
 const curEmoji = code => (CURRENCIES[code] || {}).icon || '🎟️';
 function curImg(code, group) {
     const w = document.createElement('span');
@@ -309,6 +291,77 @@ function curImg(code, group) {
     return w;
 }
 function curRank(code) { const i = CUR_ORDER.indexOf(code); return i < 0 ? 99 : i; }
+
+/* 更新紀錄。改版時加在最前面，三語都要寫 */
+const versionData = [
+    { ver: 'v1.1.0', date: '2026-12-31', changes: {
+        'zh-hant': [
+            "先祖改成左右排成一列，電腦可以拖曳，手機直接滑",
+            "新增排序：遊戲資料順序、樹的長短、活動月份，或自己拖曳排列",
+            "活動先祖標出大約在幾月",
+            "圖示與連線照遊戲的顏色標示狀態：換到是白、換得到是淺藍、還沒到會壓暗",
+            "選到有圖的季節時，畫面中央會放上那一季的圖（可在「設定」調大小或關閉），匯出的圖片也會帶上",
+            "新增「只留圖示與價格」與「換到的不顯示價格」兩個顯示選項",
+            "控制區重新整理：常用的留在上面，其餘收進「設定」「更多」「活動」；數字統一改成「還需」",
+            "預設改為深色主題；淺色主題下，兌換樹維持遊戲的深色畫面",
+            "手機預設開啟緊湊模式",
+        ],
+        'zh': [
+            "先祖改成左右排成一列，电脑可以拖动，手机直接滑",
+            "新增排序：游戏资料顺序、树的长短、活动月份，或自己拖动排列",
+            "活动先祖标出大约在几月",
+            "图标与连线照游戏的颜色标示状态：换到是白、换得到是浅蓝、还没到会压暗",
+            "选到有图的季节时，画面中央会放上那一季的图（可在“设置”调大小或关闭），导出的图片也会带上",
+            "新增“只留图标与价格”与“换到的不显示价格”两个显示选项",
+            "控制区重新整理：常用的留在上面，其余收进“设置”“更多”“活动”；数字统一改成“还需”",
+            "默认改为深色主题；浅色主题下，兑换树维持游戏的深色画面",
+            "手机默认开启紧凑模式",
+        ],
+        'en': [
+            "Spirits now sit in one row: drag on desktop, swipe on phones",
+            "Sorting: game data order, tree length, event month, or drag cards into your own order",
+            "Event spirits show their usual month",
+            "Icons and links use the in-game colours: white for owned, light blue for available, dimmed for not yet reachable",
+            "Seasons with artwork now show it behind the trees and in saved images (resize it or turn it off in Settings)",
+            "Two new display options: icons and prices only, and hide prices of owned items",
+            "Tidier controls: everyday ones stay on top, the rest are under Settings, More and Events; totals now show what is left to spend",
+            "Dark theme is now the default; in the light theme the trees keep the dark in-game look",
+            "Compact mode is on by default on phones",
+        ],
+    } },
+    { ver: 'v1.0.0', date: '2026-12-31', changes: {
+        'zh-hant': [
+            "首次發布：過往季節先祖與活動先祖的整棵兌換樹，依照遊戲內的分支排列",
+            "兩種勾選模式：「從頭開始」要先換到前一格，「全開放」可以直接勾",
+            "進度與新版兌換樹共用；先祖改成新版後，已勾的項目會跟著保留",
+            "可以選擇要顯示哪些活動，也可以不計季卡項目",
+            "整組或單隻先祖匯出成圖片",
+        ],
+        'zh': [
+            "首次发布：过往季节先祖与活动先祖的整棵兑换树，依照游戏内的分支排列",
+            "两种勾选模式：“从头开始”要先换到前一格，“全开放”可以直接勾",
+            "进度与新版兑换树共用；先祖改成新版后，已勾的项目会跟着保留",
+            "可以选择要显示哪些活动，也可以不计季卡项目",
+            "整组或单只先祖导出成图片",
+        ],
+        'en': [
+            "Initial release: full trees of past-season and event spirits, branching the way the game shows them",
+            "Two checking modes: From scratch needs the previous node first, Open all lets you check any node",
+            "Progress is shared with New Spirit Trees, and your ticks stay when a spirit moves to the new layout",
+            "Choose which events to show, and leave out Season Pass items",
+            "Save the whole group or a single spirit as an image",
+        ],
+    } },
+];
+function renderChangelog() {
+    const el = (tag, cls, text) => { const e = document.createElement(tag); e.className = cls; if (text) e.textContent = text; return e; };
+    document.getElementById('changelog-list').replaceChildren(...versionData.map(v => {
+        const item = el('div', 'version-item'), ul = el('ul', 'version-content');
+        v.changes[currentLang].forEach(t => ul.appendChild(el('li', '', t)));
+        item.append(el('span', 'version-tag', v.ver), el('span', 'version-date', v.date), ul);
+        return item;
+    }));
+}
 
 let currentLang = localStorage.getItem('sky_tool_lang') || 'zh-hant';
 if (!uiDict[currentLang]) currentLang = 'zh-hant';
@@ -382,11 +435,12 @@ function tintFilter(color) {
     tintCache.set(color, `url(#${id})`);
     return `url(#${id})`;
 }
+const isDark = c => { const n = parseInt(String(c).trim().replace('#', ''), 16); return (n >> 16 & 255) * 0.3 + (n >> 8 & 255) * 0.59 + (n & 255) * 0.11 < 70; };
 function applyTint(img, tn) {
     const f = tn && tintFilter(tn);
     if (f) img.style.filter = f;
     const tile = document.createElement('span');
-    tile.className = 'tint-tile';
+    tile.className = 'tint-tile' + (f && isDark(tn) ? ' on-light' : '');
     tile.appendChild(img);
     return tile;
 }
@@ -423,9 +477,9 @@ function takeGroupParam() {
 }
 async function init() {
     const wanted = takeGroupParam();
-    if ((localStorage.getItem('sky_tool_theme') || 'light') === 'dark')
-        document.documentElement.setAttribute('data-theme', 'dark');
-    const compact = localStorage.getItem('sky_tool_compact') === '1';
+    // 跟 spirit.html 一樣：沒設定過的話，手機預設開、電腦預設關
+    const cp = localStorage.getItem('sky_tool_compact');
+    const compact = cp === null ? window.innerWidth < 700 : cp === '1';
     document.body.classList.toggle('compact', compact);
     document.getElementById('compactToggle').checked = compact;
     document.getElementById('passToggle').checked = excludePass;
@@ -441,7 +495,10 @@ async function init() {
         ]);
         delete d._meta;
         classicData = d; i18nData = i; imageData = im;
-        if (wanted && Object.hasOwn(d, wanted)) currentGroup = wanted;   // 舊版沒有這一組就照平常開
+        if (wanted && Object.hasOwn(d, wanted)) {                        // 舊版沒有這一組就照平常開
+            currentGroup = wanted;
+            try { localStorage.setItem('classic_group', wanted); } catch (_) {}   // 重新整理後留在同一組
+        }
     } catch (e) {
         console.error('[load]', e);
         document.getElementById('cards').innerHTML = '';
@@ -487,14 +544,84 @@ function itemsOf(code, s) {
 }
 const counts = it => !(excludePass && it.pass);
 
+/* ══════════ 排序 ══════════
+   game    log 裡的順序        short / long  樹的高度（同高再比項目數）
+   month   活動月份（只有活動先祖）          custom        自己排，每一組各記一份
+   季節和活動各記一個選擇；活動預設照月份。 */
+const isEvents = () => currentGroup === 'events';
+const SORTS = () => isEvents() ? ['month', 'game', 'short', 'long', 'custom'] : ['game', 'short', 'long', 'custom'];
+const sortKey = () => isEvents() ? 'classic_sort_events' : 'classic_sort';
+function sortMode() {
+    const v = localStorage.getItem(sortKey());
+    return SORTS().includes(v) ? v : SORTS()[0];
+}
+/* 各活動最近一次的開始日（月*100+日）。遊戲資料沒有日期，這份是人工整理的（出處：Sky Fandom wiki，
+   2026-12-31 查）。每年會前後移動幾週，所以畫面只標月份；改期或有新活動時改這裡。
+   沒註明的是 2026 年；music 與 fireworks 最近一次是 2023 年。 */
+const EVENT_START = {
+    global_competition: 130, global_daysoflove: 206, global_daysoffortune: 213, global_nature: 410,
+    global_treasure: 508, global_rainbow: 529, global_skyfest: 703, global_music: 703 /* 2023 */,
+    global_summer: 731, global_camping: 828, global_moonlight: 919, global_halloween: 1023,
+    global_fashion: 1127, global_fireworks: 1127 /* 2023 */, global_feast: 1218,
+};
+const eventStart = evn => EVENT_START[String(evn || '').replace(/_20\d\d$/, '')] || 9999;   // global_nature_2026 -> global_nature
+function monthLabel(evn) {
+    const m = Math.floor(eventStart(evn) / 100);
+    if (m > 12) return '';
+    return currentLang === 'en' ? ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m - 1] : `${m} 月`;
+}
+const customOrder = TreeSort.store('classic_order');
+function sortSpirits(list, mode = sortMode()) {
+    const size = s => s.box.y1 * 1000 + s.items.length;
+    if (mode === 'short') return list.sort((a, b) => size(a[1]) - size(b[1]));
+    if (mode === 'long') return list.sort((a, b) => size(b[1]) - size(a[1]));
+    if (mode === 'month') return list.sort((a, b) => eventStart(a[1].evn) - eventStart(b[1].evn));
+    if (mode === 'custom') {
+        const at = new Map(TreeSort.apply(list.map(([c]) => c), customOrder.get(currentGroup)).map((c, i) => [c, i]));
+        return list.sort((a, b) => at.get(a[0]) - at.get(b[0]));
+    }
+    return list;
+}
+function saveOrder(codes) {
+    // 目前隱藏的活動留在原本的位置，只把看得到的那些換成新順序
+    const all = sortSpirits(Object.entries(classicData[currentGroup].spirits), 'custom').map(([c]) => c);
+    const shown = new Set(codes), next = [...codes];
+    if (!customOrder.set(currentGroup, all.map(c => shown.has(c) ? next.shift() : c))) showToast(uiDict[currentLang].saveFail);
+}
+function fillSorts() {
+    const t = uiDict[currentLang], sel = document.getElementById('sortSelect');
+    sel.textContent = '';
+    SORTS().forEach(m => {
+        const o = document.createElement('option');
+        o.value = m;
+        o.textContent = `${t.sort}${t.sorts[m]}`;
+        sel.appendChild(o);
+    });
+    sel.value = sortMode();
+    sel.style.display = Object.keys((classicData[currentGroup] || { spirits: {} }).spirits).length > 1 ? '' : 'none';
+}
+function switchSort() {
+    const v = document.getElementById('sortSelect').value;
+    // 第一次用自訂：從現在看到的順序開始排
+    if (v === 'custom' && !customOrder.get(currentGroup))
+        customOrder.set(currentGroup, sortSpirits(Object.entries(classicData[currentGroup].spirits)).map(([c]) => c));
+    try { localStorage.setItem(sortKey(), v); } catch (_) {}
+    document.getElementById('cards').scrollLeft = 0;
+    render();
+}
 /* --- 畫面 --- */
+let lastGroup = null;
 function render() {
     animated.length = 0;
     document.getElementById('tab-new').href = `spirit.html?g=${encodeURIComponent(currentGroup)}`;
+    setSeasonBg(currentGroup);
     renderEvents();
+    fillSorts();
     const box = document.getElementById('cards');
+    const keepLeft = lastGroup === currentGroup ? box.scrollLeft : 0;      // 重畫會清掉捲動位置，同一組要還原
+    lastGroup = currentGroup;
     box.textContent = '';
-    const list = visibleSpirits();
+    const list = sortSpirits(visibleSpirits());
     curOwners = new Map();
     list.forEach(([code, s]) => s.items.forEach(it => {
         if (CURRENCIES[it.ctyp]) return;
@@ -517,26 +644,44 @@ function render() {
             nAll++;
             if (it.unlocked) { spent[it.ctyp] = (spent[it.ctyp] || 0) + it.cst; nOn++; }
         });
-        box.appendChild(renderCard(code, s, its));
+        const card = renderCard(code, s, its);
+        card.dataset.code = code;
+        box.appendChild(card);
     });
+    if (sortMode() === 'custom') {
+        const t = uiDict[currentLang];
+        TreeSort.attach({ box, labels: { l: t.moveL, r: t.moveR, drag: t.moveDrag }, onChange: saveOrder,
+            place: (card, row) => card.querySelector('.actions').before(row) });
+    }
+    box.scrollLeft = keepLeft;
     renderTotals(total, spent);
     document.getElementById('progressBar').style.width = nAll ? `${(nOn / nAll * 100).toFixed(1)}%` : '0';
 }
 
+let showEventCur = false;      // 活動貨幣一個活動一種，平常收成一顆按鈕；各張卡片底部本來就有
 function renderTotals(total, spent) {
     const t = uiDict[currentLang], row = document.getElementById('totals');
     row.textContent = '';
-    Object.keys(total).sort((a, b) => curRank(a) - curRank(b) || a.localeCompare(b)).forEach(c => {
+    const codes = Object.keys(total).sort((a, b) => curRank(a) - curRank(b) || a.localeCompare(b));
+    const ev = codes.filter(c => !CURRENCIES[c]), fold = ev.length > 2;
+    if (codes.length) row.append(t.left);
+    codes.filter(c => !(fold && !showEventCur && !CURRENCIES[c])).forEach(c => {
         const tag = document.createElement('div');
         tag.className = 'total-tag';
-        const left = total[c] - (spent[c] || 0);
         tag.title = `${t.total} ${total[c]} / ${t.spent} ${spent[c] || 0}`;
-        tag.append(curImg(c, currentGroup), `${curLabel(c)} ${t.left}`);
         const b = document.createElement('b');
-        b.textContent = left;
-        tag.append(b, ` / ${total[c]}`);
+        b.textContent = total[c] - (spent[c] || 0);
+        tag.append(curImg(c, currentGroup), curLabel(c), b, `/ ${total[c]}`);
         row.appendChild(tag);
     });
+    if (fold) {
+        const b = document.createElement('button');
+        b.className = 'total-tag';
+        b.textContent = `${t.evCurN.replace('{n}', ev.length)} ${showEventCur ? '▴' : '▾'}`;
+        b.setAttribute('aria-expanded', showEventCur);
+        b.onclick = () => { showEventCur = !showEventCur; renderTotals(total, spent); };
+        row.appendChild(b);
+    }
 }
 
 /* 活動篩選：一個活動一顆，名稱用該活動的先祖名（遊戲字串裡沒有活動本身的名字） */
@@ -550,11 +695,12 @@ function renderEvents() {
         if (!byEv.has(s.evn)) byEv.set(s.evn, []);
         byEv.get(s.evn).push(code);
     });
-    wrap.classList.toggle('on', byEv.size > 0);
-    if (!byEv.size) return;
-    const t = uiDict[currentLang];
+    const t = uiDict[currentLang], btn = document.getElementById('ui-events');
+    btn.hidden = !byEv.size;
+    if (!byEv.size) { wrap.hidden = true; btn.setAttribute('aria-expanded', 'false'); return; }
+    btn.textContent = `${t.events} ${[...byEv.keys()].filter(e => !hiddenEvents.has(e)).length}/${byEv.size}`;
     const allOn = [...byEv.keys()].every(e => !hiddenEvents.has(e));
-    const all = document.createElement('span');
+    const all = document.createElement('button');
     all.className = 'chip all' + (allOn ? ' on' : '');
     all.textContent = allOn ? t.noEvents : t.allEvents;
     all.onclick = () => {
@@ -562,8 +708,9 @@ function renderEvents() {
         saveHiddenEvents(); render();
     };
     wrap.appendChild(all);
-    [...byEv.entries()].sort((a, b) => a[0].localeCompare(b[0])).forEach(([ev, codes]) => {
-        const c = document.createElement('span');
+    [...byEv.entries()].sort((a, b) => eventStart(a[0]) - eventStart(b[0])).forEach(([ev, codes]) => {
+        const c = document.createElement('button');
+        c.setAttribute('aria-pressed', !hiddenEvents.has(ev));
         c.className = 'chip' + (hiddenEvents.has(ev) ? '' : ' on');
         c.textContent = codes.map(spiritName).join('・');
         c.title = ev;
@@ -591,12 +738,12 @@ function renderCard(code, s, its) {
     const W = (x1 - x0) * UX + TW, H = y1 * UY + TH;
 
     const card = document.createElement('div');
-    card.className = 'card';
+    card.className = 'card scene';
     const h = document.createElement('h3');
     h.textContent = spiritName(code);
     const sub = document.createElement('div');
     sub.className = 'sub';
-    sub.textContent = code;
+    sub.textContent = [s.evn && monthLabel(s.evn), code].filter(Boolean).join(' · ');
     const acts = document.createElement('div');
     acts.className = 'actions';
     const rb = document.createElement('button');
@@ -627,16 +774,20 @@ function renderCard(code, s, its) {
         if (it.p < 0) return;
         const a = pos[i], b = pos[it.p];
         const ln = document.createElementNS(NS, 'line');
-        ln.setAttribute('x1', a.left + TW / 2); ln.setAttribute('y1', a.top + TH / 2);
-        ln.setAttribute('x2', b.left + TW / 2); ln.setAttribute('y2', b.top + TH / 2);
+        // 格子沒有底色（背景要透得過來），所以連線直接只畫兩格之間的那一段，不靠格子蓋住
+        const dx = b.left - a.left, dy = b.top - a.top, cx = a.left + TW / 2, cy = a.top + TH / 2;
+        const cut = Math.min(TW / 2 / Math.abs(dx), TH / 2 / Math.abs(dy));       // 走多少比例會碰到格子邊緣；dx 為 0 時是 Infinity
+        ln.setAttribute('x1', cx + dx * cut); ln.setAttribute('y1', cy + dy * cut);
+        ln.setAttribute('x2', cx + dx * (1 - cut)); ln.setAttribute('y2', cy + dy * (1 - cut));
         if (it.unlocked && its[it.p].unlocked) ln.setAttribute('class', 'on');
+        else if (!its[it.p].unlocked) ln.setAttribute('class', 'far');        // 下面那格都還沒換到
         svg.appendChild(ln);
     });
     tree.appendChild(svg);
     its.forEach((it, i) => tree.appendChild(itemDiv(it, i, its, pos[i])));
     card.appendChild(tree);
 
-    // 卡片底部：這隻的花費（已花 / 總共），照幣別分
+    // 卡片底部：這隻還需要多少（還需 / 總共），照幣別分
     const foot = document.createElement('div');
     foot.className = 'foot';
     const tot = {}, sp = {};
@@ -645,11 +796,12 @@ function renderCard(code, s, its) {
         tot[it.ctyp] = (tot[it.ctyp] || 0) + it.cst;
         if (it.unlocked) sp[it.ctyp] = (sp[it.ctyp] || 0) + it.cst;
     });
+    if (Object.keys(tot).length) foot.append(t.left);
     Object.keys(tot).sort((a, b) => curRank(a) - curRank(b)).forEach(c => {
         const span = document.createElement('span');
         span.title = curLabel(c);
         const b = document.createElement('b');
-        b.textContent = sp[c] || 0;
+        b.textContent = tot[c] - (sp[c] || 0);
         span.append(curImg(c, currentGroup), b, ` / ${tot[c]}`);
         foot.appendChild(span);
     });
@@ -682,6 +834,7 @@ function itemDiv(it, i, its, p) {
     const im = imageOf(it.src, it.k);
     img.src = firstFrame(im) || PLACEHOLDER;
     img.onerror = () => { img.src = PLACEHOLDER; };
+    if (it.k === 'outfit_wing') img.classList.add('solid');
     div.appendChild(applyTint(img, it.tn));
     if (Array.isArray(im) && im.length > 1) registerAnimation(img, im);
 
@@ -689,7 +842,7 @@ function itemDiv(it, i, its, p) {
     nm.className = 'nm';
     nm.textContent = itemName(it.k);
     const cost = document.createElement('div');
-    cost.className = 'cost';
+    cost.className = 'cost price';
     cost.append(curImg(it.ctyp, currentGroup), `${it.cst}`);
     div.append(nm, cost);
     div.title = `${itemName(it.k)}\n${curLabel(it.ctyp)}: ${it.cst}${it.pass ? `\n${t.passMark}` : ''}`;
@@ -775,16 +928,12 @@ function togglePass() {
     try { localStorage.setItem('classic_exclude_pass', excludePass ? '1' : '0'); } catch (_) {}
     render();
 }
+function onViewChange() { render(); }        // site.js 的顯示選項，格子尺寸會變
 function toggleCompact() {
     const on = document.getElementById('compactToggle').checked;
     document.body.classList.toggle('compact', on);
     try { localStorage.setItem('sky_tool_compact', on ? '1' : '0'); } catch (_) {}
     render();
-}
-function toggleTheme() {
-    const dark = document.documentElement.getAttribute('data-theme') === 'dark';
-    document.documentElement.setAttribute('data-theme', dark ? 'light' : 'dark');
-    try { localStorage.setItem('sky_tool_theme', dark ? 'light' : 'dark'); } catch (_) {}
 }
 function changeLang() {
     currentLang = document.getElementById('langSelect').value;
@@ -799,16 +948,30 @@ function updateUIText() {
     document.getElementById('ui-title').textContent = t.title;
     document.getElementById('tab-new').textContent = t.tabNew;
     document.getElementById('tab-old').textContent = t.tabOld;
+    document.getElementById('ui-settings').textContent = t.settings;
+    updateMoreLabel();
     document.getElementById('ui-pass').textContent = t.pass;
     document.getElementById('ui-compact').textContent = t.compact;
+    document.getElementById('ui-seasonbg').textContent = t.seasonBg;
+    document.getElementById('ui-bgsize').textContent = t.bgSize;
+    document.getElementById('ui-notext').textContent = t.noText;
+    document.getElementById('ui-hideprice').textContent = t.hidePrice;
     document.getElementById('ui-reset').textContent = t.reset;
     document.getElementById('ui-img').textContent = t.imgAll;
     document.getElementById('ui-mode-seq').textContent = t.modeSeq;
     document.getElementById('ui-mode-free').textContent = t.modeFree;
-    document.getElementById('modeSelect').title = t.modeTip;
+    document.getElementById('ui-mode-tip').textContent = t.modeTip;
     document.getElementById('ui-note').textContent = t.note;
+    document.getElementById('ui-changelog').textContent = t.changelog;
+    renderChangelog();
+}
+/* 有好幾個方案時，把目前的方案名寫在「更多」上，收起來也看得到 */
+function updateMoreLabel() {
+    const p = spiritProfiles.find(p => p.id === currentProfileId);
+    document.getElementById('ui-more').textContent = uiDict[currentLang].more + (spiritProfiles.length > 1 && p ? ` · ${p.name}` : '');
 }
 function updateProfileDropdown() {
+    updateMoreLabel();
     const sel = document.getElementById('profileSelect');
     sel.textContent = '';
     spiritProfiles.forEach(p => {
@@ -821,11 +984,99 @@ function updateProfileDropdown() {
 }
 function switchProfile() {
     currentProfileId = document.getElementById('profileSelect').value;
+    updateMoreLabel();
     try { localStorage.setItem('currentSpiritProfileId', currentProfileId); } catch (_) {}
     render();
 }
 
+/* 桌機的左右捲動：跟 spirit.html 的 initHScroll 同一份，只差容器 id，改的時候兩邊一起改 */
+function initHScroll() {
+    const cont = document.getElementById('cards');
+    const bar = document.getElementById('hScroll');
+    if (!cont || !bar) return;
+    const inner = bar.firstElementChild;
+    let echoBar = null, echoCont = null;
+
+    // 代理捲軸的「可捲寬度比例」必須跟容器一樣，兩邊的 scrollLeft 才能一比一對應
+    const measure = () => {
+        const overflow = cont.scrollWidth - cont.clientWidth > 1;
+        bar.hidden = !overflow;
+        cont.classList.toggle('can-pan', overflow);
+        if (!overflow) return;
+        bar.style.width = cont.offsetWidth + 'px';
+        // 讓兩邊的「最大可捲距離」完全相等：scrollWidth - clientWidth
+        inner.style.width = (cont.scrollWidth - cont.clientWidth + bar.clientWidth) + 'px';
+        if (Math.abs(bar.scrollLeft - cont.scrollLeft) > 1) { echoBar = cont.scrollLeft; bar.scrollLeft = cont.scrollLeft; }
+    };
+    let pending = false;
+    const schedule = () => {
+        if (pending) return;
+        pending = true;
+        requestAnimationFrame(() => { pending = false; measure(); });
+    };
+
+    // 雙向同步。程式自己寫進去的值會在稍後觸發一次 scroll 事件（回音），要認出來忽略：
+    // 否則搜尋跳轉的 smooth 捲動途中，回音會帶著「舊位置」寫回容器，動畫被打斷、往回跳。
+    cont.addEventListener('scroll', () => {
+        if (echoCont !== null && Math.abs(cont.scrollLeft - echoCont) <= 1) { echoCont = null; return; }
+        echoCont = null;
+        if (Math.abs(bar.scrollLeft - cont.scrollLeft) > 1) { echoBar = cont.scrollLeft; bar.scrollLeft = cont.scrollLeft; }
+    }, { passive: true });
+    bar.addEventListener('scroll', () => {
+        if (echoBar !== null && Math.abs(bar.scrollLeft - echoBar) <= 1) { echoBar = null; return; }
+        echoBar = null;
+        if (Math.abs(cont.scrollLeft - bar.scrollLeft) > 1) { echoCont = bar.scrollLeft; cont.scrollLeft = bar.scrollLeft; }
+    }, { passive: true });
+
+    // 卡片數量（換季、對照模式、歷史）或寬度（緊湊模式、字級）一變就重量
+    new MutationObserver(schedule).observe(cont, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'style'] });
+    if (window.ResizeObserver) new ResizeObserver(schedule).observe(cont);
+    window.addEventListener('resize', schedule);
+    schedule();
+
+    // ---- 拖曳 ----
+    // 只接滑鼠左鍵；觸控與觸控筆維持原生滑動。按在可互動的東西上不接手，
+    // 移動超過 5px 才算拖曳，所以單純點一下的行為完全不變。
+    const INTERACTIVE = '.item, button, input, select, textarea, a, label, summary, [contenteditable]';
+    let id = null, startX = 0, startLeft = 0, moved = false, swallowUntil = 0;
+    cont.addEventListener('pointerdown', e => {
+        if (e.pointerType !== 'mouse' || e.button !== 0) return;
+        if (!cont.classList.contains('can-pan')) return;
+        if (e.target.closest(INTERACTIVE)) return;
+        id = e.pointerId; startX = e.clientX; startLeft = cont.scrollLeft; moved = false;
+    });
+    cont.addEventListener('pointermove', e => {
+        if (e.pointerId !== id) return;
+        const dx = e.clientX - startX;
+        if (!moved) {
+            if (Math.abs(dx) < 5) return;
+            moved = true;
+            cont.setPointerCapture(id);
+            cont.classList.add('panning');
+            const sel = window.getSelection && window.getSelection();
+            if (sel) sel.removeAllRanges();        // 按下去那一刻可能已經開始選字
+        }
+        cont.scrollLeft = startLeft - dx;
+    });
+    const end = e => {
+        if (e.pointerId !== id) return;
+        id = null;
+        if (moved) {
+            cont.classList.remove('panning');
+            swallowUntil = performance.now() + 80;  // 放開時瀏覽器會補發一次 click
+        }
+    };
+    cont.addEventListener('pointerup', end);
+    cont.addEventListener('pointercancel', end);
+    // 用時間窗而不是 { once: true }：放開的位置不一定會產生 click，
+    // once 的監聽器若沒被觸發就會一直掛著，吃掉下一次真正的點擊。
+    cont.addEventListener('click', e => {
+        if (performance.now() < swallowUntil) { e.stopPropagation(); e.preventDefault(); }
+    }, true);
+}
+
 init();
+initHScroll();
 </script>
 </body>
 </html>

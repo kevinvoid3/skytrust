@@ -12,10 +12,10 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#66a6ff">
+<meta name="theme-color" content="#1a2f38">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="光遇工具站 Sky Tools">
-<meta property="og:title" content="光遇工具站｜先祖計算器・好友樹規劃・身高計算 | Sky: Children of the Light Tools">
+<meta property="og:title" content="光遇工具站｜先祖兌換樹・好友樹規劃・身高計算 | Sky: Children of the Light Tools">
 <meta property="og:description" content="《Sky 光·遇》玩家工具合集：先祖兌換樹與季蠟、好感度計算，好友樹解鎖規劃，造型 QR Code 身高計算。支援繁體中文、简体中文、English，免登入，進度只存在你的瀏覽器。">
 <meta property="og:url" content="https://kevinvoid3.github.io/skytrust/">
 <meta property="og:locale" content="zh_TW">
@@ -23,34 +23,21 @@
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "光遇工具站", "alternateName": ["Sky Tools", "Sky: Children of the Light Tools", "光遇工具"], "url": "https://kevinvoid3.github.io/skytrust/", "inLanguage": ["zh-Hant", "zh-Hans", "en"], "description": "《Sky 光·遇》玩家工具合集：先祖兌換樹與季蠟、好感度計算，好友樹解鎖規劃，造型 QR Code 身高計算。支援繁體中文、简体中文、English，免登入，進度只存在你的瀏覽器。"}</script>
-<title>光遇工具站｜先祖計算器・好友樹規劃・身高計算 | Sky: Children of the Light Tools</title>
+<title>光遇工具站｜先祖兌換樹・好友樹規劃・身高計算 | Sky: Children of the Light Tools</title>
+<link rel="stylesheet" href="site.css">
+<script src="site.js"></script>
 <style>
-    body { font-family: "Segoe UI", "Microsoft JhengHei", sans-serif; background-color: #f4f7f6; margin: 0; padding: 0; color: #333; line-height: 1.6; transition: 0.3s; }
-    header { text-align: center; background: linear-gradient(135deg, #66a6ff, #89f7fe); color: #fff; padding: 30px 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.15); position: relative; }
-    header h1 { margin: 0; font-size: 28px; letter-spacing: 2px; }
-    header p { margin: 5px 0 0; font-size: 14px; opacity: 0.9; }
-
-    .top-controls { position: absolute; top: 15px; right: 15px; display: flex; gap: 8px; align-items: center; }
-    .top-left-controls { position: absolute; top: 15px; left: 15px; display: flex; gap: 8px; align-items: center; }
-    .lang-label { font-size: 12px; font-weight: bold; color: rgba(255,255,255,0.9); }
-    .top-btn, .top-select { background: rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.3); color: white; padding: 6px 10px; border-radius: 15px; cursor: pointer; font-size: 12px; transition: 0.2s; outline: none; }
-    .top-btn:hover, .top-select:hover { background: rgba(0,0,0,0.4); }
-    .top-select option { background: #333; color: #fff; }
-
-    .container { max-width: 900px; margin: 40px auto; padding: 0 20px; }
-    .nav-cards { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-bottom: 40px; }
-    .card { background-color: #fff; border-radius: 12px; padding: 25px 20px; width: 260px; text-align: center; text-decoration: none; color: #333; box-shadow: 0 4px 6px rgba(0,0,0,0.05); border: 2px solid transparent; transition: 0.3s; }
-    .card:hover { transform: translateY(-5px); box-shadow: 0 8px 15px rgba(102, 166, 255, 0.2); border-color: #66a6ff; }
-    .card-icon { font-size: 40px; margin-bottom: 10px; }
-    .card-title { font-size: 18px; font-weight: bold; margin-bottom: 8px; }
-    .card-desc { font-size: 13px; color: #666; transition: 0.3s; }
-
-    /* 黑暗模式 */
-    body.dark-mode { background-color: #1a1a1a; color: #ddd; }
-    body.dark-mode header { background: linear-gradient(135deg, #1e3c72, #2a5298); }
-    body.dark-mode .card { background-color: #2a2a2a; border-color: #444; color: #ddd; box-shadow: 0 4px 6px rgba(0,0,0,0.3); }
-    body.dark-mode .card:hover { border-color: #89f7fe; box-shadow: 0 8px 15px rgba(137, 247, 254, 0.1); }
-    body.dark-mode .card-desc { color: #aaa; }
+    /* 色盤與頁首在 site.css */
+    .container { max-width: 900px; margin: 36px auto; padding: 0 16px; }
+    .nav-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .card { display: grid; grid-template-columns: 48px 1fr; column-gap: 14px; align-items: center; padding: 18px; border-radius: 16px;
+        background: var(--card-bg); color: var(--text-color); border: 1px solid var(--outline); box-shadow: var(--shadow);
+        text-decoration: none; transition: border-color 0.2s, transform 0.2s; }
+    .card:hover { border-color: var(--lit); transform: translateY(-3px); }
+    .card-icon { grid-row: 1 / 3; align-self: start; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center;
+        font-size: 24px; border-radius: 14px; background: var(--icon-bg); }
+    .card-title { font-size: 17px; font-weight: bold; }
+    .card-desc { margin-top: 2px; font-size: 13px; line-height: 1.55; color: var(--text-muted); }
 </style>
 </head>
 <body>
@@ -58,17 +45,16 @@
 <header>
     <div class="top-left-controls">
         <span id="ui-lang-label" class="lang-label">語言</span>
-        <select id="langSelect" class="top-select" onchange="changeLang()">
+        <select id="langSelect" class="top-select" onchange="changeLang()" aria-label="Language">
             <option value="zh-hant">繁體中文</option>
             <option value="zh">简体中文</option>
             <option value="en">English</option>
         </select>
     </div>
 
-    <h1 id="ui-title">光遇工具站</h1> <p>Sky: Children of the Light Tools</p>
-    
+    <div class="header-title"><h1 id="ui-title">光遇工具站</h1><p>Sky: Children of the Light Tools</p></div>
     <div class="top-controls">
-        <button class="top-btn" onclick="toggleTheme()">🌓 Theme</button>
+        <button class="top-btn" onclick="toggleTheme()" aria-label="Theme">🌓<span class="lbl"> Theme</span></button>
     </div>
 </header>
 
@@ -76,7 +62,7 @@
     <div class="nav-cards">
         <a href="spirit.html" class="card">
             <div class="card-icon">🕯️</div>
-            <div class="card-title" id="ui-spirit-title">先祖計算器</div>
+            <div class="card-title" id="ui-spirit-title">新版兌換樹</div>
             <div class="card-desc" id="ui-spirit-desc">計算先祖解鎖所需的季蠟與好感度，支援多套自定義解鎖方案儲存。</div>
         </a>
         <a href="classic.html" class="card">
@@ -90,12 +76,12 @@
             <div class="card-desc" id="ui-friend-desc">多好友紀錄支援，規劃各層級解鎖目標、好感度與蠟燭花費試算。</div>
         </a>
         <a href="height.html" class="card">
-            <div class="card-icon">👤</div>
+            <div class="card-icon">📏</div>
             <div class="card-title" id="ui-height-title">身高測量器</div>
             <div class="card-desc" id="ui-height-desc">根據造型 QR CODE 來計算光子目前大致身高以及預期最高最矮。</div>
         </a>
         <a href="about.html" class="card">
-            <div class="card-icon">👤</div>
+            <div class="card-icon">✉️</div>
             <div class="card-title" id="ui-about-title">關於此站</div>
             <div class="card-desc" id="ui-about-desc">查看網站作者資訊、聯絡方式與專案開源原始碼。</div>
         </a>
@@ -107,7 +93,7 @@
         'zh-hant': {
             'ui-lang-label': '語言',
             'ui-title': '光遇工具站',
-            'ui-spirit-title': '先祖計算器',
+            'ui-spirit-title': '新版兌換樹',
             'ui-spirit-desc': '計算先祖解鎖所需的季蠟與好感度，支援多套自定義解鎖方案儲存。',
             'ui-classic-title': '舊版兌換樹',
             'ui-classic-desc': '過往季節先祖與活動先祖的整棵兌換樹，勾選已換的項目、試算剩下的蠟燭。',
@@ -121,7 +107,7 @@
         'zh': {
             'ui-lang-label': '语言',
             'ui-title': '光遇工具站',
-            'ui-spirit-title': '先祖计算器',
+            'ui-spirit-title': '新版兑换树',
             'ui-spirit-desc': '计算先祖解锁所需的季蜡与好感度，支持多套自定义解锁方案储存。',
             'ui-classic-title': '旧版兑换树',
             'ui-classic-desc': '过往季节先祖与活动先祖的整棵兑换树，勾选已换的项目、试算剩下的蜡烛。',
@@ -135,7 +121,7 @@
         'en': {
             'ui-lang-label': 'Language',
             'ui-title': 'Sky Tools',
-            'ui-spirit-title': 'Spirit Calculator',
+            'ui-spirit-title': 'New Spirit Trees',
             'ui-spirit-desc': 'Calculate required seasonal candles and affection. Supports multiple custom save profiles.',
             'ui-classic-title': 'Classic Spirit Trees',
             'ui-classic-desc': 'Full trees of past-season and event spirits. Check off what you own and see the candles left.',
@@ -151,16 +137,10 @@
     let currentLang = localStorage.getItem('sky_tool_lang') || 'zh-hant';
     
     function init() {
-        const theme = localStorage.getItem('sky_tool_theme') || 'light';
-        if (theme === 'dark') document.body.classList.add('dark-mode');
         document.getElementById('langSelect').value = currentLang;
         updateUI();
     }
 
-    function toggleTheme() {
-        document.body.classList.toggle('dark-mode');
-        localStorage.setItem('sky_tool_theme', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
-    }
 
     function changeLang() {
         currentLang = document.getElementById('langSelect').value;
