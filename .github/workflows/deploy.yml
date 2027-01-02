@@ -457,3 +457,14 @@ jobs:
       - name: Wipe
         if: always()
         run: rm -rf "$RUNNER_TEMP/raw" "$RUNNER_TEMP/build" "$RUNNER_TEMP/up" "$RUNNER_TEMP/classic_out" "$RUNNER_TEMP"/*.log "$RUNNER_TEMP"/*.err
+
+      - name: Notify Discord on failure
+        if: failure()
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+        run: |
+          jq -n --arg msg "❌ $GITHUB_REPOSITORY / $GITHUB_WORKFLOW 失敗
+          $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+            '{content: $msg, allowed_mentions: {parse: []}}' |
+          curl -fsS -H "Content-Type: application/json" \
+            --data-binary @- "$DISCORD_WEBHOOK"
